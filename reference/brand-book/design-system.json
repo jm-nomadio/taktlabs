@@ -1,0 +1,280 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-09T05:04:00Z"
+ },
+ "title": "Takt Labs Brand Book",
+ "namespace": "Takt",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos",
+  "Icons",
+  "Badges",
+  "Patterns"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "takt_logo_horizontal_onlight.svg",
+    "takt_logo_horizontal_ondark.svg",
+    "takt_logo_horizontal_mono-dark.svg",
+    "takt_logo_horizontal_mono-paper.svg",
+    "takt_logo_stacked_onlight.svg",
+    "takt_logo_stacked_ondark.svg",
+    "takt_logo_stacked_mono-dark.svg",
+    "takt_logo_stacked_mono-paper.svg",
+    "takt_logo_stacked_tagline_onlight.svg",
+    "takt_logo_stacked_tagline_ondark.svg",
+    "takt_logo_stacked_tagline_mono-dark.svg",
+    "takt_logo_stacked_tagline_mono-paper.svg",
+    "takt_icon_onlight.svg",
+    "takt_icon_ondark.svg",
+    "takt_icon_mono-dark.svg",
+    "takt_icon_mono-paper.svg",
+    "takt_symbol_onlight.svg",
+    "takt_symbol_ondark.svg",
+    "takt_symbol_mono-dark.svg",
+    "takt_symbol_mono-paper.svg"
+   ],
+   "files": {
+    "takt_logo_horizontal_onlight.svg": {
+     "name": "takt_logo_horizontal_onlight.svg",
+     "blob": "7bc4ac4daada3439a5856425af7f73a3",
+     "size": 3407,
+     "type": "image/svg+xml"
+    },
+    "takt_logo_horizontal_ondark.svg": {
+     "name": "takt_logo_horizontal_ondark.svg",
+     "blob": "8217175b127162b5d1b4fc67fd3b49e7",
+     "size": 3407,
+     "type": "image/svg+xml"
+    },
+    "takt_logo_horizontal_mono-dark.svg": {
+     "name": "takt_logo_horizontal_mono-dark.svg",
+     "blob": "4fab13dbcc80dcc5597229826d5cbb0f",
+     "size": 3407,
+     "type": "image/svg+xml"
+    },
+    "takt_logo_horizontal_mono-paper.svg": {
+     "name": "takt_logo_horizontal_mono-paper.svg",
+     "blob": "840ca6e6449ef638d4b9466ed8030111",
+     "size": 3407,
+     "type": "image/svg+xml"
+    },
+    "takt_logo_stacked_onlight.svg": {
+     "name": "takt_logo_stacked_onlight.svg",
+     "blob": "ae0df0c8e6ef7c4fb753e849c7a7e315",
+     "size": 3736,
+     "type": "image/svg+xml"
+    },
+    "takt_logo_stacked_ondark.svg": {
+     "name": "takt_logo_stacked_ondark.svg",
+     "blob": "83661e6dd465436a7fb1f5a851341c8f",
+     "size": 3736,
+     "type": "image/svg+xml"
+    },
+    "takt_logo_stacked_mono-dark.svg": {
+     "name": "takt_logo_stacked_mono-dark.svg",
+     "blob": "50d2e8ca24c76787b96a23c6b8027f05",
+     "size": 3736,
+     "type": "image/svg+xml"
+    },
+    "takt_logo_stacked_mono-paper.svg": {
+     "name": "takt_logo_stacked_mono-paper.svg",
+     "blob": "e7cd06769ab4ead9b2265c72ff3b28ab",
+     "size": 3736,
+     "type": "image/svg+xml"
+    },
+    "takt_logo_stacked_tagline_onlight.svg": {
+     "name": "takt_logo_stacked_tagline_onlight.svg",
+     "blob": "a09a7e4f1706b418c038ce5ba09bc38e",
+     "size": 15606,
+     "type": "image/svg+xml"
+    },
+    "takt_logo_stacked_tagline_ondark.svg": {
+     "name": "takt_logo_stacked_tagline_ondark.svg",
+     "blob": "dc463c4dddac033f61db0e552a30640f",
+     "size": 15606,
+     "type": "image/svg+xml"
+    },
+    "takt_logo_stacked_tagline_mono-dark.svg": {
+     "name": "takt_logo_stacked_tagline_mono-dark.svg",
+     "blob": "c444a86d87c57765ef8d7962cb40a01b",
+     "size": 15606,
+     "type": "image/svg+xml"
+    },
+    "takt_logo_stacked_tagline_mono-paper.svg": {
+     "name": "takt_logo_stacked_tagline_mono-paper.svg",
+     "blob": "d538711ede0f835fa09413bbfa33a7bd",
+     "size": 15606,
+     "type": "image/svg+xml"
+    },
+    "takt_icon_onlight.svg": {
+     "name": "takt_icon_onlight.svg",
+     "blob": "b14e0becd6efd74f01d2aaac6186d72d",
+     "size": 924,
+     "type": "image/svg+xml"
+    },
+    "takt_icon_ondark.svg": {
+     "name": "takt_icon_ondark.svg",
+     "blob": "5da89b1140e066514b871e1006fd370f",
+     "size": 924,
+     "type": "image/svg+xml"
+    },
+    "takt_icon_mono-dark.svg": {
+     "name": "takt_icon_mono-dark.svg",
+     "blob": "0e9f2e9a945960f312dbbf25513b36f1",
+     "size": 924,
+     "type": "image/svg+xml"
+    },
+    "takt_icon_mono-paper.svg": {
+     "name": "takt_icon_mono-paper.svg",
+     "blob": "f67ee85baf275a1b115260122cb052d2",
+     "size": 924,
+     "type": "image/svg+xml"
+    },
+    "takt_symbol_onlight.svg": {
+     "name": "takt_symbol_onlight.svg",
+     "blob": "fa2af3e0f6b5e5892f1121433262a6ab",
+     "size": 610,
+     "type": "image/svg+xml"
+    },
+    "takt_symbol_ondark.svg": {
+     "name": "takt_symbol_ondark.svg",
+     "blob": "c470c52d29ed73066b459e3e80bda2fa",
+     "size": 610,
+     "type": "image/svg+xml"
+    },
+    "takt_symbol_mono-dark.svg": {
+     "name": "takt_symbol_mono-dark.svg",
+     "blob": "36f63c5c789775c80f15b8bf0e1b9183",
+     "size": 610,
+     "type": "image/svg+xml"
+    },
+    "takt_symbol_mono-paper.svg": {
+     "name": "takt_symbol_mono-paper.svg",
+     "blob": "fbacec28d39b7872957660b9ee8654f9",
+     "size": 610,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Icons": {
+   "name": "Icons",
+   "tile": "m",
+   "order": [
+    "takt_appicon_deep.svg",
+    "takt_appicon_pine.svg",
+    "takt_appicon_paper.svg",
+    "takt_favicon.svg",
+    "takt_favicon_16.svg"
+   ],
+   "files": {
+    "takt_appicon_deep.svg": {
+     "name": "takt_appicon_deep.svg",
+     "blob": "592050ceb15355a5be5485b9871d8298",
+     "size": 1041,
+     "type": "image/svg+xml"
+    },
+    "takt_appicon_pine.svg": {
+     "name": "takt_appicon_pine.svg",
+     "blob": "8a9bf803fc8d0969b021fd4b979cef54",
+     "size": 1041,
+     "type": "image/svg+xml"
+    },
+    "takt_appicon_paper.svg": {
+     "name": "takt_appicon_paper.svg",
+     "blob": "0975ee15f6612730d48044e8c9e73f9d",
+     "size": 1041,
+     "type": "image/svg+xml"
+    },
+    "takt_favicon.svg": {
+     "name": "takt_favicon.svg",
+     "blob": "d61f4c4717875e74df7892d92ffba903",
+     "size": 719,
+     "type": "image/svg+xml"
+    },
+    "takt_favicon_16.svg": {
+     "name": "takt_favicon_16.svg",
+     "blob": "41191f9d8f3aafb2556a51d027f09ecf",
+     "size": 716,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Badges": {
+   "name": "Badges",
+   "tile": "l",
+   "order": [
+    "takt_badge_onlight_transparent.svg",
+    "takt_badge_ondark_transparent.svg",
+    "takt_badge_mono-dark_transparent.svg",
+    "takt_badge_mono-paper_transparent.svg"
+   ],
+   "files": {
+    "takt_badge_onlight_transparent.svg": {
+     "name": "takt_badge_onlight_transparent.svg",
+     "blob": "88f788b41b59e24c4eaf846b07b64f8a",
+     "size": 12987,
+     "type": "image/svg+xml"
+    },
+    "takt_badge_ondark_transparent.svg": {
+     "name": "takt_badge_ondark_transparent.svg",
+     "blob": "668b98c9b758d900cea905e240755a3a",
+     "size": 12987,
+     "type": "image/svg+xml"
+    },
+    "takt_badge_mono-dark_transparent.svg": {
+     "name": "takt_badge_mono-dark_transparent.svg",
+     "blob": "eef362b03959ec9f4991a8930f8f13c5",
+     "size": 12987,
+     "type": "image/svg+xml"
+    },
+    "takt_badge_mono-paper_transparent.svg": {
+     "name": "takt_badge_mono-paper_transparent.svg",
+     "blob": "e77c2bcc2f090900256b08088d29beeb",
+     "size": 12987,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Patterns": {
+   "name": "Patterns",
+   "tile": "l",
+   "order": [
+    "takt_topo_onlight.svg",
+    "takt_topo_ondark.svg"
+   ],
+   "files": {
+    "takt_topo_onlight.svg": {
+     "name": "takt_topo_onlight.svg",
+     "blob": "7063bf8c81b49ed3dbda1d5e46f1ed58",
+     "size": 1548155,
+     "type": "image/svg+xml"
+    },
+    "takt_topo_ondark.svg": {
+     "name": "takt_topo_ondark.svg",
+     "blob": "60c241b5d9f2a7682f26ceb8a1bbb007",
+     "size": 1548155,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Claude",
+  "at": "2026-12-11T14:10:00Z",
+  "via": "Claude (chat)",
+  "note": "Logo kit v2: mark traced from approved artwork; all logo, icon and badge SVGs replaced"
+ }
+}
