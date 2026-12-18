@@ -78,6 +78,8 @@ const swatches = ['paper', 'deep-pine', 'pine', 'copper', 'dune'];
     :global(:root:not([data-theme=light])) .lg-l { display: none !important; }
     :global(:root:not([data-theme=light])) .lg-d { display: block !important; }
   }
+  :global(:root[data-theme=dark]) .lg-l { display: none !important; }
+  :global(:root[data-theme=dark]) .lg-d { display: block !important; }
   .swatches {
     list-style: none;
     padding: 0;
