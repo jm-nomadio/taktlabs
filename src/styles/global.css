@@ -879,7 +879,7 @@ container-type:inline-size;position:relative;border-radius:24px;overflow:hidden;
 .bw .vp{height:clamp(250px,30vw,330px);overflow:hidden;position:relative}
 .bw .pg{position:absolute;left:0;right:0;top:0;padding:0;font:600 13px/1.3 var(--sans)}
 .bw .pl{display:block;height:8px;border-radius:8px;background:var(--deep-pine-a26);width:70%;margin-top:8px}.bw .pl.s{width:48%}
-.bw .bt{display:inline-block;margin-top:12px;padding:7px 14px;border-radius:999px;background:var(--cta);color:var(--white);font-size:11.5px;font-weight:700}
+.bw .bt{display:inline-block;margin-top:12px;padding:7px 14px;border-radius:999px;background:var(--cta);color:var(--cta-ink);font-size:11.5px;font-weight:700}
 .scene[data-anim] .bw .pg,.wsec[data-anim] .bw .pg{animation:pgscroll 14s ease-in-out infinite}
 @keyframes pgscroll{0%,8%{transform:translateY(0)}42%,58%{transform:translateY(var(--sy,-45%))}92%,100%{transform:translateY(0)}}
 .w1 .m1h{background:var(--deep-pine);color:var(--paper);padding:30px 22px 26px}.w1 .m1h b{font:700 24px/1.05 var(--sans);display:block;max-width:12ch}.w1 .m1h .pl{background:var(--paper-a44)}
