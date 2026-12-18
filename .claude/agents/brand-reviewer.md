@@ -5,7 +5,8 @@ tools: Read, Grep, Glob
 ---
 You review the Takt Labs site against reference/brand-book/. Report with file and line:
 - any color not from src/styles/tokens.css (hex, rgb or named colors in components)
-- more than one Copper call to action on a page or screen, or Copper used outside Cta.astro
+- more than one Copper call to action on a page or screen, or Copper, `--cta`, `--cta-h`
+  or `--cta-ink` (the approved white label) used outside Cta.astro
 - labels, nav, numbers, breadcrumbs or code not in JetBrains Mono; headings or body text
   not in Space Grotesk (the site-v2 type rule in CLAUDE.md)
 - any logo or mark not loaded from src/assets/brand/ through Logo.astro, or an

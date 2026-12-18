@@ -33,19 +33,25 @@ Tagline: "Run on rhythm."
   reference/site-v2/ is the visual and copy source of truth.
 
 ## Brand rules
-- Colors only from tokens: Deep Pine #1E3D34, Pine #2F5D50, Paper #F1ECDF,
-  Copper #D9622B, Dune #B58A4F. Copper is for one call to action per screen,
-  through Cta.astro only. Dune is decorative (hairlines, underlines).
-  Shades site-v2 derives from these (panels, bands, cards, the darker CTA copper,
-  scene colors) live in src/styles/tokens.css as named tokens with a source comment.
-  No hex, rgb or named colors anywhere else in src/.
+- Colors come only from src/styles/tokens.css. Brand core: Deep Pine #1E3D34,
+  Pine #2F5D50, Paper #F1ECDF, Copper #D9622B, Dune #B58A4F. The extra shades
+  site-v2 uses (panels, bands, cards, the darker CTA copper, scene colors) are
+  named tokens there, each with a comment saying where it came from. No loose hex,
+  rgb or named colors anywhere else in src/.
+- Copper is for one call to action per screen, through Cta.astro only. The CTA fill
+  is the darker copper `--cta` (#BD4F1A, hover `--cta-h` #A94316) with a white label
+  `--cta-ink`: a deliberate exception to the brand colors, 4.89:1 contrast.
+  Dune is decorative (hairlines, underlines).
 - Type (as in site-v2): Space Grotesk for headings and body; JetBrains Mono for
-  labels, nav, numbers, breadcrumbs and code. Self-hosted from Fontsource.
+  labels, numbers and code (also nav and breadcrumbs). Both self-hosted from
+  Fontsource npm packages; nothing loads from Google Fonts.
 - Logos: only kit SVGs via <Logo name="...">. Never redraw, retype, recolor or
   edit a mark. Use `onlight` on Paper, `ondark` on Deep Pine or Pine.
-  The kit has 31 files: 29 marks plus 2 topo patterns (pattern/, not available
-  through Logo). The kit files are canonical; site-v2's `_v2` copies are not used.
-  Which topo pattern the site uses (kit file or site-v2's lighter stand-in) is still open.
+  The kit is 31 files: 29 marks plus 2 topo patterns (pattern/, not available
+  through Logo), all in src/assets/brand/. The kit files are canonical.
+  site-v2's `_v2` logo copies and topo stand-ins in reference/site-v2/assets/ are
+  superseded: kept only so the reference pages render, never copied into src/.
+- Topo pattern (kit file or site-v2's lighter stand-in) is decided in the layout phase.
 - Every page must work at 360px and 1280px, light and dark.
 - Scenes show their finished state without JavaScript and do not move under
   prefers-reduced-motion. Keep the pause button.
