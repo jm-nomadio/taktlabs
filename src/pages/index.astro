@@ -1,85 +1,34 @@
 ---
-// Placeholder home page: a small brand specimen for checking tokens, fonts and the
-// logo kit on the preview. Replaced when the real home page is ported.
-import '../styles/tokens.css';
-import Logo from '../components/Logo.astro';
-import favicon from '../assets/brand/app-icon/takt_favicon.svg';
-import favicon16 from '../assets/brand/app-icon/takt_favicon_16.svg';
+// Placeholder home page: a brand check inside the site layout. Replaced when the real
+// home page is ported from reference/site-v2/index.html.
+import Base from '../layouts/Base.astro';
 
 const swatches = ['paper', 'deep-pine', 'pine', 'copper', 'dune'];
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Takt Labs</title>
-    <link rel="icon" type="image/svg+xml" href={favicon.src} />
-    <link rel="icon" type="image/svg+xml" sizes="16x16" href={favicon16.src} />
-  </head>
-  <body>
-    <main>
-      <p class="label">Brand check</p>
-      <div class="logo">
-        <Logo name="takt_logo_horizontal_onlight" alt="Takt Labs" width={241} class="lg-l" />
-        <Logo name="takt_logo_horizontal_ondark" alt="Takt Labs" width={241} class="lg-d" />
-      </div>
-      <h1>Run on rhythm.</h1>
-      <p class="lead">Site in progress. This page checks fonts, colors and the logo kit.</p>
-      <h2>Type</h2>
-      <p>Space Grotesk for headings and body text.</p>
-      <p class="code">JetBrains Mono for labels, nav and numbers: 0123456789</p>
-      <h2>Colors</h2>
-      <ul class="swatches">
-        {swatches.map((s) => (
-          <li><span class="chip" style={`background: var(--${s})`}></span><span class="code">{s}</span></li>
-        ))}
-      </ul>
-    </main>
-  </body>
-</html>
+<Base
+  title="Takt Labs"
+  description="AI consulting and implementation for small, owner-run businesses: workflow audits, custom agent teams, and apps, and the Takt app."
+>
+  <section class="band"><div class="wrap check">
+    <p class="label">Brand check</p>
+    <h1>Run on rhythm.</h1>
+    <p class="lead">Site in progress. This page checks fonts, colors and the site frame.</p>
+    <h2>Type</h2>
+    <p>Space Grotesk for headings and body text.</p>
+    <p class="code">JetBrains Mono for labels, nav and numbers: 0123456789</p>
+    <h2>Colors</h2>
+    <ul class="swatches">
+      {swatches.map((s) => (
+        <li><span class="chip" style={`background: var(--${s})`}></span><span class="code">{s}</span></li>
+      ))}
+    </ul>
+  </div></section>
+</Base>
 
 <style>
-  :global(body) {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: var(--text-body);
-    line-height: 1.62;
-  }
-  main {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: var(--space-12) var(--space-6);
-  }
-  h1, h2 {
-    font-family: var(--font-sans);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    margin: var(--space-8) 0 var(--space-3);
-  }
-  h1 { font-size: clamp(38px, 6.6vw, 72px); line-height: 1; }
-  h2 { font-size: var(--text-h2); }
-  .lead { font-size: var(--text-body-lg); color: var(--muted); }
-  .label {
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .code { font-family: var(--font-mono); font-size: var(--text-body-sm); }
-  .logo img { display: block; max-width: 100%; height: auto; }
-  .lg-d { display: none !important; }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme=light])) .lg-l { display: none !important; }
-    :global(:root:not([data-theme=light])) .lg-d { display: block !important; }
-  }
-  :global(:root[data-theme=dark]) .lg-l { display: none !important; }
-  :global(:root[data-theme=dark]) .lg-d { display: block !important; }
+  .check h2 { margin-top: var(--space-8); }
+  .lead { color: var(--muted); }
+  .code { font-family: var(--code); font-size: var(--text-body-sm); }
   .swatches {
     list-style: none;
     padding: 0;
