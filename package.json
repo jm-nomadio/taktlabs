@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/check-dist.mjs",
     "check": "astro check",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "parity": "node scripts/parity.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "5.3.1",
@@ -18,6 +19,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "playwright": "1.63.0",
     "typescript": "6.0.3"
   }
 }

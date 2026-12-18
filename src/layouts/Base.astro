@@ -1,0 +1,59 @@
+---
+/**
+ * The one layout for every page: head, header, footer and theme toggle.
+ * Markup ported from reference/site-v2/index.html (header and footer are the same on
+ * every site-v2 page; only aria-current on the nav changes).
+ */
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import favicon from '../assets/brand/app-icon/takt_favicon.svg';
+import favicon16 from '../assets/brand/app-icon/takt_favicon_16.svg';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Which main nav item is the current section. */
+  current?: 'services' | 'proof' | 'app' | 'about';
+}
+
+const { title, description, current } = Astro.props;
+
+const nav = [
+  { key: 'services', href: '/services/', label: 'Services' },
+  { key: 'proof', href: '/proof/', label: 'Proof' },
+  { key: 'app', href: '/app/', label: 'Takt app' },
+  { key: 'about', href: '/about/', label: 'About' },
+] as const;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={favicon.src} />
+    <link rel="icon" type="image/svg+xml" sizes="16x16" href={favicon16.src} />
+    <!-- Theme: a stored choice wins; otherwise the device setting applies (tokens and global.css). -->
+    <script is:inline>document.documentElement.classList.add('js');try{var t=localStorage.getItem('takt-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top"><div class="in">
+      <a class="brand" href="/" aria-label="Takt Labs home"><Logo name="takt_logo_horizontal_onlight" alt="Takt Labs" width={145} class="lg-l" decoding="sync" /><Logo name="takt_logo_horizontal_ondark" alt="Takt Labs" width={145} class="lg-d" decoding="sync" /></a>
+      <nav class="nav" aria-label="Main">{nav.map((n) => <a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>)}</nav>
+      <span class="hact"><button class="tt" type="button" aria-label="Switch to dark mode" title="Light or dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="btn" href="/audit/">Free audit</a></span>
+    </div></header>
+    <main id="main"><slot /></main>
+    <footer class="foot"><div class="wrap">
+      <div><Logo name="takt_logo_horizontal_ondark" alt="Takt Labs" width={164} /><p class="tl">Steady pace, higher ground.<br />AI consulting and implementation for small, owner-run businesses.</p></div>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/services/">Services</a><a href="/proof/">Proof</a><a href="/app/">Takt app</a><a href="/about/">About</a><a href="/audit/">Free audit</a></nav>
+      <p class="fine"><span>Contact: the audit form.</span></p>
+    </div></footer>
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

@@ -8,9 +8,11 @@ Tagline: "Run on rhythm."
 - Astro (static output), TypeScript strict, plain CSS with brand tokens. No Tailwind.
 - Node 22.23.4 or later (Astro 7 needs it; .nvmrc pins the version). In a fresh session or worktree, run `npm install` first.
 - `npm run dev` local server · `npm run build` builds to dist/ · `npm run check` runs astro check
-- `npm run parity` screenshots reference vs Astro pages at 360/1280, light/dark.
-  Playwright uses the system Chrome (`channel: 'chrome'`); do not run
-  `npx playwright install`, its download hosts are blocked in cloud sessions.
+- `npm run parity [-- index.html ...]` (after `npm run build`) screenshots site-v2 pages
+  next to their Astro routes at 360/1280, light/dark, into parity/ (open parity/index.html).
+  Pages not ported yet are skipped. Browser: Playwright's preinstalled Chromium in cloud
+  sessions, the system Chrome (`channel: 'chrome'`) locally, or `PW_CHROMIUM_PATH`.
+  Do not run `npx playwright install`; its download hosts are blocked in cloud sessions.
 - Host: Cloudflare Pages (free plan), connected to this GitHub repo. Every branch gets a
   preview deployment; main becomes production. Build command `npm run build`, output `dist/`.
   No adapter for a static site. Previews stay behind Cloudflare Access until launch.
@@ -41,6 +43,9 @@ Tagline: "Run on rhythm."
 - Copper is for one call to action per screen, through Cta.astro only. The CTA fill
   is the darker copper `--cta` (#BD4F1A, hover `--cta-h` #A94316) with a white label
   `--cta-ink`: a deliberate exception to the brand colors, 4.89:1 contrast.
+  Never two primary (copper) buttons on one screen or side by side. Every other
+  button, including fake buttons inside scenes and mockups, is Deep Pine with a
+  Paper label (like `.btn` and `.btn2`), never `--cta` or `--copper`.
   Dune is decorative (hairlines, underlines).
 - Type (as in site-v2): Space Grotesk for headings and body; JetBrains Mono for
   labels, numbers and code (also nav and breadcrumbs). Both self-hosted from
@@ -51,8 +56,14 @@ Tagline: "Run on rhythm."
   through Logo), all in src/assets/brand/. The kit files are canonical.
   site-v2's `_v2` logo copies and topo stand-ins in reference/site-v2/assets/ are
   superseded: kept only so the reference pages render, never copied into src/.
-- Topo pattern (kit file or site-v2's lighter stand-in) is decided in the layout phase.
+- Topo pattern: the kit files `takt_topo_onlight` and `takt_topo_ondark`, unchanged,
+  through `--topo` in global.css (decided 2026-12-18).
+- Theme: follows the device setting until the visitor uses the toggle, then the choice
+  is remembered (`takt-theme` in localStorage). Without JavaScript the device setting
+  applies and the toggle is hidden. (site-v2 always started light; this is deliberate.)
 - Every page must work at 360px and 1280px, light and dark.
+- global.css is site-v2's site.css ported rule for rule, in the same order. Keep it that
+  way: fix differences in place rather than adding override layers on top.
 - Scenes show their finished state without JavaScript and do not move under
   prefers-reduced-motion. Keep the pause button.
 - Voice: a capable friend who has done this before. Plain, steady, a little dry.

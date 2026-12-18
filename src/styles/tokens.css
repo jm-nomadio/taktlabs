@@ -1,12 +1,12 @@
 /*
- * Takt Labs brand tokens. The only file in src/ that may contain color values.
+ * Takt Labs color, type and spacing tokens. The only file in src/ with color values.
  *
  * Sources:
- *   reference/brand-book/tokens.json  (brand core, semantic, type, spacing, radius)
- *   reference/site-v2/css/site.css    (site theme tokens, derived from the brand core)
+ *   reference/brand-book/tokens.json  (brand core, type scale, spacing, radius)
+ *   reference/site-v2/css/site.css    (every other shade the site uses)
  *
- * Site theme tokens keep site-v2's short names so global.css can be ported
- * one-to-one. Later ports add their own derived tokens here, with a source comment.
+ * Which token each surface uses in light and dark (--bg, --ink, --panel, --band2...)
+ * is set in global.css, in the same places and order as site-v2's stylesheet.
  */
 
 @import '@fontsource-variable/space-grotesk';
@@ -20,14 +20,19 @@
   --copper: #D9622B; /* one call to action per screen, via Cta.astro only */
   --dune: #B58A4F;   /* decorative only: hairlines, underlines. Never text */
 
-  /* Fonts: self-hosted variable fonts from Fontsource */
+  /* Call to action (site-v2 site.css 420, 429-431) */
+  --cta: #BD4F1A;    /* copper, darkened so a white label passes contrast */
+  --cta-h: #A94316;  /* cta hover */
+  /* Deliberate exception, approved 2026-12-18: the CTA label is white, not a brand
+     color. White on --cta is 4.89:1 and on --cta-h 6.00:1 (WCAG AA for normal text).
+     White on brand Copper would be 3.66:1 and Deep Pine on --cta 2.42:1, so neither
+     works. Use only for the label inside Cta.astro. Same in light and dark. */
+  --cta-ink: var(--white);
+
+  /* Fonts: self-hosted variable fonts from Fontsource. global.css maps site-v2's
+     --sans, --code and --mono onto these. */
   --font-sans: "Space Grotesk Variable", "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  /* site-v2 names: --sans for headings and body, --code for labels, nav, numbers.
-     site-v2 sets --mono to the sans stack; kept so ported rules resolve the same way. */
-  --sans: var(--font-sans);
-  --code: var(--font-mono);
-  --mono: var(--font-sans);
 
   /* Type scale (brand-book) */
   --text-label: 12px;      /* line height 16px, 0.08em tracking */
@@ -49,92 +54,155 @@
   --space-12: 48px;
   --space-16: 64px;
 
-  /* Radius (brand-book; --rad from site-v2) */
+  /* Radius (brand-book) */
   --radius-0: 0;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-app: 22%;
-  --rad: 22px;
 
-  /* Semantic, light (brand-book) */
-  --accent: var(--copper);
-  --accent-secondary: var(--dune);
-  --on-accent: var(--deep-pine);
-  --surface: var(--paper);
-  --surface-raised: var(--paper);
-  --ink-muted: #1E3D34CC;
+  /* Neutrals */
+  --white: #FFFFFF; /* plain white: CTA label, scene highlights */
+  --black: #000000; /* plain black: masks and shadows only */
 
-  /* Site theme, light (site-v2 site.css :root, lines 11-14 and 420) */
-  --bg: var(--paper);
-  --ink: var(--deep-pine);
-  --muted: #1E3D34C9;   /* deep pine at 79% */
-  --line: #1E3D3430;    /* deep pine at 19%: hairlines and borders */
-  --panel: #E7E3D7;     /* paper, one step darker */
-  --raised: #F6F2E8;    /* paper, one step lighter */
-  --nf: var(--paper);
-  --lit: var(--pine);
-  --litink: var(--paper);
-  --edge: #1E3D3470;    /* deep pine at 44% */
-  --pk: var(--deep-pine);
-  --btn: var(--deep-pine);
-  --btnink: var(--paper);
-  --band2: #DCE7DB;     /* pale pine band behind alternate sections */
-  --card: #FBF9F3;      /* near-white paper card */
-  --cta: #BD4F1A;       /* copper, darkened for white label contrast (site-v2 v4) */
-  --cta-h: #A94316;     /* cta hover */
-  /* Deliberate exception, approved 2026-12-18: the CTA label is white, not a brand
-     color. White on --cta is 4.89:1 and on --cta-h 6.00:1 (WCAG AA for normal text).
-     White on brand Copper would be 3.66:1 and Deep Pine on --cta 2.42:1, so neither
-     works. Use only for the label inside Cta.astro. Same in light and dark. */
-  --cta-ink: #FFFFFF;
-  color-scheme: light;
-}
+  /* Site surfaces (site-v2 theme blocks, derived from the brand core) */
+  --paper-shade: #E7E3D7; /* light panel (site.css 11) */
+  --paper-tint: #F6F2E8; /* light raised surface (site.css 11) */
+  --paper-card: #FBF9F3; /* light card, first pass (site.css 420) */
+  --paper-card-2: #FFFDF7; /* light card, v4b (site.css 958) */
+  --paper-input: #FBF8F1; /* form field fill (site.css 213) */
+  --mint: #DCE7DB; /* light alternate band, first pass (site.css 420) */
+  --mint-band: #CBDACB; /* light alternate band, v4b (site.css 958) */
+  --sand-band: #EADCBD; /* light third band, v4b (site.css 958) */
+  --pine-shade: #19342C; /* dark panel (site.css 15) */
+  --pine-tint: #244A3F; /* dark raised surface (site.css 15) */
+  --pine-card: #2A5246; /* dark card (site.css 421) */
+  --pine-band: #183229; /* dark alternate band, first pass (site.css 421) */
+  --pine-band-2: #142A22; /* dark alternate band, v4b (site.css 959) */
+  --pine-band-3: #1A332B; /* dark third band, v4b (site.css 959) */
+  --pine-foot: #12261F; /* footer ground (site.css 441) */
+  --pine-shadow: #0A1A15; /* shadow tint, used with alpha only */
 
-/* Site theme, dark. Same values in two places, as in site-v2:
-   the system preference (unless the user chose light) and an explicit choice. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) {
-    --surface: var(--deep-pine);
-    --surface-raised: var(--pine);
-    --ink-muted: #F1ECDFCC;
-    --bg: var(--deep-pine);
-    --ink: var(--paper);
-    --muted: #F1ECDFC9;
-    --line: #F1ECDF30;
-    --panel: #19342C;   /* deep pine, one step darker */
-    --raised: #244A3F;  /* between deep pine and pine */
-    --nf: var(--pine);
-    --lit: var(--paper);
-    --litink: var(--deep-pine);
-    --edge: #F1ECDF70;
-    --pk: var(--paper);
-    --btn: var(--paper);
-    --btnink: var(--deep-pine);
-    --band2: #183229;
-    --card: #2A5246;
-    color-scheme: dark;
-  }
-}
+  /* Scene palette (site-v2 scene and mock colors, local tints of the brand core) */
+  --moss: #5E8374; /* site-v2 .scene --moss */
+  --sage: #C7D5CB; /* site-v2 .scene --sage */
+  --mist: #E3EBE4; /* site-v2 .scene --mist */
+  --sand: #EADFC8; /* site-v2 .scene --sand */
+  --kraft: #D8C29B; /* site-v2 .scene --kraft */
+  --pine-ink: #1D4034; /* dark green text and fills (vid, fin, rul) */
+  --mint-deep: #CFE0D3; /* green chip fill (fin, rul) */
+  --ink-deep: #1B2A24; /* near-black text on light chips (belt, mb) */
+  --umber: #4A3410; /* brown text on wheat chips (cash, fin) */
+  --wheat: #EBD9AA; /* amber chip fill (fin, rul) */
+  --cream: #F6EBD3; /* warm lane fill (gam, w3) */
+  --cream-white: #FFFDF6; /* ledger and ticket paper (fin, gam, w3) */
+  --linen: #F1E9D4; /* w2 mock fills */
+  --dune-light: #C79B5A; /* vid gradient */
+  --dune-mid: #A27A44; /* vid gradient */
+  --dune-dark: #8A6A3C; /* w2 gradient */
+  --contour: #8D7A4F; /* adv contour lines */
+  --pine-black: #0E211C; /* vid strip and phone */
+  --pine-night: #14221C; /* vid text */
+  --pine-night-2: #12281F; /* vid gradient */
+  --pine-light: #3B6E5F; /* vid gradient */
+  --sc-vid-bg: #15302A; /* vid scene ground */
+  --pine-moss: #2C4A3B; /* w2 gradient and chips */
+  --pine-moss-dark: #1D352A; /* w2 gradient */
+  --sc-nom-bg: #DDE7DF; /* nom scene ground */
+  --sc-adv-bg: #E9DEC6; /* adv scene ground */
+  --sc-adv-ink: #2A2A1C; /* adv scene ink */
+  --sc-cash-bg: #F4F0E4; /* cash scene ground */
+  --stale: #E9D3A4; /* cash stale chip */
+  --sc-fin-bg: #F1EBDA; /* fin scene ground */
+  --clay-pale: #E6C9B8; /* fin unmatched chip */
+  --clay-ink: #5A2D17; /* fin unmatched text */
+  --sc-mkt-bg: #243F38; /* mkt scene ground */
+  --sc-qte-bg: #E5EAF0; /* qte scene ground */
+  --qte-spark: #F4E6C6; /* qte highlighted line */
+  --sc-rul-bg: #E8E2EF; /* rul scene ground */
+  --plum-ink: #2B2638; /* rul ink and book */
+  --plum-black: #1B1726; /* rul book spine */
+  --lilac: #D9D2EA; /* rul published chip */
+  --sc-hub-bg: #E6EBE3; /* hub scene ground */
+  --hub-q-bg: #DCE3EC; /* hub queue chip */
+  --hub-q-ink: #22303F; /* hub queue text */
+  --sc-gam-bg: #D9C49E; /* gam scene ground */
+  --sc-gam-ink: #2C2310; /* gam ink */
+  --sc-cmd-bg: #14291F; /* cmd scene ground */
+  --signal-green: #7FB69A; /* cmd health ok */
+  --signal-amber: #E1B866; /* cmd health warn */
+  --sc-mb-bg: #E4ECE4; /* mb and wbt scene ground */
+  --sc-smt-bg: #EDE6D4; /* smt scene ground */
+  --bw-bar: #EFEBDF; /* browser mock bar */
+  --wbar: #EFEAE0; /* window mock bar */
+  --rust: #7A2E1C; /* w3 header button */
+  --w3-order: #EADBB9; /* w3 order fill */
+  --w4-head: #DDEBEF; /* w4 header */
+  --w4-body: #F4F8F9; /* w4 body */
+  --teal-deep: #16323C; /* w4 phone and title */
+  --teal: #3A7A8A; /* w4 gradient */
+  --cyan-mid: #6FB0BD; /* w4 bars */
+  --cyan: #7FD0E0; /* w4 phone dot */
+  --cyan-pale: #9FD5DF; /* w4 gradient */
 
-:root[data-theme=dark] {
-  --surface: var(--deep-pine);
-  --surface-raised: var(--pine);
-  --ink-muted: #F1ECDFCC;
-  --bg: var(--deep-pine);
-  --ink: var(--paper);
-  --muted: #F1ECDFC9;
-  --line: #F1ECDF30;
-  --panel: #19342C;
-  --raised: #244A3F;
-  --nf: var(--pine);
-  --lit: var(--paper);
-  --litink: var(--deep-pine);
-  --edge: #F1ECDF70;
-  --pk: var(--paper);
-  --btn: var(--paper);
-  --btnink: var(--deep-pine);
-  --band2: #183229;
-  --card: #2A5246;
-  color-scheme: dark;
+  /* Alpha variants: --<color>-a<alpha hex>, e.g. --deep-pine-a30 is #1E3D34 at 0x30 (19%) */
+  --deep-pine-a10: #1E3D3410;
+  --deep-pine-a14: #1E3D3414;
+  --deep-pine-a18: #1E3D3418;
+  --deep-pine-a22: #1E3D3422;
+  --deep-pine-a26: #1E3D3426;
+  --deep-pine-a2e: #1E3D342E;
+  --deep-pine-a30: #1E3D3430;
+  --deep-pine-a33: #1E3D3433;
+  --deep-pine-a40: #1E3D3440;
+  --deep-pine-a66: #1E3D3466;
+  --deep-pine-a70: #1E3D3470;
+  --deep-pine-a99: #1E3D3499;
+  --deep-pine-aa0: #1E3D34A0;
+  --deep-pine-ab0: #1E3D34B0;
+  --deep-pine-ac9: #1E3D34C9;
+  --deep-pine-acc: #1E3D34CC;
+  --paper-a0c: #F1ECDF0C;
+  --paper-a10: #F1ECDF10;
+  --paper-a14: #F1ECDF14;
+  --paper-a1a: #F1ECDF1A;
+  --paper-a1c: #F1ECDF1C;
+  --paper-a1f: #F1ECDF1F;
+  --paper-a22: #F1ECDF22;
+  --paper-a30: #F1ECDF30;
+  --paper-a33: #F1ECDF33;
+  --paper-a40: #F1ECDF40;
+  --paper-a44: #F1ECDF44;
+  --paper-a55: #F1ECDF55;
+  --paper-a66: #F1ECDF66;
+  --paper-a70: #F1ECDF70;
+  --paper-a99: #F1ECDF99;
+  --paper-ab0: #F1ECDFB0;
+  --paper-ac0: #F1ECDFC0;
+  --paper-ac9: #F1ECDFC9;
+  --paper-acc: #F1ECDFCC;
+  --paper-ad0: #F1ECDFD0;
+  --pine-a18: #2F5D5018;
+  --pine-a22: #2F5D5022;
+  --pine-a30: #2F5D5030;
+  --dune-a55: #B58A4F55;
+  --dune-a99: #B58A4F99;
+  --white-a22: #FFFFFF22;
+  --white-a55: #FFFFFF55;
+  --white-a99: #FFFFFF99;
+  --white-aaa: #FFFFFFAA;
+  --black-a12: #00000012;
+  --black-a88: #00000088;
+  --pine-shadow-a66: #0A1A1566;
+  --pine-shadow-a99: #0A1A1599;
+  --linen-a44: #F1E9D444;
+  --pine-moss-a22: #2C4A3B22;
+  --plum-ink-a26: #2B263826;
+  --plum-ink-a33: #2B263833;
+  --sc-gam-ink-a18: #2C231018;
+  --sc-gam-ink-a26: #2C231026;
+  --sc-gam-ink-a33: #2C231033;
+  --sc-gam-ink-a40: #2C231040;
+  --sc-gam-ink-a66: #2C231066;
+  --teal-deep-a1c: #16323C1C;
 }
