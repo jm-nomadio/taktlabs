@@ -9,4 +9,4 @@ disable-model-invocation: true
 3. If pages or styles changed and `npm run parity` exists, run it for the changed
    pages and list any visual differences from reference/site-v2/.
 4. Write the PR description for a phone screen: what changed, what to check on
-   the Vercel preview, and anything that needs Jonathan's decision. Under 12 lines.
+   the Cloudflare preview, and anything that needs Jonathan's decision. Under 12 lines.

@@ -11,14 +11,15 @@ Tagline: "Run on rhythm."
 - `npm run parity` screenshots reference vs Astro pages at 360/1280, light/dark.
   Playwright uses the system Chrome (`channel: 'chrome'`); do not run
   `npx playwright install`, its download hosts are blocked in cloud sessions.
-- Host: Vercel, connected to this GitHub repo. Every branch gets a Vercel preview
-  deployment; main becomes production. No adapter and no vercel.json unless a task needs one.
-  Never run the Vercel CLI (deploy, link, env, domains) from a session.
+- Host: Cloudflare Pages (free plan), connected to this GitHub repo. Every branch gets a
+  preview deployment; main becomes production. Build command `npm run build`, output `dist/`.
+  No adapter for a static site. Previews stay behind Cloudflare Access until launch.
+  Never run wrangler or any deploy CLI from a session.
 
 ## Where work happens
 - Most sessions are Claude Code cloud sessions on GitHub, started from phone or desktop.
   Each session works on its own branch and ends with a pull request.
-- Jonathan reviews on the pull request and the Vercel preview, often on a phone:
+- Jonathan reviews on the pull request and the Cloudflare preview, often on a phone:
   keep PR descriptions short, lead with what changed and what to check.
 
 ## Layout
