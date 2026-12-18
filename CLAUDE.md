@@ -6,7 +6,7 @@ Tagline: "Run on rhythm."
 
 ## Stack and commands
 - Astro (static output), TypeScript strict, plain CSS with brand tokens. No Tailwind.
-- Node 22.12 or later. In a fresh session or worktree, run `npm install` first.
+- Node 22.23.4 or later (Astro 7 needs it; .nvmrc pins the version). In a fresh session or worktree, run `npm install` first.
 - `npm run dev` local server · `npm run build` builds to dist/ · `npm run check` runs astro check
 - `npm run parity` screenshots reference vs Astro pages at 360/1280, light/dark.
   Playwright uses the system Chrome (`channel: 'chrome'`); do not run
@@ -36,9 +36,16 @@ Tagline: "Run on rhythm."
 - Colors only from tokens: Deep Pine #1E3D34, Pine #2F5D50, Paper #F1ECDF,
   Copper #D9622B, Dune #B58A4F. Copper is for one call to action per screen,
   through Cta.astro only. Dune is decorative (hairlines, underlines).
-- Type: JetBrains Mono for headings, labels and numbers; Space Grotesk for body. Self-hosted.
+  Shades site-v2 derives from these (panels, bands, cards, the darker CTA copper,
+  scene colors) live in src/styles/tokens.css as named tokens with a source comment.
+  No hex, rgb or named colors anywhere else in src/.
+- Type (as in site-v2): Space Grotesk for headings and body; JetBrains Mono for
+  labels, nav, numbers, breadcrumbs and code. Self-hosted from Fontsource.
 - Logos: only kit SVGs via <Logo name="...">. Never redraw, retype, recolor or
   edit a mark. Use `onlight` on Paper, `ondark` on Deep Pine or Pine.
+  The kit has 31 files: 29 marks plus 2 topo patterns (pattern/, not available
+  through Logo). The kit files are canonical; site-v2's `_v2` copies are not used.
+  Which topo pattern the site uses (kit file or site-v2's lighter stand-in) is still open.
 - Every page must work at 360px and 1280px, light and dark.
 - Scenes show their finished state without JavaScript and do not move under
   prefers-reduced-motion. Keep the pause button.
