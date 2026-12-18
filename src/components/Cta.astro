@@ -1,0 +1,11 @@
+---
+/**
+ * The primary call to action: the only place the copper CTA fill is used.
+ * One per screen, never two side by side (see CLAUDE.md brand rules).
+ */
+interface Props {
+  href: string;
+}
+const { href } = Astro.props;
+---
+<a class="btn cta" href={href}><slot /></a>

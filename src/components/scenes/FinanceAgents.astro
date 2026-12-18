@@ -1,0 +1,13 @@
+---
+// Scene: sc-fin. Shows its finished state without JavaScript; site.ts animates it while visible.
+// Markup copied from reference/site-v2/index.html; keep it word for word.
+interface Props {
+  /** Accessible description. Leave out where the scene is decorative (tile thumbnails). */
+  label?: string;
+}
+const { label } = Astro.props;
+---
+<div class="scene sc-fin" role={label ? 'img' : undefined} aria-label={label}><div class="in"><div class="lw">
+<div><div class="led"><div class="hd"><span>Area</span><span>What does not match</span><span>Tag</span></div><div class="rw p0"><b>Receivables</b><span>Won renewal with no invoice</span><span class="tg t-lk sw"><span class="b1">Likely cause</span><span class="b2">Explained</span></span></div><div class="rw p1"><b>Recurring revenue</b><span>Contract and billing disagree</span><span class="tg t-ex">Explained</span></div><div class="rw p2"><b>Payables and card spend</b><span>Card charge with no matching bill</span><span class="tg t-un">Unexplained</span></div><div class="rw p3"><b>Close control</b><span>Open item before the cutoff</span><span class="tg t-ex">Explained</span></div></div><p class="note">Read-only agents. They never write to a system of record or contact anyone.</p></div>
+<div class="brief p5"><h4>Daily brief, ranked</h4><ol><li class="p6"><span>Unexplained first<small>Needs a person to look</small></span></li><li class="p7"><span>Likely cause, re-checked<small>Second opinion each morning</small></span></li><li class="p8"><span>Explained, for the record<small>Money ties out and is paid</small></span></li></ol></div>
+</div></div></div>

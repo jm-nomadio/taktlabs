@@ -1,0 +1,15 @@
+---
+// Scene: sc-hub. Shows its finished state without JavaScript; site.ts animates it while visible.
+// Markup copied from reference/site-v2/index.html; keep it word for word.
+interface Props {
+  /** Accessible description. Leave out where the scene is decorative (tile thumbnails). */
+  label?: string;
+}
+const { label } = Astro.props;
+---
+<div class="scene sc-hub" role={label ? 'img' : undefined} aria-label={label}><div class="in"><div class="hw">
+<div class="htop"><div class="sys p1"><b>Cash forecast</b><span>Rebuilds every morning, holds on stale data</span><i>Agent</i></div><div class="sys p2"><b>Finance agents</b><span>Compare systems that should agree</span><i>Agents</i></div><div class="sys p3"><b>Marketing agents</b><span>A strategist ranks the priorities</span><i>Agents</i></div><div class="sys q p4"><b>Quote builder</b><span>One rate card, visible special prices</span><i>App</i></div></div>
+<div class="rail p5" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="base p0"><b>Shared business rules</b><span>Written definitions every agent loads before it answers</span></div>
+<div class="hout"><span class="chip p6">Short ranked briefs in team chat</span><span class="chip dk p7">People decide what happens next</span></div>
+</div></div></div>
