@@ -1,0 +1,38 @@
+---
+/**
+ * Renders one logo kit file, unchanged, as an <img>.
+ * name: the kit file name without .svg, e.g. "takt_logo_horizontal_onlight".
+ * Use `onlight` marks on Paper and `ondark` marks on Deep Pine or Pine.
+ * Patterns (topo) are not logos and are not available here.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'alt' | 'width' | 'height'> {
+  name: string;
+  /** Required. Pass "" when the mark is decorative. */
+  alt: string;
+  /** Rendered width in px. Height follows the file's aspect ratio. */
+  width?: number;
+}
+
+type SvgAsset = { src: string; width: number; height: number };
+
+const files = import.meta.glob<{ default: SvgAsset }>(
+  '../assets/brand/{app-icon,badge,icon,lockup,symbol}/*.svg',
+  { eager: true },
+);
+
+const marks = new Map(
+  Object.entries(files).map(([path, mod]) => [path.split('/').pop()!.replace(/\.svg$/, ''), mod.default]),
+);
+
+const { name, alt, width, ...rest } = Astro.props;
+const mark = marks.get(name);
+if (!mark) {
+  throw new Error(`Logo: no kit file named "${name}". Available: ${[...marks.keys()].sort().join(', ')}`);
+}
+
+const w = width ?? mark.width;
+const h = Math.round((w * mark.height) / mark.width);
+---
+<img src={mark.src} width={w} height={h} alt={alt} decoding="async" {...rest} />
