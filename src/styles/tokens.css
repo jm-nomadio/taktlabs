@@ -1,0 +1,135 @@
+/*
+ * Takt Labs brand tokens. The only file in src/ that may contain color values.
+ *
+ * Sources:
+ *   reference/brand-book/tokens.json  (brand core, semantic, type, spacing, radius)
+ *   reference/site-v2/css/site.css    (site theme tokens, derived from the brand core)
+ *
+ * Site theme tokens keep site-v2's short names so global.css can be ported
+ * one-to-one. Later ports add their own derived tokens here, with a source comment.
+ */
+
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+
+:root {
+  /* Brand core (brand-book tokens.json) */
+  --paper: #F1ECDF;
+  --deep-pine: #1E3D34;
+  --pine: #2F5D50;
+  --copper: #D9622B; /* one call to action per screen, via Cta.astro only */
+  --dune: #B58A4F;   /* decorative only: hairlines, underlines. Never text */
+
+  /* Fonts: self-hosted variable fonts from Fontsource */
+  --font-sans: "Space Grotesk Variable", "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* site-v2 names: --sans for headings and body, --code for labels, nav, numbers.
+     site-v2 sets --mono to the sans stack; kept so ported rules resolve the same way. */
+  --sans: var(--font-sans);
+  --code: var(--font-mono);
+  --mono: var(--font-sans);
+
+  /* Type scale (brand-book) */
+  --text-label: 12px;      /* line height 16px, 0.08em tracking */
+  --text-caption: 12px;    /* line height 18px */
+  --text-body-sm: 14px;    /* line height 22px */
+  --text-body: 16px;       /* line height 26px */
+  --text-body-lg: 18px;    /* line height 28px */
+  --text-h2: 24px;         /* line height 30px */
+  --text-h1: 40px;         /* line height 46px */
+  --text-display: 72px;    /* line height 76px */
+
+  /* Spacing (brand-book) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radius (brand-book; --rad from site-v2) */
+  --radius-0: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-app: 22%;
+  --rad: 22px;
+
+  /* Semantic, light (brand-book) */
+  --accent: var(--copper);
+  --accent-secondary: var(--dune);
+  --on-accent: var(--deep-pine);
+  --surface: var(--paper);
+  --surface-raised: var(--paper);
+  --ink-muted: #1E3D34CC;
+
+  /* Site theme, light (site-v2 site.css :root, lines 11-14 and 420) */
+  --bg: var(--paper);
+  --ink: var(--deep-pine);
+  --muted: #1E3D34C9;   /* deep pine at 79% */
+  --line: #1E3D3430;    /* deep pine at 19%: hairlines and borders */
+  --panel: #E7E3D7;     /* paper, one step darker */
+  --raised: #F6F2E8;    /* paper, one step lighter */
+  --nf: var(--paper);
+  --lit: var(--pine);
+  --litink: var(--paper);
+  --edge: #1E3D3470;    /* deep pine at 44% */
+  --pk: var(--deep-pine);
+  --btn: var(--deep-pine);
+  --btnink: var(--paper);
+  --band2: #DCE7DB;     /* pale pine band behind alternate sections */
+  --card: #FBF9F3;      /* near-white paper card */
+  --cta: #BD4F1A;       /* copper, darkened for white label contrast (site-v2 v4) */
+  --cta-h: #A94316;     /* cta hover */
+  color-scheme: light;
+}
+
+/* Site theme, dark. Same values in two places, as in site-v2:
+   the system preference (unless the user chose light) and an explicit choice. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    --surface: var(--deep-pine);
+    --surface-raised: var(--pine);
+    --ink-muted: #F1ECDFCC;
+    --bg: var(--deep-pine);
+    --ink: var(--paper);
+    --muted: #F1ECDFC9;
+    --line: #F1ECDF30;
+    --panel: #19342C;   /* deep pine, one step darker */
+    --raised: #244A3F;  /* between deep pine and pine */
+    --nf: var(--pine);
+    --lit: var(--paper);
+    --litink: var(--deep-pine);
+    --edge: #F1ECDF70;
+    --pk: var(--paper);
+    --btn: var(--paper);
+    --btnink: var(--deep-pine);
+    --band2: #183229;
+    --card: #2A5246;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme=dark] {
+  --surface: var(--deep-pine);
+  --surface-raised: var(--pine);
+  --ink-muted: #F1ECDFCC;
+  --bg: var(--deep-pine);
+  --ink: var(--paper);
+  --muted: #F1ECDFC9;
+  --line: #F1ECDF30;
+  --panel: #19342C;
+  --raised: #244A3F;
+  --nf: var(--pine);
+  --lit: var(--paper);
+  --litink: var(--deep-pine);
+  --edge: #F1ECDF70;
+  --pk: var(--paper);
+  --btn: var(--paper);
+  --btnink: var(--deep-pine);
+  --band2: #183229;
+  --card: #2A5246;
+  color-scheme: dark;
+}
