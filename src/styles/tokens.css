@@ -83,6 +83,11 @@
   --card: #FBF9F3;      /* near-white paper card */
   --cta: #BD4F1A;       /* copper, darkened for white label contrast (site-v2 v4) */
   --cta-h: #A94316;     /* cta hover */
+  /* Deliberate exception, approved 2026-12-18: the CTA label is white, not a brand
+     color. White on --cta is 4.89:1 and on --cta-h 6.00:1 (WCAG AA for normal text).
+     White on brand Copper would be 3.66:1 and Deep Pine on --cta 2.42:1, so neither
+     works. Use only for the label inside Cta.astro. Same in light and dark. */
+  --cta-ink: #FFFFFF;
   color-scheme: light;
 }
 
