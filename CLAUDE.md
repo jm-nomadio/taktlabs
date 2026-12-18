@@ -43,6 +43,9 @@ Tagline: "Run on rhythm."
 - Copper is for one call to action per screen, through Cta.astro only. The CTA fill
   is the darker copper `--cta` (#BD4F1A, hover `--cta-h` #A94316) with a white label
   `--cta-ink`: a deliberate exception to the brand colors, 4.89:1 contrast.
+  Never two primary (copper) buttons on one screen or side by side. Every other
+  button, including fake buttons inside scenes and mockups, is Deep Pine with a
+  Paper label (like `.btn` and `.btn2`), never `--cta` or `--copper`.
   Dune is decorative (hairlines, underlines).
 - Type (as in site-v2): Space Grotesk for headings and body; JetBrains Mono for
   labels, numbers and code (also nav and breadcrumbs). Both self-hosted from
