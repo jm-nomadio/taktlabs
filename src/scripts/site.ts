@@ -4,6 +4,8 @@
    prefers-reduced-motion nothing moves.
    One change from site-v2: with no stored choice the theme follows the device setting. */
 
+import { MESSAGES } from '../../functions/_lib/messages.ts';
+
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 const DARK = matchMedia('(prefers-color-scheme: dark)');
 
@@ -60,22 +62,34 @@ fit();
 addEventListener('resize', fit);
 if ('ResizeObserver' in window) document.querySelectorAll('.thumb').forEach((t) => new ResizeObserver(fit).observe(t));
 
-// The audit form is not wired to anything (needs Jonathan's approval): it only explains that.
+// The audit form posts to /api/audit (functions/api/audit.ts). Without JavaScript the
+// browser posts it and comes back to #sent or #failed; with it, the answer shows in place.
 const f = document.getElementById('audit-form') as HTMLFormElement | null;
 if (f) {
   const msg = document.getElementById('audit-msg');
-  f.addEventListener('submit', (e) => {
+  f.noValidate = true; // the script shows its own message instead of the browser's
+  let busy = false;
+  f.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!msg) return;
+    if (!msg || busy) return;
     msg.hidden = false;
     if (!f.checkValidity()) {
       const bad = f.querySelector<HTMLElement>(':invalid');
-      msg.textContent = 'Fill in every field, with a working email, and try again.';
+      msg.textContent = MESSAGES.invalid;
       bad?.focus();
       return;
     }
-    msg.textContent = "This form isn't connected yet, so nothing was sent. Nothing you typed was stored.";
+    busy = true;
+    try {
+      const res = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { accept: 'application/json' } });
+      const data = (await res.json()) as { ok?: boolean; message?: string };
+      msg.textContent = data.message || (data.ok ? MESSAGES.sent : MESSAGES.unavailable);
+      if (data.ok) f.reset();
+    } catch {
+      msg.textContent = MESSAGES.unavailable;
+    } finally {
+      busy = false;
+    }
   });
 }
 
-export {};

@@ -219,6 +219,8 @@ details p{padding:0 0 18px;color:var(--muted);max-width:66ch}
 .form .btn.cta{justify-self:start}
 .msg{font:700 15px/1.5 var(--mono);border:1.5px solid var(--ink);padding:12px 14px}
 .msg[hidden]{display:none}
+.form .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.form .note{display:none}.form .note:target{display:block}
 @media(max-width:560px){.form .btn.cta{justify-self:stretch}}
 
 /* about */

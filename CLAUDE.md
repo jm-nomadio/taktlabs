@@ -32,6 +32,8 @@ Tagline: "Run on rhythm."
   are one-off pages in src/pages/proof/.
 - src/styles/tokens.css (brand tokens), global.css (ported site.css)
 - src/scripts/site.ts: scene start/pause, pause button, thumbnail scaling, theme, audit form
+- functions/api/audit.ts: the audit form's Pages Function (D1 save, then pluggable senders in
+  functions/_lib/senders/); migrations/ has the D1 schema; tests/ has `npm test`. See README.
 - src/assets/brand/: logo kit SVGs, copied unchanged. Read-only.
 - reference/: read-only source material, never built or deployed. See reference/README.md.
   reference/site-v2/ is the visual and copy source of truth.
@@ -92,3 +94,6 @@ Tagline: "Run on rhythm."
 - Before a pull request run /preflight.
 - Never deploy, change DNS, connect a domain, wire the audit form, add
   analytics or publish anything. Those need Jonathan's explicit approval.
+  The audit form code exists but every service is off: binding D1, setting the Turnstile or
+  Brevo keys, or signing up for anything is his step, never a session's. Before D1 is bound,
+  the page's "isn't connected yet" hint must be replaced in a copy PR.
