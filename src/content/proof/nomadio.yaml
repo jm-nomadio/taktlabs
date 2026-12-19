@@ -1,0 +1,55 @@
+# Ported word for word from reference/site-v2/proof/nomadio.html.
+# HTML fields are rendered as is: keep the markup and the curly quotes.
+order: 1
+title: "Ten-agent marketing team"
+description: "How a team of ten scheduled AI agents runs marketing for a one-founder software product, with a review level the owner chooses."
+ph: C
+crumb: "<a href=\"/proof/\">Proof</a> / Agent teams and automation"
+h1: "A ten-agent marketing team for a software product"
+lede: "Nomadio is our own product: mobile guides for people who rent out vans, RVs, boats, and cabins. A team of scheduled AI agents keeps its marketing moving, and the founder chooses how much to review before anything goes out."
+facts:
+  - dt: "Industry"
+    dd: "Software for rental owners"
+  - dt: "Who it serves"
+    dd: "One founder"
+  - dt: "Built with"
+    dd: "Scheduled Claude agents, GitHub Actions, an image model, a social scheduler"
+scene: Nomadio
+sceneLabel: "An illustrative week: search data feeds a strategist and a CMO agent, who make a weekly plan. Blog drafts, daily social drafts, a LinkedIn draft, and outreach drafts are laid out across the week, with a review at the end. A setting controls how much is reviewed before it goes out."
+sections:
+  - |-
+    <section class="band" aria-labelledby="h-prob"><div class="wrap prob">
+    <div><h2 id="h-prob">The problem</h2><p class="bigq">One founder runs Nomadio. The blog, social, LinkedIn, and partner outreach all need to keep shipping, and one person can’t write all of it. Nothing should go out under the founder’s name without a look first.</p><p class="para">Written for this page.</p></div>
+    <div><h2>How it works</h2><ol class="tl"><li><p>A strategist agent keeps a rolling editorial calendar from weekly search data. A CMO agent picks the week’s theme and assigns the work.</p></li><li><p>The founder looks over the weekly plan. The social agent only makes posts from a reviewed plan.</p></li><li><p>A writer agent drafts blog posts. Two cover image options and automated checks (required fields, SEO length limits, banned phrases, minimum word count) run on their own.</p></li><li><p>An editor agent edits the post and picks a cover. If something is off, it leaves the post open and says why.</p></li><li><p>Reviewed posts land in the product as drafts with a 48-hour hold. They go live only if auto-publish is switched on, and any post can be held.</p></li><li><p>The social agent turns the plan into drafts in the scheduler. Drafts only: a person taps post on the ones worth sending.</p></li></ol></div></div></section>
+  - |-
+    <section class="band" aria-labelledby="h-team"><div class="wrap">
+    <h2 id="h-team">The team: ten agents, each with one job</h2>
+    <ul class="team">
+    <li><b>CMO</b><span>Weekly brief: picks the theme and assigns work</span></li>
+    <li><b>Content and SEO strategist</b><span>Weekly plan, plus a monthly SEO audit</span></li>
+    <li><b>Blog writer</b><span>Drafts posts twice a week</span></li>
+    <li><b>Editor</b><span>Edits, picks covers, flags problems</span></li>
+    <li><b>Social</b><span>Daily drafts from the weekly plan</span></li>
+    <li><b>LinkedIn and founder voice</b><span>Weekly drafts in the founder’s voice</span></li>
+    <li><b>Partnerships and fleet</b><span>Drafts outreach. A person sends every email</span></li>
+    <li><b>Market intel</b><span>Monthly look at the market</span></li>
+    <li><b>Chief of staff</b><span>Monday digest of what happened and what’s next</span></li>
+    <li><b>Performance and lessons</b><span>Weekly review of what worked</span></li>
+    </ul>
+    <p class="small" style="margin-top:16px">The video side has its own six-agent pipeline: <a href="/proof/video-pipeline/">see how it works</a>.</p>
+    </div></section>
+  - |-
+    <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
+    <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">The founder looks over the weekly plan, publishes the posts, and taps post on each social draft. Auto-publish is a switch to turn on once a lane is trusted. Your setup could start anywhere on the dial.</p><div class="dialc" role="img" aria-label="Review level: Review each"><span class="on">Review each</span><span class="">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it runs today:</b> review each. You can set yours anywhere on this dial.</p></div>
+    <div><h3>Where it checks in today</h3><ul class="ticks"><li>Weekly plan: reviewed before work starts</li><li>Blog posts: a person publishes them, or holds one. Auto-publish is available as a switch</li><li>Social: drafts wait in the scheduler until a person taps post</li><li>Partner outreach: the agent drafts, and a person sends every email</li><li>New taglines: agents can propose them, and a person chooses</li></ul></div>
+    </div></section>
+  - |-
+    <section class="band" aria-labelledby="h-out"><div class="wrap">
+    <h2 id="h-out">What changed</h2><div class="out" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><span class="tag">Result</span><p>Blog posts have gone through the whole pipeline: drafted, checked, edited by the editor agent, and queued as drafts.</p></div><div><span class="tag">Delivered</span><p>The video pipeline produced a 27-second video end to end, with all render checks passing.</p></div><div><span class="tag">Caught</span><p>When a render fails, the pipeline opens a tracked issue instead of failing quietly.</p></div></div></div></section>
+  - |-
+    <section class="band" aria-labelledby="h-yours"><div class="wrap">
+    <h2 id="h-yours">What this could look like in your business</h2>
+    <p class="lede">Examples of the same pattern adapted to other owner-run businesses. These are ideas, not past clients.</p>
+    <div class="cards yrs"><article class="card"><h3>A contractor</h3><p>Agents draft a monthly project spotlight, before-and-after captions, and review-request emails. You choose whether to review a one-page plan each week and tap send, or let routine posts go out on their own.</p></article><article class="card"><h3>A clinic</h3><p>Agents draft patient-education posts from your approved topic list and check them against your rules, like no claims beyond your own handouts. You choose whether the office reviews every post or only the ones that get flagged.</p></article><article class="card"><h3>An agency</h3><p>Agents draft client newsletters and social calendars in each client’s voice, run your style checks, and queue drafts for the account lead. Review every draft at first, then relax it for the clients you trust.</p></article></div>
+    <nav class="pn" aria-label="More proof" style="margin-top:36px"><a href="/proof/command-center/">Previous: Chief of staff and agent team</a><a href="/proof/video-pipeline/">Next: Six-agent video pipeline</a></nav>
+    </div></section>

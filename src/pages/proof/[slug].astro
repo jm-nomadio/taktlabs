@@ -1,0 +1,45 @@
+---
+// A proof case study, from src/content/proof/<slug>.yaml.
+// Template ported from the site-v2 case pages (reference/site-v2/proof/nomadio.html and others).
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import SceneWrap from '../../components/SceneWrap.astro';
+import Nomadio from '../../components/scenes/Nomadio.astro';
+import FinanceAgents from '../../components/scenes/FinanceAgents.astro';
+import ReportingAgents from '../../components/scenes/ReportingAgents.astro';
+import BusinessRules from '../../components/scenes/BusinessRules.astro';
+import CashForecast from '../../components/scenes/CashForecast.astro';
+import MarketingAgents from '../../components/scenes/MarketingAgents.astro';
+import QuoteBuilder from '../../components/scenes/QuoteBuilder.astro';
+import CommandCenter from '../../components/scenes/CommandCenter.astro';
+import GameProcessor from '../../components/scenes/GameProcessor.astro';
+import VideoPipeline from '../../components/scenes/VideoPipeline.astro';
+import AdvantureSeason from '../../components/scenes/AdvantureSeason.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('proof');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'proof'>;
+}
+const p = Astro.props.entry.data;
+const scenes = {
+  Nomadio, FinanceAgents, ReportingAgents, BusinessRules, CashForecast, MarketingAgents,
+  QuoteBuilder, CommandCenter, GameProcessor, VideoPipeline, AdvantureSeason,
+};
+const Scene = scenes[p.scene];
+---
+<Base title={p.title} description={p.description} current="proof">
+<section class={`ph ${p.ph}`} aria-labelledby="h1"><div class="wrap">
+<div class="top2"><div><p class="crumb" set:html={p.crumb} /><h1 id="h1" set:html={p.h1} /><p class="lede" set:html={p.lede} /></div>
+<dl class="frow">{p.facts.map((f) => <div><dt set:html={f.dt} /><dd set:html={f.dd} /></div>)}</dl></div></div>
+<SceneWrap><Scene label={p.sceneLabel} /></SceneWrap></section>
+<Fragment set:html={p.sections.join('\n')} />
+<section class="band ctab topo" aria-labelledby="h-cta"><div class="wrap">
+<div><h2 id="h-cta">Something like this in your business?</h2><p class="lede">Start with a free workflow audit. We map where the hours go, then decide together whether a build like this is worth it.</p></div>
+<div class="acts"><Cta href="/audit/">Get a free workflow audit</Cta></div>
+</div></section>
+</Base>

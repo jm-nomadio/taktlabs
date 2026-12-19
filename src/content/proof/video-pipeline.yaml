@@ -1,0 +1,38 @@
+# Ported word for word from reference/site-v2/proof/video-pipeline.html.
+# HTML fields are rendered as is: keep the markup and the curly quotes.
+order: 10
+title: "Six-agent video pipeline"
+description: "How six AI agents take a short video from idea to render, with automatic checks and a listen-through you can dial up or down."
+ph: B
+crumb: "<a href=\"/proof/\">Proof</a> / Content engines"
+h1: "A six-agent pipeline for short videos"
+lede: "Part of the marketing system for Nomadio. Six agents take a short video from a customer problem to a finished vertical reel, and each one gets a listen before it posts."
+facts:
+  - dt: "Industry"
+    dd: "Software marketing"
+  - dt: "Who it serves"
+    dd: "One founder"
+  - dt: "Built with"
+    dd: "Scheduled Claude agents, text-to-speech, a video renderer, a social scheduler"
+scene: VideoPipeline
+sceneLabel: "Six agents in a film strip: strategist, scriptwriter, storyboarder, story editor, producer, and reviewer. The story editor can send work back. A finished vertical reel with word-timed captions renders, and then it waits to be listened to."
+sections:
+  - |-
+    <section class="band" aria-labelledby="h-prob"><div class="wrap">
+    <div class="prob"><div><h2 id="h-prob">The problem</h2></div><div><p class="bigq" style="margin-top:0">Short videos work, but scripting, storyboarding, rendering, and checking each one takes hours a founder doesn’t have. And nothing should post that hasn’t been watched and heard.</p><p class="para">Written for this page.</p></div></div>
+    <div class="stepsec" style="margin-top:clamp(36px,5vw,64px)"><h2>How it works</h2><ol class="sc"><li><p>A strategist agent picks a customer pain point from a library of them.</p></li><li><p>A scriptwriter and a storyboarder agent turn it into a script and a shot plan.</p></li><li><p>A storyboard editor agent passes it, sends it back for revision, or restarts the strategy. After two trips back at any stage, the agents stop and ask a person.</p></li><li><p>Only after a pass does a producer agent start the render: a vertical reel, a cover frame, a caption, word-timed captions, and a QA report.</p></li><li><p>A reviewer agent checks the render report, frames, and caption, then ships it, sends it back, or flags the render.</p></li><li><p>The social agent saves it as a draft in the scheduler. The reviewer can’t hear audio, so a person listens to each video before tapping post.</p></li></ol></div></div></section>
+  - |-
+    <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
+    <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">Each video gets a listen before it posts, because the reviewer agent can’t hear audio. A team with a tighter template could spot-check instead.</p><div class="dialc" role="img" aria-label="Review level: Review each"><span class="on">Review each</span><span class="">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it runs today:</b> review each. You can set yours anywhere on this dial.</p></div>
+    <div><h3>Where it checks in today</h3><ul class="ticks"><li>Listening: a person plays each video before it posts</li><li>Posting: a person taps post on each social draft</li><li>Stuck agents: after two trips back they stop and ask</li><li>New taglines: agents can propose them, and a person chooses</li></ul></div>
+    </div></section>
+  - |-
+    <section class="band" aria-labelledby="h-out"><div class="wrap">
+    <h2 id="h-out">What changed</h2><div class="out" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><span class="tag">Delivered</span><p>The agents produced a 27-second video end to end, with all render checks passing.</p></div><div><span class="tag">Caught</span><p>Story checks run automatically: the beats stay in order, no unverified claims, titles fit.</p></div><div><span class="tag">Caught</span><p>A failed voice step opens a pipeline-failure issue instead of quietly falling back.</p></div></div></div></section>
+  - |-
+    <section class="band" aria-labelledby="h-yours"><div class="wrap">
+    <h2 id="h-yours">What this could look like in your business</h2>
+    <p class="lede">Examples of the same pattern adapted to other owner-run businesses. These are ideas, not past clients.</p>
+    <div class="cards yrs"><article class="card"><h3>A contractor</h3><p>20 to 30 second job-site explainers drafted from your photo library and your most common questions. You choose how closely to watch each cut before it posts.</p></article><article class="card"><h3>A clinic</h3><p>Short “what to expect at your first visit” videos scripted only from your approved materials. You choose how closely to check the words and the takes.</p></article><article class="card"><h3>An agency</h3><p>First-cut social videos for clients, each with a QA report, so account leads review a finished draft instead of a blank page.</p></article></div>
+    <nav class="pn" aria-label="More proof" style="margin-top:36px"><a href="/proof/nomadio/">Previous: Ten-agent marketing team</a><a href="/proof/advanture-season/">Next: Review-first content workflow</a></nav>
+    </div></section>

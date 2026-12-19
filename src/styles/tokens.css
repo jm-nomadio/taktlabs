@@ -132,6 +132,9 @@
   --signal-green: #7FB69A; /* cmd health ok */
   --signal-amber: #E1B866; /* cmd health warn */
   --sc-mb-bg: #E4ECE4; /* mb and wbt scene ground */
+  --sb-green: #DDE7DB; /* small-builds scene tint (proof/small-builds.html) */
+  --sb-mist: #E3E9E6; /* small-builds scene tint (proof/small-builds.html) */
+  --sb-lilac: #EAE4F0; /* small-builds scene tint (proof/small-builds.html) */
   --sc-smt-bg: #EDE6D4; /* smt scene ground */
   --bw-bar: #EFEBDF; /* browser mock bar */
   --wbar: #EFEAE0; /* window mock bar */
@@ -185,6 +188,7 @@
   --pine-a18: #2F5D5018;
   --pine-a22: #2F5D5022;
   --pine-a30: #2F5D5030;
+  --pine-a40: #2F5D5040; /* adv hiker halo (proof/advanture-season.html) */
   --dune-a55: #B58A4F55;
   --dune-a99: #B58A4F99;
   --white-a22: #FFFFFF22;

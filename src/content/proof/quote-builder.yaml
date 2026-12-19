@@ -1,0 +1,38 @@
+# Ported word for word from reference/site-v2/proof/quote-builder.html.
+# HTML fields are rendered as is: keep the markup and the curly quotes.
+order: 7
+title: "Pricing and quote builder"
+description: "A pricing and quote builder that replaced a sales spreadsheet: one central rate card, approved discounts only, and a shareable branded quote."
+ph: B
+crumb: "<a href=\"/proof/\">Proof</a> / <a href=\"/proof/reporting-agents/\">B2B software company</a> / Apps and internal tools"
+h1: "A pricing and quote builder that replaced a sales spreadsheet"
+lede: "Built inside a B2B software company. Reps price a deal in a web app instead of a complex spreadsheet, and every quote comes from one rate card that sales ops owns."
+facts:
+  - dt: "Industry"
+    dd: "B2B software"
+  - dt: "Who it serves"
+    dd: "Sales reps, plus an admin view for sales operations"
+  - dt: "Built with"
+    dd: "A web app with an admin panel"
+scene: QuoteBuilder
+sceneLabel: "A rep enters a package, users, term, and reseller on the left. The quote on the right applies a volume tier, a term discount, and a reseller margin from one rate card, shows any non-standard price as a visible special price, and ends in a shareable branded link."
+sections:
+  - |-
+    <section class="band" aria-labelledby="h-prob"><div class="wrap prob">
+    <div><h2 id="h-prob">The problem</h2><p class="bigq">Reps priced deals in a complex spreadsheet. Tier, term, and reseller pricing came out inconsistent, and quotes were hard to share.</p><p class="para">The problem as the team described it, paraphrased.</p></div>
+    <div><h2>How it works</h2><ol class="tl"><li><p>The rep enters the package, the number of users, the term, and any reseller.</p></li><li><p>The pricing engine applies volume tiers, term discounts, and reseller margin models from one central rate card.</p></li><li><p>Only approved discounts apply automatically. Anything else shows up as a visible special price.</p></li><li><p>Sales ops maintains rates, discounts, and margins in an admin panel, not in code.</p></li><li><p>The rep saves the quote and shares a branded link. Internal discount logic is hidden from the customer’s view.</p></li></ol></div></div></section>
+  - |-
+    <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
+    <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">Reps build and share quotes on their own. The guardrail is structural: sales ops owns the rate card, only approved discounts apply automatically, and anything else shows as a visible special price.</p><div class="dialc" role="img" aria-label="Review level: On its own"><span class="">Review each</span><span class="">Spot-check</span><span class="on">On its own</span></div><p class="dialcap"><b>How it runs today:</b> on its own. You can set yours anywhere on this dial.</p></div>
+    <div><h3>Where it checks in today</h3><ul class="ticks"><li>The rate card, discounts, and margins: owned by sales ops</li><li>Special prices: shown as exceptions, never hidden</li><li>Pricing settings: admin-only</li><li>Quotes: the rep builds and sends every one</li></ul></div>
+    </div></section>
+  - |-
+    <section class="band" aria-labelledby="h-out"><div class="wrap">
+    <h2 id="h-out">What changed</h2><div class="out" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><span class="tag q">Qualitative</span><p>Reps produce consistent quotes in minutes without editing a spreadsheet.</p></div><div><span class="tag q">Qualitative</span><p>Pricing rules live in one place that sales ops can update.</p></div></div></div></section>
+  - |-
+    <section class="band" aria-labelledby="h-yours"><div class="wrap">
+    <h2 id="h-yours">What this could look like in your business</h2>
+    <p class="lede">Examples of the same pattern adapted to other owner-run businesses. These are ideas, not past clients.</p>
+    <div class="cards yrs"><article class="card"><h3>A contractor</h3><p>A quote builder with your price list built in, so every estimate is consistent and can be sent as a link.</p></article><article class="card"><h3>A clinic</h3><p>A treatment-plan estimator with your fee schedule and approved package prices, so front-desk estimates always match.</p></article><article class="card"><h3>An agency</h3><p>A proposal builder with your rate card and approved discounts, so every proposal prices the same way.</p></article></div>
+    <nav class="pn" aria-label="More proof" style="margin-top:36px"><a href="/proof/marketing-agents/">Previous: Marketing agent team</a><a href="/proof/business-rules/">Next: Shared business rules</a></nav>
+    </div></section>

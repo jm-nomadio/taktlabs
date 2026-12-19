@@ -1,0 +1,21 @@
+---
+// Scene: sc-cash. Shows its finished state without JavaScript; site.ts animates it while visible.
+// Markup copied from reference/site-v2/proof/index.html; keep it word for word.
+interface Props {
+  /** Accessible description. Leave out where the scene is decorative (tile thumbnails). */
+  label?: string;
+}
+const { label } = Astro.props;
+---
+<div class="scene sc-cash" role={label ? 'img' : undefined} aria-label={label}><div class="in">
+<div class="feeds"><span class="chip">Cash<i></i></span><span class="chip">Receivables<i></i></span><span class="stw"><span class="chip stale">Payables, stale <i></i></span><span class="chip fresh">Payables <i></i></span></span><span class="chip">Spend<i></i></span><span class="hold">A stale feed holds the run and retries</span></div>
+<div class="row2"><div>
+<svg viewBox="0 0 640 230" aria-hidden="true"><g class="gridl"><path d="M0 40H640M0 100H640M0 160H640M0 220H640"/></g>
+<path class="fband p5" d="M400 108 C450 90 500 70 560 78 L640 60 L640 160 L560 132 C500 128 450 150 400 128Z"/>
+<path class="act d1" pathLength="1" d="M0 150 C40 120 70 170 110 140 C150 110 170 90 210 120 C250 150 280 100 320 110 C350 117 380 120 400 118"/>
+<path class="now" d="M400 10V225"/>
+<path class="fc d3" pathLength="1" d="M400 118 C450 110 500 100 560 105 C590 107 620 100 640 100" style="stroke-dasharray:3 9"/></svg>
+<div class="axis"><span>Actuals, logged line by line</span><span>Today</span><span>Forecast</span></div>
+<span class="chip dk snap p6">Dated snapshot saved</span></div>
+<div class="ex p7"><h4>Exceptions only</h4><div class="p8"><b>Unusual payment</b><small>Likely cause proposed. Assigned to an owner.</small></div><div class="p9"><b>Late receivable</b><small>Likely cause proposed. Assigned to an owner.</small></div></div></div>
+</div></div>

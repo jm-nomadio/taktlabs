@@ -1,0 +1,38 @@
+# Ported word for word from reference/site-v2/proof/command-center.html.
+# HTML fields are rendered as is: keep the markup and the curly quotes.
+order: 8
+title: "Chief of staff and agent team"
+description: "A chief-of-staff agent and a small agent team for a one-person operator, with health checks and optional check-ins."
+ph: A
+crumb: "<a href=\"/proof/\">Proof</a> / Agent teams and automation"
+h1: "A chief of staff and agent team for a one-person operator"
+lede: "Jonathan’s own operating system. A chief-of-staff agent reads the day’s work every morning, tracks every project, checks that every scheduled agent actually ran, and hands multi-step jobs to a small agent team with check-ins wherever the owner wants them."
+facts:
+  - dt: "Industry"
+    dd: "One person, several businesses"
+  - dt: "Who it serves"
+    dd: "One operator"
+  - dt: "Built with"
+    dd: "Claude scheduled tasks, a small database as the hub, read-only code checks"
+scene: CommandCenter
+sceneLabel: "A morning brief ranks the day's top three. A health grid shows every scheduled agent's last run as green or yellow, and a watchdog restarts stalled missions. Missions move across a board from planned to working to review to done, handled by a lead, a researcher, a builder, and a reviewer."
+sections:
+  - |-
+    <section class="band" aria-labelledby="h-prob"><div class="wrap">
+    <div class="prob"><div><h2 id="h-prob">The problem</h2></div><div><p class="bigq" style="margin-top:0">Several projects and close to twenty scheduled agents run at once. Things break quietly, and decisions get lost in chat history.</p><p class="para">Written for this page.</p></div></div>
+    <div class="stepsec" style="margin-top:clamp(36px,5vw,64px)"><h2>How it works</h2><ol class="sc"><li><p>Each morning, sweep agents pull decisions, new tasks, and finished items from recent chats into one hub.</p></li><li><p>The morning brief checks every scheduled agent’s last run and marks it green, yellow, or red.</p></li><li><p>It ranks the day’s top three, proposes missions for multi-step work, and sends the brief to a phone.</p></li><li><p>When a mission starts, a lead agent plans it and assigns a researcher (read-only), a builder (drafts only), and a reviewer that checks work it didn’t make.</p></li><li><p>The reviewer passes the work or sends it back. Anything outward-facing, like publishing, buying something, or using a metric, waits for a go-ahead. That is the current setting, and it could be looser.</p></li><li><p>A watchdog restarts stalled missions every few hours.</p></li></ol></div></div></section>
+  - |-
+    <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
+    <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">Agents plan, draft and check each other’s work on their own. The outward-facing steps (publishing, spending, using a number in public) wait for a person.</p><div class="dialc" role="img" aria-label="Review level: Spot-check"><span class="">Review each</span><span class="on">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it runs today:</b> spot-check. You can set yours anywhere on this dial.</p></div>
+    <div><h3>Where it checks in today</h3><ul class="ticks"><li>Missions: they start when a person says so</li><li>Outward-facing steps: publishing, spending, and public numbers wait for a person</li><li>Other agents’ instructions: a person reviews changes</li><li>Scheduled tasks: a person turns them off</li></ul></div>
+    </div></section>
+  - |-
+    <section class="band" aria-labelledby="h-out"><div class="wrap">
+    <h2 id="h-out">What changed</h2><div class="out" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><span class="tag">Result</span><p>Seeded from existing chats, documents, code, and 13 scheduled tasks.</p></div><div><span class="tag">Result</span><p>Its first mission produced a website draft that passed review after one round of fixes, and surfaced eight decisions.</p></div><div><span class="tag">Caught</span><p>It flagged open pipeline failures, warned that an agent would stall without a plan to work from, and found a leftover test task.</p></div></div></div></section>
+  - |-
+    <section class="band" aria-labelledby="h-yours"><div class="wrap">
+    <h2 id="h-yours">What this could look like in your business</h2>
+    <p class="lede">Examples of the same pattern adapted to other owner-run businesses. These are ideas, not past clients.</p>
+    <div class="cards yrs"><article class="card"><h3>A contractor</h3><p>A morning brief across jobs, crews, and unpaid invoices, plus a check that every automation actually ran overnight.</p></article><article class="card"><h3>A clinic</h3><p>A daily operations brief for the practice manager, with tasks pulled from email and chat into one list.</p></article><article class="card"><h3>An agency</h3><p>An agent team for client deliverables: research, draft, review, and a check-in before anything goes to a client, if you want one.</p></article></div>
+    <nav class="pn" aria-label="More proof" style="margin-top:36px"><a href="/proof/game-processor/">Previous: Operations app</a><a href="/proof/nomadio/">Next: Ten-agent marketing team</a></nav>
+    </div></section>

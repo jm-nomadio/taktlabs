@@ -26,8 +26,10 @@ Tagline: "Run on rhythm."
 
 ## Layout
 - src/layouts/Base.astro: head, header, footer, theme toggle (one layout for every page)
-- src/components/: Cta, Tile, Card, Dial, Logo, scenes/<Name>.astro
-- src/content/proof/: one file per proof page; src/pages/proof/[slug].astro renders them
+- src/components/: Cta, Tile, Dial, Logo, SceneWrap, scenes/<Name>.astro
+- src/content/proof/: one YAML file per case study (schema in src/content.config.ts);
+  src/pages/proof/[slug].astro renders them. The proof index, small builds and websites
+  are one-off pages in src/pages/proof/.
 - src/styles/tokens.css (brand tokens), global.css (ported site.css)
 - src/scripts/site.ts: scene start/pause, pause button, thumbnail scaling, theme, audit form
 - src/assets/brand/: logo kit SVGs, copied unchanged. Read-only.
