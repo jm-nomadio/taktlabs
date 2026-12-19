@@ -9,15 +9,19 @@ import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import favicon from '../assets/brand/app-icon/takt_favicon.svg';
 import favicon16 from '../assets/brand/app-icon/takt_favicon_16.svg';
+import { LAUNCHED } from '../site.ts';
 
 interface Props {
   title: string;
   description: string;
   /** Which main nav item is the current section. */
   current?: 'services' | 'proof' | 'app' | 'about';
+  /** Set false on pages with no URL of their own (the 404 page): no canonical or og:url. */
+  canonical?: boolean;
 }
 
-const { title, description, current } = Astro.props;
+const { title, description, current, canonical: hasUrl = true } = Astro.props;
+const canonical = hasUrl ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 
 const nav = [
   { key: 'services', href: '/services/', label: 'Services' },
@@ -31,9 +35,16 @@ const nav = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
+    {!LAUNCHED && <meta name="robots" content="noindex" />}
     <title>{title}</title>
     <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Takt Labs" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href={favicon.src} />
     <link rel="icon" type="image/svg+xml" sizes="16x16" href={favicon16.src} />
     <!-- Theme: a stored choice wins; otherwise the device setting applies (tokens and global.css). -->

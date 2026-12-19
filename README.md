@@ -5,6 +5,29 @@ Private and unreleased. Nothing here is deployed to a public domain.
 
 Start with CLAUDE.md. Source material is in reference/ (read-only).
 
+## Launch
+
+The site is ready to launch but stays out of search engines until `LAUNCHED` in `src/site.ts`
+is flipped. While it is `false`, every page has `noindex` and `robots.txt` disallows everything.
+Once it is `true`, the noindex tags go and `robots.txt` allows all and points at `/sitemap.xml`.
+
+Your steps, in this order:
+1. Merge the audit-form copy PR, and switch the form on if you want it live at launch
+   (see "Audit form" below).
+2. In Cloudflare Pages, connect the domain to the project.
+3. Check `site` in `astro.config.mjs`. It is `https://runontakt.com`, and it sets the canonical
+   links, share tags and sitemap URLs. Change it if the site lives on `www.`.
+4. Flip `LAUNCHED` to `true` in a PR and merge it.
+5. Remove Cloudflare Access from the production domain.
+
+Also in place:
+- `public/_headers`: security headers (including a CSP) and long caching for hashed files.
+  A new third-party script or embed needs its host added to the CSP there.
+- `src/pages/404.astro`: served for any unknown path.
+- `src/pages/sitemap.xml.ts`: lists the fixed pages plus every case study. Add new one-off
+  pages to its list.
+- No share image yet: `og:image` and an apple-touch icon need a PNG, and the logo kit is SVG only.
+
 ## Audit form
 
 The form on /audit/ is plain HTML that posts to a Cloudflare Pages Function at `/api/audit`
