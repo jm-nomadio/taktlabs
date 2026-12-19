@@ -15,7 +15,7 @@ facts:
   - dt: "Built with"
     dd: "The CRM, web analytics, search, and SEO tools, ad platforms, social, a work board, team chat"
 scene: MarketingAgents
-sceneLabel: "Eight specialist agents report to a CMO strategist agent, which combines their work, resolves conflicts, and ranks the priorities for the week. Named owners accept, decline, or park each recommendation."
+sceneLabel: "Specialist agents report to a CMO strategist agent, which combines their work, resolves conflicts, and ranks the priorities for the week. Named owners accept, decline, or park each recommendation."
 sections:
   - |-
     <section class="band" aria-labelledby="h-prob"><div class="wrap">
@@ -31,7 +31,7 @@ sections:
     </div></div></section>
   - |-
     <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
-    <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">The agents recommend and the owners choose. Publishing, spending, and contacting people are things the agents do not do on their own at this company.</p><div class="dialc" role="img" aria-label="Review level: Spot-check"><span class="">Review each</span><span class="on">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it runs today:</b> spot-check. You can set yours anywhere on this dial.</p></div>
+    <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">The agents recommend and the owners choose. Publishing, spending, and contacting people are things the agents do not do on their own at this company.</p><div class="dialc" role="img" aria-label="Review level: Spot-check"><span class="">Review each</span><span class="on">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it’s set up:</b> spot-check. You can set yours anywhere on this dial.</p></div>
     <div><h3>Where it checks in today</h3><ul class="ticks"><li>Recommendations: owners accept, decline, or park each one</li><li>Content, ad, and website changes: a named person signs off</li><li>Publishing, spending, and contacting anyone: not done by the agents</li><li>The shared rulebook: changes are reviewed</li></ul></div>
     </div></section>
   - |-

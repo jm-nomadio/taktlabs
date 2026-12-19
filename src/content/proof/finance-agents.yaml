@@ -31,7 +31,7 @@ sections:
     </div></div></section>
   - |-
     <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
-    <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">The agents read and report on their own. People decide what happens next, and the agents never contact anyone. Another company might let routine findings close themselves.</p><div class="dialc" role="img" aria-label="Review level: Spot-check"><span class="">Review each</span><span class="on">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it runs today:</b> spot-check. You can set yours anywhere on this dial.</p></div>
+    <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">The agents read and report on their own. People decide what happens next, and the agents never contact anyone. Another company might let routine findings close themselves.</p><div class="dialc" role="img" aria-label="Review level: Spot-check"><span class="">Review each</span><span class="on">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it’s set up:</b> spot-check. You can set yours anywhere on this dial.</p></div>
     <div><h3>Where it checks in today</h3><ul class="ticks"><li>The brief: people read it and decide what happens</li><li>Sign-off: named people</li><li>Rule changes: a reviewed change request</li><li>Outreach: the agents never contact customers, vendors, or resellers</li></ul></div>
     </div></section>
   - |-

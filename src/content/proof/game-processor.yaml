@@ -19,7 +19,7 @@ sceneLabel: "Order tickets move across three stations: drop-off, the butcher que
 sections:
   - |-
     <section class="band" aria-labelledby="h-prob"><div class="wrap prob">
-    <div><h2 id="h-prob">The problem</h2><p class="bigq">Drop-off is a paper form. Time sheets are paper. Customers get after-the-fact texts when an order is ready.</p><p class="para">The problem as the team described it, paraphrased.</p></div>
+    <div><h2 id="h-prob">The problem</h2><p class="bigq">Drop-off is a paper form. Time sheets are paper. Customers get after-the-fact texts when an order is ready.</p><p class="para">Written for this page.</p></div>
     <div><h2>How it works</h2><ol class="tl"><li><p>The customer fills out the drop-off form on a phone or a counter tablet, with no login, and sees a live price estimate, clearly labelled as an estimate.</p></li><li><p>The front desk checks the animal in and gives it a tag number.</p></li><li><p>A butcher claims the order from the queue. Animal counts are credited automatically, so nobody keeps a tally on a sheet.</p></li><li><p>The butcher enters final weights per cut and presses Finalize. That locks the weights and creates the invoice, using the same formula as the estimate.</p></li><li><p>The customer gets a text that the order is ready, and pays by tap to pay.</p></li><li><p>Pickup closes the order. Butchers clock in and out with a PIN on a shared tablet, and the owner reviews shifts.</p></li></ol></div></div></section>
   - |-
     <section class="band" aria-labelledby="h-own"><div class="wrap">
@@ -31,12 +31,12 @@ sections:
     </div></div></section>
   - |-
     <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
-    <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">Staff do the work in the app. Finalizing locks the weights, and later edits go through the owner. Which edits need a sign-off is the owner’s setting.</p><div class="dialc" role="img" aria-label="Review level: Spot-check"><span class="">Review each</span><span class="on">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it runs today:</b> spot-check. You can set yours anywhere on this dial.</p></div>
+    <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">Staff do the work in the app. Finalizing locks the weights, and later edits go through the owner. Which edits need a sign-off is the owner’s setting.</p><div class="dialc" role="img" aria-label="Review level: Spot-check"><span class="">Review each</span><span class="on">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it’s set up:</b> spot-check. You can set yours anywhere on this dial.</p></div>
     <div><h3>Where it checks in today</h3><ul class="ticks"><li>The butcher presses Finalize</li><li>Edits after that: the owner’s sign-off</li><li>Timesheets: the owner reviews shifts</li><li>Prices: the owner sets and edits them</li></ul></div>
     </div></section>
   - |-
     <section class="band" aria-labelledby="h-out"><div class="wrap">
-    <h2 id="h-out">What changed</h2><div class="out" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><span class="tag">Delivered</span><p>Drop-off form, butcher queue, time clock, owner screens, customer texts, and tap to pay, plus a website for the shop.</p></div></div></div></section>
+    <h2 id="h-out">What changed</h2><div class="out" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><span class="tag">Scope</span><p>Drop-off form, butcher queue, time clock, owner screens, plus a website for the shop.</p></div></div></div></section>
   - |-
     <section class="band" aria-labelledby="h-yours"><div class="wrap">
     <h2 id="h-yours">What this could look like in your business</h2>
