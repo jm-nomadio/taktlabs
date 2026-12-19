@@ -1,0 +1,46 @@
+# Ported word for word from reference/site-v2/proof/cash-forecast.html.
+# HTML fields are rendered as is: keep the markup and the curly quotes.
+order: 5
+title: "Daily cash forecasting agent"
+description: "A daily cash forecasting agent that holds on stale data, ties out to the books, triages exceptions, and asks a named person to sign off the baseline."
+ph: B
+crumb: "<a href=\"/proof/\">Proof</a> / <a href=\"/proof/reporting-agents/\">B2B software company</a> / Reporting and decision support"
+h1: "A daily cash forecasting agent"
+lede: "Built inside a B2B software company. The cash forecast rebuilds itself every morning, refuses to publish stale numbers, and sends people only the exceptions they need to decide on."
+facts:
+  - dt: "Industry"
+    dd: "B2B software"
+  - dt: "Who it serves"
+    dd: "Finance leadership; the people who own each exception"
+  - dt: "Built with"
+    dd: "The accounting system, CRM, a spend platform, a shared workbook, team chat, scheduled AI agents"
+scene: CashForecast
+sceneLabel: "Overnight feeds from bank, billing, payables, and spend each carry an as-of date. A stale feed makes the run hold and retry instead of publishing. The forecast line is then drawn from today forward, a dated snapshot is saved, and a short list of exceptions is assigned to owners."
+sections:
+  - |-
+    <section class="band" aria-labelledby="h-prob"><div class="wrap">
+    <div class="prob"><div><h2 id="h-prob">The problem</h2></div><div><p class="bigq" style="margin-top:0">The cash forecast was a big spreadsheet that people rebuilt and checked by hand. Leadership often saw a forecast that was already out of date, or didn’t match the books.</p><p class="para">The problem as the team described it, paraphrased.</p></div></div>
+    <div class="stepsec" style="margin-top:clamp(36px,5vw,64px)"><h2>How it works</h2><ol class="sc"><li><p>Overnight feeds pull cash, receivables, payables, and bills from the accounting system, CRM and spend platform.</p></li><li><p>A freshness check confirms every source has the same as-of date. If a feed is stale, the run holds and retries instead of publishing bad numbers.</p></li><li><p>The forecast agent ties opening cash to the books, logs yesterday’s actuals against the forecast line by line, and saves a dated snapshot.</p></li><li><p>A triage agent proposes a likely cause and an owner for each alert, and escalates only the items that need a decision.</p></li><li><p>At month-end, a named finance leader signs off on the new baseline, so nothing becomes the base case by accident.</p></li><li><p>Output: a short daily summary in team chat, and a weekly forecast-vs-actual report by line.</p></li></ol></div></div></section>
+  - |-
+    <section class="band" aria-labelledby="h-safe"><div class="wrap">
+    <h2 id="h-safe">Safeguards</h2>
+    <div class="cards">
+    <article class="card"><h3>Stops instead of guessing</h3><p>A stale feed holds the run. A watchdog alerts a person if the morning forecast didn’t publish.</p></article>
+    <article class="card"><h3>Ties to the books</h3><p>Every run reconciles to the books. Snapshots are append-only, so history can’t be rewritten.</p></article>
+    <article class="card"><h3>Controlled changes</h3><p>Model changes go through logged change control with a rollback switch.</p></article>
+    </div></div></section>
+  - |-
+    <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
+    <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">As built, the forecast runs on its own and people only see the exceptions. The one place a named person signs off is the month-end baseline. A smaller business could skip even that.</p><div class="dialc" role="img" aria-label="Review level: Spot-check"><span class="">Review each</span><span class="on">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it runs today:</b> spot-check. You can set yours anywhere on this dial.</p></div>
+    <div><h3>Where it checks in today</h3><ul class="ticks"><li>Month-end baseline: a named finance leader signs off</li><li>Re-runs: only approved people can trigger one</li><li>Exceptions: the people assigned each one resolve it</li><li>Model changes: logged change control, with a rollback switch</li></ul></div>
+    </div></section>
+  - |-
+    <section class="band" aria-labelledby="h-out"><div class="wrap">
+    <h2 id="h-out">What changed</h2><div class="out" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><span class="tag q">Qualitative</span><p>A reconciled forecast every morning, without anyone rebuilding it.</p></div><div><span class="tag q">Qualitative</span><p>Misses are measured by line every week, so the assumptions improve.</p></div><div><span class="tag q">Qualitative</span><p>Data problems show up as specific, assigned items.</p></div></div></div></section>
+  - |-
+    <section class="band" aria-labelledby="h-yours"><div class="wrap">
+    <h2 id="h-yours">What this could look like in your business</h2>
+    <p class="lede">Examples of the same pattern adapted to other owner-run businesses. These are ideas, not past clients.</p>
+    <div class="cards yrs"><article class="card"><h3>A contractor</h3><p>A morning agent pulls accounting and bank data, updates a rolling cash view, and messages you only when something looks off.</p></article><article class="card"><h3>A clinic</h3><p>A daily cash view that ties to the books, holds if the bank feed is stale, and flags unusual payments for the office manager.</p></article><article class="card"><h3>An agency</h3><p>A weekly cash view by client and retainer, with each late payment assigned to the person who owns that account.</p></article></div>
+    <nav class="pn" aria-label="More proof" style="margin-top:36px"><a href="/proof/reporting-agents/">Previous: Agent systems for a B2B software company</a><a href="/proof/finance-agents/">Next: Finance agent team</a></nav>
+    </div></section>

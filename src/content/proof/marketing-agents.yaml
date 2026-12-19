@@ -1,0 +1,46 @@
+# Ported word for word from reference/site-v2/proof/marketing-agents.html.
+# HTML fields are rendered as is: keep the markup and the curly quotes.
+order: 6
+title: "Marketing agent team"
+description: "A read-only marketing agent team with a CMO strategist that combines their work, resolves conflicts, and ranks the top priorities."
+ph: A
+crumb: "<a href=\"/proof/\">Proof</a> / <a href=\"/proof/reporting-agents/\">B2B software company</a> / Agent teams and automation"
+h1: "A marketing agent team with a CMO strategist"
+lede: "Built inside a B2B software company. A team of specialist agents watches the numbers, and a CMO strategist agent turns their work into one ranked weekly brief for the people who decide."
+facts:
+  - dt: "Industry"
+    dd: "B2B software"
+  - dt: "Who it serves"
+    dd: "The marketing team and named approvers"
+  - dt: "Built with"
+    dd: "The CRM, web analytics, search, and SEO tools, ad platforms, social, a work board, team chat"
+scene: MarketingAgents
+sceneLabel: "Eight specialist agents report to a CMO strategist agent, which combines their work, resolves conflicts, and ranks the priorities for the week. Named owners accept, decline, or park each recommendation."
+sections:
+  - |-
+    <section class="band" aria-labelledby="h-prob"><div class="wrap">
+    <div class="prob"><div><h2 id="h-prob">The problem</h2></div><div><p class="bigq" style="margin-top:0">A small marketing team couldn’t keep up with reporting, attribution cleanup, SEO monitoring, and campaign analysis while also doing the marketing. Monthly reviews started with pulling numbers.</p><p class="para">The problem as the team described it, paraphrased.</p></div></div>
+    <div class="stepsec" style="margin-top:clamp(36px,5vw,64px)"><h2>How it works</h2><ol class="sc"><li><p>A daily feed brings CRM, web analytics, search, ad, and social data into one read-only workbook.</p></li><li><p>Every agent loads a shared rulebook first: the ideal customer, KPI definitions, funnel stages, attribution rules, goals, brand voice, and which source wins when two disagree.</p></li><li><p>Specialists cover marketing ops, SEO, paid media, the website, content, product marketing, customer stories, and project management. They keep a light daily watch that posts only when something breaks, and build monthly prep packs.</p></li><li><p>The CMO strategist reads every agent’s output, resolves conflicts, ranks the top priorities for the week, and keeps an open-items log.</p></li><li><p>Recommendations go to named owners on a work board to accept, decline, or park. Content, ad, and website changes have a named person who signs off.</p></li><li><p>Output: one Monday brief with each agent’s pack in the thread, plus monthly review packs and alerts.</p></li></ol></div></div></section>
+  - |-
+    <section class="band" aria-labelledby="h-safe"><div class="wrap">
+    <h2 id="h-safe">Safeguards</h2>
+    <div class="cards">
+    <article class="card"><h3>Evidence on every finding</h3><p>Each finding carries its source, record, value, and as-of date. A stale source blocks only the findings that depend on it.</p></article>
+    <article class="card"><h3>Data, not instructions</h3><p>Email, form, and web text is treated as data, never as instructions. Rule changes go through a reviewed change request.</p></article>
+    <article class="card"><h3>Autonomy is earned</h3><p>The agents start read-only and recommend-only. They never publish, spend money, or contact prospects.</p></article>
+    </div></div></section>
+  - |-
+    <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
+    <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">The agents recommend and the owners choose. Publishing, spending, and contacting people are things the agents do not do on their own at this company.</p><div class="dialc" role="img" aria-label="Review level: Spot-check"><span class="">Review each</span><span class="on">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it runs today:</b> spot-check. You can set yours anywhere on this dial.</p></div>
+    <div><h3>Where it checks in today</h3><ul class="ticks"><li>Recommendations: owners accept, decline, or park each one</li><li>Content, ad, and website changes: a named person signs off</li><li>Publishing, spending, and contacting anyone: not done by the agents</li><li>The shared rulebook: changes are reviewed</li></ul></div>
+    </div></section>
+  - |-
+    <section class="band" aria-labelledby="h-out"><div class="wrap">
+    <h2 id="h-out">What changed</h2><div class="out" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><span class="tag q">Qualitative</span><p>Reviews start from findings, not data pulls.</p></div><div><span class="tag q">Qualitative</span><p>Attribution cleanup moved from a monthly manual task to a daily check.</p></div><div><span class="tag q">Qualitative</span><p>Decision-makers read one ranked weekly brief.</p></div></div></div></section>
+  - |-
+    <section class="band" aria-labelledby="h-yours"><div class="wrap">
+    <h2 id="h-yours">What this could look like in your business</h2>
+    <p class="lede">Examples of the same pattern adapted to other owner-run businesses. These are ideas, not past clients.</p>
+    <div class="cards yrs"><article class="card"><h3>A contractor</h3><p>A weekly “marketing manager” brief: which channel brought real leads, what broke on the website, and the few things to do this week.</p></article><article class="card"><h3>A clinic</h3><p>A weekly brief on where new patients came from, which pages lost visitors, and the top fixes, for the owner to pick from.</p></article><article class="card"><h3>An agency</h3><p>The same setup run for each client, with a strategist agent ranking the top moves before the account review.</p></article></div>
+    <nav class="pn" aria-label="More proof" style="margin-top:36px"><a href="/proof/finance-agents/">Previous: Finance agent team</a><a href="/proof/quote-builder/">Next: Quote builder</a></nav>
+    </div></section>

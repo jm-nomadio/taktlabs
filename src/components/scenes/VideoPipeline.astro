@@ -1,0 +1,15 @@
+---
+// Scene: sc-vid. Shows its finished state without JavaScript; site.ts animates it while visible.
+// Markup copied from reference/site-v2/proof/index.html; keep it word for word.
+interface Props {
+  /** Accessible description. Leave out where the scene is decorative (tile thumbnails). */
+  label?: string;
+}
+const { label } = Astro.props;
+---
+<div class="scene sc-vid" role={label ? 'img' : undefined} aria-label={label}><div class="in"><div class="wrap2">
+<div><div class="strip"><div class="fr l0"><b>01</b><span>Strategist</span><small>Picks one customer pain</small></div><div class="fr l1"><b>02</b><span>Scriptwriter</span><small>Writes the script</small></div><div class="fr l2"><b>03</b><span>Storyboarder</span><small>Plans the shots</small></div><div class="fr x l3"><b>04</b><span>Story editor</span><small>Pass, revise, or restart</small></div><div class="fr l4"><b>05</b><span>Producer</span><small>Starts the render</small></div><div class="fr x l5"><b>06</b><span>Reviewer</span><small>Ships or sends back</small></div><p class="back">Story editor can send it back<i></i>after two trips, the agents stop and ask</p></div></div>
+<div><div class="phn"><div class="scr"><div class="cp"><span>Short</span><span>videos</span><span>from</span><span>real</span><span>problems</span></div><div class="pr"><i></i></div></div></div>
+<div class="chk"><span class="chip p6">Reel</span><span class="chip p7">Cover frame</span><span class="chip p8">Captions</span><span class="chip p9">QA report</span></div>
+<div class="lis p11"><span class="chip dn">Listen, then post</span></div></div>
+</div></div></div>

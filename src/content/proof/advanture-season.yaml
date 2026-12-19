@@ -1,0 +1,38 @@
+# Ported word for word from reference/site-v2/proof/advanture-season.html.
+# HTML fields are rendered as is: keep the markup and the curly quotes.
+order: 11
+title: "Review-first content workflow"
+description: "A review-first reel workflow with a privacy checklist and a read-only weekly review agent, for a family outdoor content brand."
+ph: A
+crumb: "<a href=\"/proof/\">Proof</a> / Content engines"
+h1: "A review-first content workflow for a family outdoor brand"
+lede: "Advanture Season is a family outdoor content brand on Instagram and TikTok. Reels follow a review-first workflow, a read-only agent reviews the numbers every Sunday, and the kids stay off camera."
+facts:
+  - dt: "Industry"
+    dd: "Family content brand"
+  - dt: "Who it serves"
+    dd: "A Colorado family"
+  - dt: "Built with"
+    dd: "Claude, a social analytics tool, a design tool, a DM automation, a link page"
+scene: AdvantureSeason
+sceneLabel: "A trail with five stops: storyboard, review-first edit, pre-post checklist, post, and a keyword reply that sends a guide by direct message. A Sunday review at the summit sends one idea back to the start."
+sections:
+  - |-
+    <section class="band" aria-labelledby="h-prob"><div class="wrap prob">
+    <div><h2 id="h-prob">The problem</h2><p class="bigq">We want the account to keep posting and keep learning what works, without hours of analytics, and without ever exposing the kids.</p><p class="para">Written for this page.</p></div>
+    <div><h2>How it works</h2><ol class="tl"><li><p>Storyboard the reel before cutting anything.</p></li><li><p>Edit review-first: the cut gets reviewed before anything is scheduled. A shared editing workflow keeps the steps the same every time.</p></li><li><p>Run the pre-post checklist: publish and test the comment-keyword flow, check the guide link, and check every frame for privacy.</p></li><li><p>Post in a chosen slot. Commenting a keyword sends a free guide by DM.</p></li><li><p>Every Sunday a read-only review agent pulls the numbers, compares them to the account’s baselines, and suggests one thing to try next week.</p></li><li><p>A daily sweep agent pulls decisions and to-dos from the project chats into one task list.</p></li></ol></div></div></section>
+  - |-
+    <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
+    <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">This one runs hands-on: a person looks at every edit and every post. Privacy is a house rule, not a setting.</p><div class="dialc" role="img" aria-label="Review level: Review each"><span class="on">Review each</span><span class="">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it runs today:</b> review each. You can set yours anywhere on this dial.</p></div>
+    <div><h3>Where it checks in today</h3><ul class="ticks"><li>Edits and posts: a person looks at every one</li><li>Kids’ faces and names stay off camera. That’s a house rule, not a dial</li><li>Privacy defaults: set by a person, not an agent</li><li>The Sunday suggestion: a person decides whether to try it</li></ul></div>
+    </div></section>
+  - |-
+    <section class="band" aria-labelledby="h-out"><div class="wrap">
+    <h2 id="h-out">What changed</h2><div class="out" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><span class="tag">Result</span><p>A holiday reel went through storyboard, edit, and review, and the pre-post checklist flagged a frame to crop for privacy before posting.</p></div><div><span class="tag">Result</span><p>The Sunday review runs every week and is read-only. It suggests; it never posts.</p></div><div><span class="tag">Result</span><p>A daily sweep keeps decisions from getting lost in chat history.</p></div></div></div></section>
+  - |-
+    <section class="band" aria-labelledby="h-yours"><div class="wrap">
+    <h2 id="h-yours">What this could look like in your business</h2>
+    <p class="lede">Examples of the same pattern adapted to other owner-run businesses. These are ideas, not past clients.</p>
+    <div class="cards yrs"><article class="card"><h3>A contractor</h3><p>A before-and-after reel checklist that catches client addresses, house numbers, and faces, plus a Sunday note on which jobs got attention.</p></article><article class="card"><h3>A clinic</h3><p>A privacy check on every post (no faces, names, or paperwork in frame) and a weekly review that suggests one topic to try.</p></article><article class="card"><h3>An agency</h3><p>A review-first workflow per client, with a Sunday summary and one suggestion for each account.</p></article></div>
+    <nav class="pn" aria-label="More proof" style="margin-top:36px"><a href="/proof/video-pipeline/">Previous: Six-agent video pipeline</a><a href="/proof/cash-forecast/">Next: Daily cash forecast</a></nav>
+    </div></section>

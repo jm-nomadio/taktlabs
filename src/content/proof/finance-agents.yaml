@@ -1,0 +1,46 @@
+# Ported word for word from reference/site-v2/proof/finance-agents.html.
+# HTML fields are rendered as is: keep the markup and the curly quotes.
+order: 2
+title: "Finance agent team"
+description: "A read-only finance agent team: specialists that compare systems, a second-opinion reviewer, a brief writer, and a reply checker."
+ph: C
+crumb: "<a href=\"/proof/\">Proof</a> / <a href=\"/proof/reporting-agents/\">B2B software company</a> / Agent teams and automation"
+h1: "A finance agent team that catches gaps within a day"
+lede: "Built inside a B2B software company. Read-only specialist agents compare systems that should agree, a second-opinion agent re-checks uncertain findings, and leadership reads one ranked brief."
+facts:
+  - dt: "Industry"
+    dd: "B2B software"
+  - dt: "Who it serves"
+    dd: "Finance leadership, who read the brief and decide"
+  - dt: "Built with"
+    dd: "The CRM, accounting system, spend platform, payroll data, team chat, AI agents"
+scene: FinanceAgents
+sceneLabel: "Specialist agents compare systems that should agree and tag each finding Explained, Likely cause, or Unexplained. A second-opinion agent re-checks the likely-cause findings against fresh records. A brief writer sends one ranked daily brief."
+sections:
+  - |-
+    <section class="band" aria-labelledby="h-prob"><div class="wrap prob">
+    <div><h2 id="h-prob">The problem</h2><p class="bigq">Billing errors, missed invoices and revenue-tracking gaps were found late, at month-end or by a customer. A small finance team had no time to cross-check the CRM, billing and the books every day.</p><p class="para">The problem as the team described it, paraphrased.</p></div>
+    <div><h2>How it works</h2><ol class="tl"><li><p>Agents get read-only access to the CRM, accounting system, spend platform, and payroll data.</p></li><li><p>Each specialist (receivables, recurring revenue, payables, and card spend, close control, and a bookkeeping reviewer) compares two systems that should agree. For example, a renewal that was won but never invoiced.</p></li><li><p>Every finding is tagged Explained, Likely cause, or Unexplained. “Explained” requires that the money ties out and the invoice is paid.</p></li><li><p>A second-opinion agent re-checks the “likely cause” findings against fresh source records each morning.</p></li><li><p>A brief writer sends one ranked daily brief to a private channel. When people reply, a reply checker checks their claim against the records before the item is closed.</p></li><li><p>Output: the brief, a findings workbook per area, and a decision log.</p></li></ol></div></div></section>
+  - |-
+    <section class="band" aria-labelledby="h-safe"><div class="wrap">
+    <h2 id="h-safe">Safeguards</h2>
+    <div class="cards">
+    <article class="card"><h3>Read-only, no outreach</h3><p>The agents never write to a system of record, and never send email or contact customers or vendors.</p></article>
+    <article class="card"><h3>Locked instructions</h3><p>Agents can’t edit their own instructions. Rule changes go through a reviewed change request.</p></article>
+    <article class="card"><h3>Replies are checked</h3><p>When someone replies “fixed” or “that’s expected”, an agent checks the claim against the records before the item is closed.</p></article>
+    </div></div></section>
+  - |-
+    <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
+    <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">The agents read and report on their own. People decide what happens next, and the agents never contact anyone. Another company might let routine findings close themselves.</p><div class="dialc" role="img" aria-label="Review level: Spot-check"><span class="">Review each</span><span class="on">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it runs today:</b> spot-check. You can set yours anywhere on this dial.</p></div>
+    <div><h3>Where it checks in today</h3><ul class="ticks"><li>The brief: people read it and decide what happens</li><li>Sign-off: named people</li><li>Rule changes: a reviewed change request</li><li>Outreach: the agents never contact customers, vendors, or resellers</li></ul></div>
+    </div></section>
+  - |-
+    <section class="band" aria-labelledby="h-out"><div class="wrap">
+    <h2 id="h-out">What changed</h2><div class="out" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><span class="tag q">Qualitative</span><p>Gaps show up within a day instead of at month-end.</p></div><div><span class="tag q">Qualitative</span><p>Leadership reads one ranked list.</p></div></div></div></section>
+  - |-
+    <section class="band" aria-labelledby="h-yours"><div class="wrap">
+    <h2 id="h-yours">What this could look like in your business</h2>
+    <p class="lede">Examples of the same pattern adapted to other owner-run businesses. These are ideas, not past clients.</p>
+    <div class="cards yrs"><article class="card"><h3>A contractor</h3><p>An agent checks each morning that every job finished yesterday was invoiced, and that every overdue invoice has a follow-up.</p></article><article class="card"><h3>A clinic</h3><p>An agent compares the schedule with billing each day and flags visits that were never billed, with a second check before anyone is asked.</p></article><article class="card"><h3>An agency</h3><p>Agents compare signed scopes, time, and invoices, and send the owner one ranked list of what doesn’t match.</p></article></div>
+    <nav class="pn" aria-label="More proof" style="margin-top:36px"><a href="/proof/cash-forecast/">Previous: Daily cash forecast</a><a href="/proof/marketing-agents/">Next: Marketing agent team</a></nav>
+    </div></section>

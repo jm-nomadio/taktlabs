@@ -1,0 +1,13 @@
+---
+// Scene: sc-mkt. Shows its finished state without JavaScript; site.ts animates it while visible.
+// Markup copied from reference/site-v2/proof/index.html; keep it word for word.
+interface Props {
+  /** Accessible description. Leave out where the scene is decorative (tile thumbnails). */
+  label?: string;
+}
+const { label } = Astro.props;
+---
+<div class="scene sc-mkt" role={label ? 'img' : undefined} aria-label={label}><div class="in"><div class="mw">
+<div class="ring"><span class="sp l0" style="--a:-90deg"><span class="full">Marketing ops</span><span class="short">Ops</span></span><span class="sp l1" style="--a:-45deg"><span class="full">SEO</span><span class="short">SEO</span></span><span class="sp l2" style="--a:0deg"><span class="full">Paid media</span><span class="short">Paid</span></span><span class="sp l3" style="--a:45deg"><span class="full">Website</span><span class="short">Web</span></span><span class="sp l4" style="--a:90deg"><span class="full">Content</span><span class="short">Content</span></span><span class="sp l5" style="--a:135deg"><span class="full">Product marketing</span><span class="short">Product</span></span><span class="sp l6" style="--a:180deg"><span class="full">Customer stories</span><span class="short">Stories</span></span><span class="sp l7" style="--a:225deg"><span class="full">Project management</span><span class="short">Projects</span></span><div class="ctr">CMO strategist</div></div>
+<div class="brief p9"><h4>Monday brief: the priorities</h4><ol><li class="p10">1. First priority<div><i class="on">Accept</i><i>Decline</i><i>Park</i></div></li><li class="p11">2. Second priority<div><i>Accept</i><i class="on">Decline</i><i>Park</i></div></li><li class="p12">3. Third priority<div><i>Accept</i><i>Decline</i><i class="on">Park</i></div></li></ol><small>Owners pick what to act on. The agents recommend only.</small></div>
+</div></div></div>

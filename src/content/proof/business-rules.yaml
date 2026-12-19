@@ -1,0 +1,38 @@
+# Ported word for word from reference/site-v2/proof/business-rules.html.
+# HTML fields are rendered as is: keep the markup and the curly quotes.
+order: 4
+title: "Shared business rules for AI"
+description: "A shared business-rules knowledge layer: written definitions reconciled with the data, tagged by confidence, and loaded by every agent before it answers."
+ph: A
+crumb: "<a href=\"/proof/\">Proof</a> / <a href=\"/proof/reporting-agents/\">B2B software company</a> / Reporting and decision support"
+h1: "Shared business rules that every agent loads first"
+lede: "Built inside a B2B software company. A written set of definitions, checked against how the data is really stored, that every agent and analyst loads before answering a question about the business."
+facts:
+  - dt: "Industry"
+    dd: "B2B software"
+  - dt: "Who it serves"
+    dd: "Leadership, analysts, and every agent"
+  - dt: "Built with"
+    dd: "A reusable AI skill, the CRM schema"
+scene: BusinessRules
+sceneLabel: "A written rulebook of company definitions: sales, recurring revenue, churn, and renewals, each tagged Confirmed, Inferred, or Public. Different agents and analysts load it before answering, so they all count things the same way. A gap is marked not established until someone fills it, and each correction becomes a new rule."
+sections:
+  - |-
+    <section class="band" aria-labelledby="h-prob"><div class="wrap">
+    <div class="prob"><div><h2 id="h-prob">The problem</h2></div><div><p class="bigq" style="margin-top:0">General AI tools answered questions about our data wrongly. They used the wrong revenue definition, misread confusingly named fields, and filled gaps with guesses.</p><p class="para">The problem as the team described it, paraphrased.</p></div></div>
+    <div class="stepsec" style="margin-top:clamp(36px,5vw,64px)"><h2>How it works</h2><ol class="sc"><li><p>Write down how sales, recurring revenue, churn, and renewals are counted.</p></li><li><p>Compare each rule with how the data is actually stored, and document the traps.</p></li><li><p>Tag every fact Confirmed, Inferred, or Public. Gaps are written as “not established” instead of guessed.</p></li><li><p>Package the rules as a skill that any agent or analyst loads before answering a question about the business.</p></li><li><p>When leadership corrects an answer, trace it back to the missing rule and add it.</p></li></ol></div></div></section>
+  - |-
+    <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
+    <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">People write the rules and agents load them. When a wrong answer turns up, leadership corrects it, and the correction becomes a rule.</p><div class="dialc" role="img" aria-label="Review level: Spot-check"><span class="">Review each</span><span class="on">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it runs today:</b> spot-check. You can set yours anywhere on this dial.</p></div>
+    <div><h3>Where it checks in today</h3><ul class="ticks"><li>The rules: people write them</li><li>Wrong answers: leadership corrects them</li><li>Each correction: becomes a rule a person reviews</li><li>Gaps: stay marked “not established” until a person fills them</li></ul></div>
+    </div></section>
+  - |-
+    <section class="band" aria-labelledby="h-out"><div class="wrap">
+    <h2 id="h-out">What changed</h2><div class="out" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><span class="tag q">Qualitative</span><p>Answers about pipeline, revenue, and retention use the company’s real definitions.</p></div><div><span class="tag q">Qualitative</span><p>An error caught once stays fixed for every agent.</p></div></div></div></section>
+  - |-
+    <section class="band" aria-labelledby="h-yours"><div class="wrap">
+    <h2 id="h-yours">What this could look like in your business</h2>
+    <p class="lede">Examples of the same pattern adapted to other owner-run businesses. These are ideas, not past clients.</p>
+    <div class="cards yrs"><article class="card"><h3>A contractor</h3><p>A one-page “how we count things” file (what counts as a booked job, a callback, a repeat customer) that the AI reads first, so its answers match your books.</p></article><article class="card"><h3>A clinic</h3><p>Written definitions for a new patient, a no-show, and an active patient, so every report and assistant uses the same ones.</p></article><article class="card"><h3>An agency</h3><p>One definition of a retainer, a project, and billable time, loaded by every agent that reports on clients.</p></article></div>
+    <nav class="pn" aria-label="More proof" style="margin-top:36px"><a href="/proof/quote-builder/">Previous: Quote builder</a><a href="/proof/reporting-agents/">Next: Back to the B2B overview</a></nav>
+    </div></section>

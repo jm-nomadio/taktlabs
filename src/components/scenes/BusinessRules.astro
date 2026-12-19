@@ -1,0 +1,14 @@
+---
+// Scene: sc-rul. Shows its finished state without JavaScript; site.ts animates it while visible.
+// Markup copied from reference/site-v2/proof/index.html; keep it word for word.
+interface Props {
+  /** Accessible description. Leave out where the scene is decorative (tile thumbnails). */
+  label?: string;
+}
+const { label } = Astro.props;
+---
+<div class="scene sc-rul" role={label ? 'img' : undefined} aria-label={label}><div class="in"><div class="rw3">
+<div class="ask"><div class="who p0"><b>Finance agent</b><span>Loads the rules first</span></div><div class="who p1"><b>Marketing agent</b><span>Loads the rules first</span></div><div class="who p2"><b>Leadership question</b><span>Same definitions, same answer</span></div></div>
+<div class="book p3"><h4>How we count things</h4><div class="ent p4"><span>Sales</span><i>Confirmed</i></div><div class="ent p5"><span>Recurring revenue</span><i>Confirmed</i></div><div class="ent p6"><span>Churn</span><i class="inf">Inferred</i></div><div class="ent p7"><span>Renewals</span><i class="pub">Public</i></div><div class="ent gap p9"><span>A gap stays open</span><i>Not established</i></div></div>
+<div class="ask"><div class="who p8"><b>When an answer is wrong</b><span>Leadership corrects it</span></div><div class="who p10"><b>The missing rule is added</b><span>Reviewed by a person</span></div><div class="who p11"><b>Every agent gets the fix</b><span>It holds from then on</span></div></div>
+</div></div></div>
