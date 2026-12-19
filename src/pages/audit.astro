@@ -1,0 +1,26 @@
+---
+// Ported word for word from reference/site-v2/audit.html. The form is not wired (needs Jonathan's approval); method="dialog" keeps a no-JS submit from sending anything.
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+---
+<Base title="Free workflow audit" description="Request a free workflow audit.">
+<section class="hero topo" aria-labelledby="h1"><div class="wrap two">
+<div><h1 id="h1">Tell us what eats your week.</h1>
+<p class="lede">A free workflow audit: a short call to map the repetitive work in your business and see what is worth building. It’s free, and you don’t need to sign up for anything.</p>
+<ul class="ticks">
+<li>We’ll look at how leads, quotes, scheduling, reporting, and questions move today.</li>
+<li>You’ll get a plain answer on what AI could take on, and what it shouldn’t.</li>
+<li>If something is worth building, you’ll get a recommended first job, and how hands-on it should be.</li>
+<li>If the <a href="/app/">Takt app</a> fits better than a custom build, we’ll say so.</li>
+</ul></div>
+<form class="form" id="audit-form" method="dialog" novalidate>
+<label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
+<label for="f-biz">Business<input id="f-biz" name="business" autocomplete="organization" required></label>
+<label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+<label for="f-week">What eats your week?<textarea id="f-week" name="week" required placeholder="Quotes, follow-ups, scheduling, the same questions from staff..."></textarea></label>
+<Cta type="submit">Get a free workflow audit</Cta>
+<p class="msg" id="audit-msg" role="status" aria-live="polite" hidden></p>
+<p class="hint">This form isn’t connected yet, so nothing you type is sent or stored.</p>
+</form>
+</div></section>
+</Base>
