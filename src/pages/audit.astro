@@ -1,7 +1,14 @@
 ---
-// Ported word for word from reference/site-v2/audit.html. The form is not wired (needs Jonathan's approval); method="dialog" keeps a no-JS submit from sending anything.
+// Ported word for word from reference/site-v2/audit.html.
+// The form posts to the Pages Function at /api/audit (functions/api/audit.ts); site.ts
+// enhances it to answer in place. Without the D1 binding the function saves nothing and
+// answers with the "isn't connected" message, so the hint below stays true.
+// Turnstile appears only when PUBLIC_TURNSTILE_SITE_KEY is set at build time.
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
+import { MESSAGES } from '../../functions/_lib/messages.ts';
+import { HONEYPOT } from '../../functions/_lib/validate.ts';
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
 ---
 <Base title="Free workflow audit" description="Request a free workflow audit.">
 <section class="hero topo" aria-labelledby="h1"><div class="wrap two">
@@ -13,14 +20,21 @@ import Cta from '../components/Cta.astro';
 <li>If something is worth building, you’ll get a recommended first job, and how hands-on it should be.</li>
 <li>If the <a href="/app/">Takt app</a> fits better than a custom build, we’ll say so.</li>
 </ul></div>
-<form class="form" id="audit-form" method="dialog" novalidate>
+<form class="form" id="audit-form" method="post" action="/api/audit">
+<input type="hidden" name="source_page" value="/audit/">
 <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
 <label for="f-biz">Business<input id="f-biz" name="business" autocomplete="organization" required></label>
 <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
 <label for="f-week">What eats your week?<textarea id="f-week" name="week" required placeholder="Quotes, follow-ups, scheduling, the same questions from staff..."></textarea></label>
+<div class="hp" aria-hidden="true"><label>Website<input name={HONEYPOT} tabindex="-1" autocomplete="off"></label></div>
+{turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey}></div>}
 <Cta type="submit">Get a free workflow audit</Cta>
 <p class="msg" id="audit-msg" role="status" aria-live="polite" hidden></p>
+<p class="msg note" id="sent">{MESSAGES.sent}</p>
+<p class="msg note" id="failed">{MESSAGES.invalid}</p>
+<p class="msg note" id="unavailable">{MESSAGES.unavailable}</p>
 <p class="hint">This form isn’t connected yet, so nothing you type is sent or stored.</p>
 </form>
 </div></section>
+{turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 </Base>
