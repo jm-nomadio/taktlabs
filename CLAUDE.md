@@ -58,7 +58,7 @@ Tagline: "Run on rhythm."
   superseded: kept only so the reference pages render, never copied into src/.
 - Topo pattern: the kit files `takt_topo_onlight` and `takt_topo_ondark`, unchanged,
   through `--topo` in global.css (decided 2026-12-18). `.topo::before` fades it out from
-  the top-right corner with a radial mask at 40% opacity, so it stays clear of body copy
+  the top-right corner with a radial mask at 55% opacity, so it stays clear of body copy
   as the brand book asks (decided 2026-12-19).
 - Theme: follows the device setting until the visitor uses the toggle, then the choice
   is remembered (`takt-theme` in localStorage). Without JavaScript the device setting

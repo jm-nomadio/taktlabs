@@ -1100,7 +1100,7 @@ main h2+:is(.cards,.tiles,.hsteps,.facts,.sc,.wgrid,.ways,.dial3,.out,.tl,.bh+*)
 .hhero .acts{margin:0;flex-direction:column;align-items:flex-start;gap:var(--sp2)}
 .hhero [data-scene-wrap]{margin-top:var(--sp2)}
 @media(max-width:760px){.hhero .wrap{grid-template-columns:minmax(0,1fr)}.hhero .lede,.hhero .acts{grid-column:1}.hhero .acts{margin-top:0}}
-.topo::before{opacity:.4}
+.topo::before{opacity:.55}
 .belt{border-radius:var(--r)}
 
 /* three ways: one ledger, the first column leads */
