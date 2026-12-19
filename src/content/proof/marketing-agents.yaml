@@ -15,7 +15,7 @@ facts:
   - dt: "Built with"
     dd: "The CRM, web analytics, search, and SEO tools, ad platforms, social, a work board, team chat"
 scene: MarketingAgents
-sceneLabel: "A team of specialist agents report to a CMO strategist agent, which combines their work, resolves conflicts, and ranks the priorities for the week. Named owners accept, decline, or park each recommendation."
+sceneLabel: "Specialist agents report to a CMO strategist agent, which combines their work, resolves conflicts, and ranks the priorities for the week. Named owners accept, decline, or park each recommendation."
 sections:
   - |-
     <section class="band" aria-labelledby="h-prob"><div class="wrap">
