@@ -19,7 +19,7 @@ sceneLabel: "A written rulebook of company definitions: sales, recurring revenue
 sections:
   - |-
     <section class="band" aria-labelledby="h-prob"><div class="wrap">
-    <div class="prob"><div><h2 id="h-prob">The problem</h2></div><div><p class="bigq" style="margin-top:0">General AI tools answered questions about our data wrongly. They used the wrong revenue definition, misread confusingly named fields, and filled gaps with guesses.</p><p class="para">The problem as the team described it, paraphrased.</p></div></div>
+    <div class="prob"><div><h2 id="h-prob">The problem</h2></div><div><p class="bigq" style="margin-top:0">General AI tools answered questions about the company’s data wrongly. They used the wrong revenue definition, misread confusingly named fields, and filled gaps with guesses.</p><p class="para">The problem as the team described it, paraphrased.</p></div></div>
     <div class="stepsec" style="margin-top:clamp(36px,5vw,64px)"><h2>How it works</h2><ol class="sc"><li><p>Write down how sales, recurring revenue, churn, and renewals are counted.</p></li><li><p>Compare each rule with how the data is actually stored, and document the traps.</p></li><li><p>Tag every fact Confirmed, Inferred, or Public. Gaps are written as “not established” instead of guessed.</p></li><li><p>Package the rules as a skill that any agent or analyst loads before answering a question about the business.</p></li><li><p>When leadership corrects an answer, trace it back to the missing rule and add it.</p></li></ol></div></div></section>
   - |-
     <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
