@@ -66,8 +66,8 @@ a:hover{text-decoration-color:var(--dune)}
 
 /* topo ground */
 .topo{position:relative;isolation:isolate}
-.topo::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--topo) right top/1200px auto no-repeat;opacity:.9;pointer-events:none}
-@media(max-width:600px){.topo::before{background-size:760px auto}}
+.topo::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--topo) right top/1200px auto no-repeat;opacity:.9;pointer-events:none;-webkit-mask:radial-gradient(farthest-side at 100% 0,var(--black),transparent 80%) right top/1200px 1200px no-repeat;mask:radial-gradient(farthest-side at 100% 0,var(--black),transparent 80%) right top/1200px 1200px no-repeat}
+@media(max-width:600px){.topo::before{background-size:760px auto;-webkit-mask-size:560px 560px;mask-size:560px 560px}}
 
 /* corner registration marks */
 
@@ -1100,7 +1100,7 @@ main h2+:is(.cards,.tiles,.hsteps,.facts,.sc,.wgrid,.ways,.dial3,.out,.tl,.bh+*)
 .hhero .acts{margin:0;flex-direction:column;align-items:flex-start;gap:var(--sp2)}
 .hhero [data-scene-wrap]{margin-top:var(--sp2)}
 @media(max-width:760px){.hhero .wrap{grid-template-columns:minmax(0,1fr)}.hhero .lede,.hhero .acts{grid-column:1}.hhero .acts{margin-top:0}}
-.topo::before{opacity:.55}
+.topo::before{opacity:.4}
 .belt{border-radius:var(--r)}
 
 /* three ways: one ledger, the first column leads */
