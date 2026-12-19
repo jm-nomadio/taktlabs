@@ -2,10 +2,11 @@
 /**
  * The primary call to action: the only place the copper CTA fill is used.
  * One per screen, never two side by side (see CLAUDE.md brand rules).
+ * A link by default; with type="submit" it is a form's submit button.
  */
-interface Props {
-  href: string;
-}
-const { href } = Astro.props;
+type Props = { href: string; type?: never } | { type: 'submit'; href?: never };
+const { href, type } = Astro.props;
 ---
-<a class="btn cta" href={href}><slot /></a>
+{type === 'submit'
+  ? <button class="btn cta" type="submit"><slot /></button>
+  : <a class="btn cta" href={href}><slot /></a>}
