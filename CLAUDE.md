@@ -51,7 +51,9 @@ Tagline: "Run on rhythm."
   Dune is decorative (hairlines, underlines).
 - Type (as in site-v2): Space Grotesk for headings and body; JetBrains Mono for
   labels, numbers and code (also nav and breadcrumbs). Both self-hosted from
-  Fontsource npm packages; nothing loads from Google Fonts.
+  Fontsource npm packages; nothing loads from Google Fonts. site-v2 rules that set
+  labels or numbers to Space Grotesk (prices, times, tool labels, form labels) are
+  switched to JetBrains Mono (decided 2026-12-19).
 - Logos: only kit SVGs via <Logo name="...">. Never redraw, retype, recolor or
   edit a mark. Use `onlight` on Paper, `ondark` on Deep Pine or Pine.
   The kit is 31 files: 29 marks plus 2 topo patterns (pattern/, not available
