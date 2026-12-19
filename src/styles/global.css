@@ -66,8 +66,8 @@ a:hover{text-decoration-color:var(--dune)}
 
 /* topo ground */
 .topo{position:relative;isolation:isolate}
-.topo::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--topo) right top/1200px auto no-repeat;opacity:.9;pointer-events:none}
-@media(max-width:600px){.topo::before{background-size:760px auto}}
+.topo::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--topo) right top/1200px auto no-repeat;opacity:.9;pointer-events:none;-webkit-mask:radial-gradient(farthest-side at 100% 0,var(--black),transparent 80%) right top/1200px 1200px no-repeat;mask:radial-gradient(farthest-side at 100% 0,var(--black),transparent 80%) right top/1200px 1200px no-repeat}
+@media(max-width:600px){.topo::before{background-size:760px auto;-webkit-mask-size:560px 560px;mask-size:560px 560px}}
 
 /* corner registration marks */
 

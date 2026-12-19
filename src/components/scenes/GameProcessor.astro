@@ -1,0 +1,14 @@
+---
+// Scene: sc-gam. Shows its finished state without JavaScript; site.ts animates it while visible.
+// Markup copied from reference/site-v2/index.html; keep it word for word.
+interface Props {
+  /** Accessible description. Leave out where the scene is decorative (tile thumbnails). */
+  label?: string;
+}
+const { label } = Astro.props;
+---
+<div class="scene sc-gam" role={label ? 'img' : undefined} aria-label={label}><div class="in"><div class="lanes">
+<div class="lane"><h4>Drop-off</h4><p>Customer form on a phone or counter tablet, with a live estimate</p><div class="tk c"><span>Tag 3</span><small>Estimate shown</small></div></div>
+<div class="lane"><h4>Butcher queue</h4><p>Claim an order, enter weights per cut</p><div class="tk b"><span>Tag 2</span><small>Weights going in</small></div></div>
+<div class="lane"><h4>Ready for pickup</h4><p>Finalize locks the weights and makes the invoice</p><div class="tk a"><span>Tag 1</span><small>Invoice made</small></div><span class="stamp l10">Finalized</span><div class="gplan">Text the customer, tap to pay</div></div>
+</div><div class="gfoot"><span class="chip">Time clock with a PIN</span><span class="chip">Unpaid invoices</span><span class="chip">Pay periods</span><span class="chip">Price list</span></div></div></div>

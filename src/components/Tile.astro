@@ -1,0 +1,17 @@
+---
+/**
+ * A proof tile: scene thumbnail (decorative, aria-hidden) and a short description.
+ * Markup as in reference/site-v2 (index.html and proof/index.html).
+ * Put the scene component in the slot.
+ */
+interface Props {
+  href: string;
+  /** Token name for the thumbnail ground, e.g. "sc-nom-bg" (see tokens.css). */
+  bg: string;
+  ind: string;
+  title: string;
+  text: string;
+}
+const { href, bg, ind, title, text } = Astro.props;
+---
+<a class="tile" href={href}><div class="thumb" aria-hidden="true" style={`background:var(--${bg})`}><slot /></div><div class="tb"><span class="ind">{ind}</span><h3>{title}</h3><p>{text}</p><span class="go">See how it works</span></div></a>

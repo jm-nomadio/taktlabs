@@ -1,0 +1,14 @@
+---
+// Scene: sc-cmd. Shows its finished state without JavaScript; site.ts animates it while visible.
+// Markup copied from reference/site-v2/index.html; keep it word for word.
+interface Props {
+  /** Accessible description. Leave out where the scene is decorative (tile thumbnails). */
+  label?: string;
+}
+const { label } = Astro.props;
+---
+<div class="scene sc-cmd" role={label ? 'img' : undefined} aria-label={label}><div class="in"><div class="cw">
+<div class="cpn p0"><h4>Morning brief</h4><ol class="top3"><li class="p1">Top priority today</li><li class="p2">Second priority</li><li class="p3">Third priority</li></ol><p class="lg">Plus proposed missions for multi-step work</p></div>
+<div class="cpn p2"><h4>Every agent’s last run</h4><div class="hg"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="y"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><p class="lg"><span>Green: ran</span><span>Yellow: look closer</span></p></div>
+<div class="cpn p4"><h4>Missions</h4><div class="lanes"><div class="ln"><b>Planned</b><span class="cardm g">Lead agent plans</span></div><div class="ln"><b>Working</b><span class="cardm l5">Researcher, read-only</span><span class="cardm l6">Builder, drafts only</span></div><div class="ln"><b>Review</b><span class="cardm l7">Reviewer checks work it did not make</span></div><div class="ln"><b>Done</b><span class="gate">Outward steps wait for a go-ahead</span></div></div></div>
+</div></div></div>

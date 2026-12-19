@@ -1,0 +1,20 @@
+---
+// Scene: sc-qte. Shows its finished state without JavaScript; site.ts animates it while visible.
+// Markup copied from reference/site-v2/index.html; keep it word for word.
+interface Props {
+  /** Accessible description. Leave out where the scene is decorative (tile thumbnails). */
+  label?: string;
+}
+const { label } = Astro.props;
+---
+<div class="scene sc-qte" role={label ? 'img' : undefined} aria-label={label}><div class="in"><div class="qw">
+<div class="pane"><h4>The deal</h4>
+<div class="f p0"><span>Package</span><div><i>Core</i><i class="on">Plus</i><i>Complete</i></div></div>
+<div class="f p1"><span>Users</span><div><i class="on">Team</i><i>Department</i><i>Company</i></div></div>
+<div class="f p2"><span>Term</span><div><i>1 year</i><i class="on">2 years</i><i>3 years</i></div></div>
+<div class="f p3"><span>Reseller</span><div><i class="on">None</i><i>Partner</i></div></div></div>
+<div class="pane"><h4>The quote</h4>
+<div class="tags p4"><span class="chip">Volume tier</span><span class="chip">Term discount</span><span class="chip eye">Reseller margin: internal only</span></div>
+<div><div class="ln p5"><span>Platform subscription</span><i></i></div><div class="ln p6"><span>Add-on module</span><i></i></div><div class="ln sp p7"><span><b>Special price</b> shown as an exception</span><i></i></div></div>
+<div class="share p8"><span class="btn2">Share branded link</span></div></div>
+</div></div></div>

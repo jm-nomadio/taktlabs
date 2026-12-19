@@ -1,0 +1,14 @@
+---
+// Scene: sc-smt. Shows its finished state without JavaScript; site.ts animates it while visible.
+// Markup copied from reference/site-v2/index.html; keep it word for word.
+interface Props {
+  /** Accessible description. Leave out where the scene is decorative (tile thumbnails). */
+  label?: string;
+}
+const { label } = Astro.props;
+---
+<div class="scene sc-smt" role={label ? 'img' : undefined} aria-label={label}><div class="in"><div class="smg">
+<div class="smc p0"><b>Unbilled renewal</b><span class="mk">Won, never invoiced</span></div>
+<div class="smc p1"><b>Stale-data guard</b><span class="mk dk">Held, person told</span></div>
+<div class="smc p2"><b>Weekly brief</b><span class="mk">Ranked for the owner</span></div>
+<div class="smc p3"><b>Reply checker</b><span class="mk dk">Closed or reopened</span></div></div></div></div>
