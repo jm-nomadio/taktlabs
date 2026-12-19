@@ -31,7 +31,7 @@ sections:
     </div></div></section>
   - |-
     <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
-    <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">As built, the forecast runs on its own and people only see the exceptions. The one place a named person signs off is the month-end baseline. A smaller business could skip even that.</p><div class="dialc" role="img" aria-label="Review level: Spot-check"><span class="">Review each</span><span class="on">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it runs today:</b> spot-check. You can set yours anywhere on this dial.</p></div>
+    <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">As built, the forecast runs on its own and people only see the exceptions. The one place a named person signs off is the month-end baseline. A smaller business could skip even that.</p><div class="dialc" role="img" aria-label="Review level: Spot-check"><span class="">Review each</span><span class="on">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it’s set up:</b> spot-check. You can set yours anywhere on this dial.</p></div>
     <div><h3>Where it checks in today</h3><ul class="ticks"><li>Month-end baseline: a named finance leader signs off</li><li>Re-runs: only approved people can trigger one</li><li>Exceptions: the people assigned each one resolve it</li><li>Model changes: logged change control, with a rollback switch</li></ul></div>
     </div></section>
   - |-
