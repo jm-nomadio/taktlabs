@@ -7,7 +7,7 @@ The circular survey-marker badge is a second logo for places where a round shape
 - A thin outer ring with 72 tick marks around the edge, like a clock face. Every sixth tick is longer.
 - An inner ring and a smaller ring around the mark.
 - **TAKT LABS** curves across the top in JetBrains Mono Bold capitals.
-- **RUN ON RHYTHM** curves along the bottom, reading left to right.
+- **RUN ON RHYTHM** curves along the bottom, reading left to right. Retired 2026-12-19: the tagline is now "Stop doing manual work." The badge files still carry the old line, so don't use them until they're reissued with the new one.
 - Two small dots at 3 and 9 o'clock.
 - The outlined-mountain symbol in the center: copper dot, dune underscore.
 

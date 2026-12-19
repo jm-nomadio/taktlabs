@@ -1,6 +1,7 @@
 # Reference material (read-only)
 
-Exported on 2026-12-17 from the Takt Labs project. Never built, served or edited.
+Exported on 2026-12-17 from the Takt Labs project. Never built or served. Edited only when
+Jonathan directs a change (brand-book/ tagline and meaning, 2026-12-19).
 
 | Folder | From | Use |
 | --- | --- | --- |
