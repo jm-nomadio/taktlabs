@@ -2,7 +2,9 @@
 
 Marketing site for Takt Labs: AI consulting and implementation for small,
 owner-run businesses. Takt Labs is the company, Takt is the product (the app).
-Tagline: "Run on rhythm."
+Tagline: "Stop doing manual work."
+Takt as in the Swiss clock-face timetable, where every connection is made and nothing is carried
+by hand, with a nod to tact. Not the beat or rhythm meaning.
 
 ## Stack and commands
 - Astro (static output), TypeScript strict, plain CSS with brand tokens. No Tailwind.
