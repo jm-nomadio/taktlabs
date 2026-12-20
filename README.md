@@ -69,12 +69,24 @@ Everything ships off. Each setting switches one thing on:
 | `BREVO_API_KEY` | Secret | `autoReply` (confirmation email to the visitor) and `crm` (Brevo contact) |
 | `NOTIFY_TO` | Variable | `notify` (email to this address, e.g. hello@runontakt.com); also needs `BREVO_API_KEY` |
 | `MAIL_FROM` | Variable, optional | Sender address for both emails. Default hello@runontakt.com |
+| `BREVO_AUTOREPLY_TEMPLATE_ID` | Variable, optional | Brevo template for the visitor's confirmation email. Unset, or rejected by Brevo: plain text |
 
 Set the same values for Preview only if you want previews to save and send.
 
 Turn Turnstile on before `BREVO_API_KEY`: the auto-reply goes to whatever address is typed into
-the form. It carries no visitor text, so it can't relay spam, but Turnstile keeps bots from using
-it at all.
+the form. The only visitor text in it is the first name, and only when it's a single word of
+letters (30 at most; otherwise "there"), so it can't carry a spammer's words or links. Turnstile
+keeps bots from using it at all.
+
+### The confirmation email (Brevo template)
+
+The visitor's confirmation email is a Brevo template ("Audit auto-reply"), so its design and wording
+are edited in Brevo (Templates > Edit), with no code change or deploy. The site sends the template
+ID from `BREVO_AUTOREPLY_TEMPLATE_ID` and one param, `{{ params.FIRSTNAME }}` (the first name, or
+"there"). The subject and the layout live in the template. `email/audit-autoreply.html` is the
+starting design (brand colors, the kit lockup as `public/email/takt-logo-ondark.png`); after it's
+in Brevo, Brevo's copy is the live one. If the template is missing or Brevo rejects it, the plain
+text in `functions/_lib/senders/brevo.ts` goes out instead and the error is logged.
 
 ### Switch-on order
 

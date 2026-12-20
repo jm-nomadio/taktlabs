@@ -44,28 +44,57 @@ export const notify: Sender = {
 };
 
 /**
+ * The visitor's first name for the greeting, or '' when it doesn't look like one.
+ * Only a single word of letters (plus ' and -), at most 30 characters, gets through, so the
+ * form can't be used to put a spammer's words or links into an email to someone else.
+ */
+export function firstName(name: string): string {
+  const first = name.trim().split(/\s+/)[0] ?? '';
+  return /^\p{L}[\p{L}'’-]{0,29}$/u.test(first) ? first : '';
+}
+
+/** Fallback when the template isn't set or Brevo rejects it. */
+function autoReplyText(first: string): string {
+  return [
+    `Hi ${first || 'there'},`,
+    '',
+    'Thanks for asking for a free workflow audit. We read every request ourselves and will reply by email to set up a short call.',
+    '',
+    "If there's anything to add before then, reply to this email.",
+    '',
+    'Takt Labs',
+    'Stop doing manual work.',
+  ].join('\n');
+}
+
+/**
  * Transactional confirmation to the visitor.
- * It carries no visitor-supplied text (not even the name), so the form can't be used to
- * send someone else an email with a spammer's words in it. Keep it that way.
+ * With BREVO_AUTOREPLY_TEMPLATE_ID set, Brevo's template is sent (designed and edited in Brevo,
+ * starting point in email/audit-autoreply.html) with one param, FIRSTNAME. If that's unset or
+ * Brevo rejects the template, the plain-text version below goes out instead.
+ * The only visitor text in this email is the validated first name: never the full name, the
+ * business, or the note. Keep it that way.
  */
 export const autoReply: Sender = {
   name: 'autoReply',
   enabled: (env) => Boolean(env.BREVO_API_KEY),
-  send: (lead, env) => brevo('/smtp/email', env, {
-    sender: from(env),
-    to: [{ email: lead.email }],
-    subject: 'We got your audit request',
-    textContent: [
-      'Hi,',
-      '',
-      'Thanks for asking for a free workflow audit. We read every request ourselves and will reply by email to set up a short call.',
-      '',
-      "If there's anything to add before then, reply to this email.",
-      '',
-      'Takt Labs',
-      'Stop doing manual work.',
-    ].join('\n'),
-  }),
+  send: async (lead, env) => {
+    const first = firstName(lead.name);
+    const to = [{ email: lead.email }];
+    const templateId = Number(env.BREVO_AUTOREPLY_TEMPLATE_ID);
+    if (Number.isInteger(templateId) && templateId > 0) {
+      try {
+        return await brevo('/smtp/email', env, {
+          sender: from(env), to, templateId, params: { FIRSTNAME: first || 'there' },
+        });
+      } catch (err) {
+        console.error(`audit: auto-reply template ${templateId} failed, sent plain text instead (${(err as Error).message})`);
+      }
+    }
+    await brevo('/smtp/email', env, {
+      sender: from(env), to, subject: 'We got your audit request', textContent: autoReplyText(first),
+    });
+  },
 };
 
 /**

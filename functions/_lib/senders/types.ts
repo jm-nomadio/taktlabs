@@ -8,6 +8,8 @@ export interface Env {
   NOTIFY_TO?: string;
   /** Sender address for both emails. Defaults to hello@runontakt.com. */
   MAIL_FROM?: string;
+  /** Brevo template ID for the visitor's confirmation email. Unset: plain text. */
+  BREVO_AUTOREPLY_TEMPLATE_ID?: string;
 }
 
 /**

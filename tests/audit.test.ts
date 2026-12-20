@@ -6,6 +6,7 @@ import { MESSAGES } from '../functions/_lib/messages.ts';
 import { HONEYPOT } from '../functions/_lib/validate.ts';
 import type { Env } from '../functions/_lib/senders/types.ts';
 import type { LeadDB } from '../functions/_lib/store.ts';
+import { firstName } from '../functions/_lib/senders/brevo.ts';
 
 const ORIGIN = 'https://preview.example.pages.dev';
 
@@ -141,7 +142,9 @@ test('with Brevo keys the three senders run with the expected payloads', async (
   assert.equal(autoReply!.body.to[0].email, 'pat@example.com');
   assert.equal(autoReply!.body.sender.email, 'hello@runontakt.com');
   assert.ok(!('htmlContent' in notify!.body) && !('htmlContent' in autoReply!.body), 'plain text only');
-  assert.ok(!JSON.stringify(autoReply!.body).includes('Quotes take all evening') && !JSON.stringify(autoReply!.body).includes('Pat Doe'), 'auto-reply carries no visitor text');
+  assert.ok(autoReply!.body.textContent.startsWith('Hi Pat,\n'), 'greets by first name');
+  const reply = JSON.stringify(autoReply!.body);
+  assert.ok(!reply.includes('Quotes take all evening') && !reply.includes('Pat Doe') && !reply.includes('Doe Plumbing'), 'only the first name from the visitor');
   assert.equal(crm!.url, 'https://api.brevo.com/v3/contacts');
   assert.equal(crm!.body.updateEnabled, true);
   assert.equal(crm!.body.attributes.MARKETING_OPT_IN, false);
@@ -181,4 +184,40 @@ test('a failed D1 save shows "unavailable" and runs no senders', async () => {
   const res = await post({ DB: db, BREVO_API_KEY: 'k', NOTIFY_TO: 'x@y.z' }, form());
   assert.equal(res.status, 503);
   assert.equal(calls.length, 0);
+});
+
+test('firstName keeps one plain word and drops anything else', () => {
+  assert.equal(firstName(' Pat Doe '), 'Pat');
+  assert.equal(firstName("Zoë O'Neil"), 'Zoë');
+  assert.equal(firstName('Mary-Jane'), 'Mary-Jane');
+  for (const bad of ['', '   ', '<b>x', 'http://spam.example', '123', 'a'.repeat(31), 'Win$$$']) assert.equal(firstName(bad), '', bad);
+});
+
+test('with a template ID the auto-reply uses the Brevo template and FIRSTNAME', async () => {
+  await post({ DB: new FakeDB(), BREVO_API_KEY: 'k', BREVO_AUTOREPLY_TEMPLATE_ID: '7' }, form());
+  const body = JSON.parse(String(calls[0]!.init?.body));
+  assert.equal(body.templateId, 7);
+  assert.deepEqual(body.params, { FIRSTNAME: 'Pat' });
+  assert.ok(!('textContent' in body) && !('subject' in body), 'subject and body come from the template');
+  calls = [];
+  await post({ DB: new FakeDB(), BREVO_API_KEY: 'k', BREVO_AUTOREPLY_TEMPLATE_ID: '7' }, form({ name: 'http://spam.example now' }));
+  assert.deepEqual(JSON.parse(String(calls[0]!.init?.body)).params, { FIRSTNAME: 'there' });
+});
+
+test('a rejected template falls back to the plain-text auto-reply', async () => {
+  let n = 0;
+  globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+    calls.push({ url: String(url), init });
+    const isTemplate = String(init?.body).includes('templateId');
+    n++;
+    return new Response('{}', { status: isTemplate ? 400 : 201 });
+  }) as typeof fetch;
+  const res = await post({ DB: new FakeDB(), BREVO_API_KEY: 'k', BREVO_AUTOREPLY_TEMPLATE_ID: '7' }, form({ name: '123' }));
+  assert.equal(res.status, 200);
+  const mails = calls.filter((c) => c.url.endsWith('/smtp/email')).map((c) => JSON.parse(String(c.init?.body)));
+  const tpl = mails.find((b) => 'templateId' in b);
+  const text = mails.find((b) => 'textContent' in b);
+  assert.equal(tpl.templateId, 7);
+  assert.ok(text.textContent.startsWith('Hi there,\n'));
+  assert.ok(logged.some((m) => m.includes('template 7 failed')));
 });
