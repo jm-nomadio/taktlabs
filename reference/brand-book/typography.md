@@ -6,7 +6,7 @@ Two families, each with one job.
 
 Wordmark, headlines, labels, numbers, prices, quote numbers and codes. Bold (700) for headlines and labels, Regular (400) for captions and numerals. It's open source (SIL Open Font License 1.1) and files are in Foundations.
 
-- Headlines in **sentence case**. "Run on rhythm." not "Run On Rhythm".
+- Headlines in **sentence case**. "Stop doing manual work." not "Stop Doing Manual Work".
 - Labels in **uppercase** at 12px, bold, with 0.08em tracking.
 - Tight tracking on large display text (-0.02em).
 - Numbers and money in mono so columns line up.

@@ -1,12 +1,12 @@
 # Takt Labs
 
-*Run on rhythm. Steady pace, higher ground.*
+*Stop doing manual work. Steady pace, higher ground.*
 
 Takt Labs sets up AI tools for small businesses and runs them for a flat monthly fee. A quote generator, lead follow-up, a knowledge assistant that answers from the business's own documents, and an optional marketing module. The owner doesn't build anything. The tools are set up for them and run quietly in the background. This book is the one reference for how the brand looks, sounds and behaves. Everything here is built from the final logo kit.
 
 ## The idea
 
-**Takt** is German for beat or tempo. It also names the Swiss clock-face timetable, where trains leave a station at the same minutes every hour and the whole network runs because every part keeps its beat. Takt Labs borrows that: a small business that works at a steady pace beats one that sprints and stalls. The mountain comes from the other half of the story, long days on a trail where a steady pace is how you reach higher ground.
+**Takt** comes from the Swiss clock-face timetable, the Taktfahrplan: trains leave every station at the same minutes every hour, so connections line up at the hubs and nothing has to be carried by hand. Takt Labs borrows that: a business whose tools and people connect on time, without a pile of manual work in between. There's a nod to tact too: the work gets done quietly, without fuss. The mountain comes from the other half of the story, long days on a trail where a steady pace is how you reach higher ground. Takt is also German for beat; the brand doesn't use that meaning (changed 2026-12-19).
 
 The brand is a survey sheet for a small business. It uses topographic contour lines, corner registration marks, a monospace wordmark and a few honest colors, so it feels precise and outdoorsy, and nothing in it is shouting.
 
@@ -40,7 +40,7 @@ Tokens, fonts and the vector files are in Foundations and Assets. The logo kit a
 - **Colors:** Paper #F1ECDF, Deep Pine #1E3D34, Pine #2F5D50, Copper #D9622B, Dune #B58A4F.
 - **Type:** JetBrains Mono for the brand voice, Space Grotesk for longer text.
 - **Mark:** Outlined three-peak mountain on a T, copper dot above the peak, dune underscore beside the stem, corner brackets around it.
-- **Taglines:** "Run on rhythm." and "Steady pace, higher ground."
+- **Taglines:** "Stop doing manual work." and "Steady pace, higher ground." (the first replaced "Run on rhythm." on 2026-12-19)
 
 ## Open items
 

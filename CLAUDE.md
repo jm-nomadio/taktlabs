@@ -2,7 +2,9 @@
 
 Marketing site for Takt Labs: AI consulting and implementation for small,
 owner-run businesses. Takt Labs is the company, Takt is the product (the app).
-Tagline: "Run on rhythm."
+Tagline: "Stop doing manual work."
+Takt as in the Swiss clock-face timetable, where every connection is made and nothing is carried
+by hand, with a nod to tact. Not the beat or rhythm meaning.
 
 ## Stack and commands
 - Astro (static output), TypeScript strict, plain CSS with brand tokens. No Tailwind.
@@ -38,7 +40,8 @@ Tagline: "Run on rhythm."
   sitemap.xml.ts build those files; 404.astro is the not-found page.
 - public/_headers: security headers and CSP for Cloudflare Pages. New outside hosts go in the CSP.
 - src/assets/brand/: logo kit SVGs, copied unchanged. Read-only.
-- reference/: read-only source material, never built or deployed. See reference/README.md.
+- reference/: source material, never built or deployed, and read-only unless Jonathan directs a
+  change (as with the brand book's tagline). See reference/README.md.
   reference/site-v2/ is the visual and copy source of truth.
 
 ## Brand rules
@@ -65,6 +68,8 @@ Tagline: "Run on rhythm."
   through Logo), all in src/assets/brand/. The kit files are canonical.
   site-v2's `_v2` logo copies and topo stand-ins in reference/site-v2/assets/ are
   superseded: kept only so the reference pages render, never copied into src/.
+  The badge and `takt_logo_stacked_tagline_*` files still carry the retired "Run on rhythm":
+  don't use them until they're reissued.
 - Topo pattern: the kit files `takt_topo_onlight` and `takt_topo_ondark`, unchanged,
   through `--topo` in global.css (decided 2026-12-18). `.topo::before` fades it out from
   the top-right corner with a radial mask at 55% opacity, so it stays clear of body copy
@@ -92,6 +97,8 @@ Tagline: "Run on rhythm."
 - When porting, keep copy word for word from reference/site-v2/. Copy changes are separate PRs.
 
 ## Workflow
+- Jonathan's direct feedback overrides these rules. When he changes a brand or copy decision,
+  apply it everywhere it lives (site copy, CLAUDE.md, the brand book) in the same PR.
 - Plan before each phase or any change touching more than three files.
 - Work on a branch and open a pull request. Never push to main, never merge.
 - Before a pull request run /preflight.

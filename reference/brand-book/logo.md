@@ -17,7 +17,7 @@ The mark is a T whose top is a mountain.
 | **Icon** (mark with brackets) | The primary mark: covers, large placements, avatars, the app icon |
 | **Symbol** (mark only) | Tight spaces: nav bars, side-by-side with the wordmark, favicons |
 | **Horizontal lockup** | Headers, email signatures, business cards |
-| **Stacked lockup** | Covers, social profile art, packaging. Add the tagline only where there's room to read it |
+| **Stacked lockup** | Covers, social profile art, packaging. Add the tagline only where there's room to read it. The `stacked_tagline` files still read "Run on rhythm." (retired 2026-12-19): don't use them until they're reissued |
 | **One-color** (Deep Pine or Paper) | Stamps, embossing, engraving, one-color print, faxes |
 
 Pick the on-light version on tan and light grounds, and the on-dark version on Deep Pine and Pine. All files are in Assets, Logos.

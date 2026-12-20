@@ -20,7 +20,7 @@ Takt Labs sounds like a capable friend who has done this before: intelligent, st
 
 | Line | Use |
 | --- | --- |
-| **Run on rhythm.** | Primary. Headlines, covers, the logo lockup |
+| **Stop doing manual work.** | Primary. Headlines, covers, the logo lockup. Replaced "Run on rhythm." on 2026-12-19 |
 | **Steady pace, higher ground.** | Secondary. Supporting line, footer, emails |
 
 ## Words to use and avoid
@@ -35,7 +35,7 @@ Takt Labs sounds like a capable friend who has done this before: intelligent, st
 
 ## Examples
 
-**Headline:** Run on rhythm.
+**Headline:** Stop doing manual work.
 **Supporting line:** Quotes, follow-ups and answers, set up for you and running in the background.
 **Button:** Start your pace
 **Error or empty state:** That didn't send. Try again, or call us and we'll fix it.

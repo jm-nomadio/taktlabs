@@ -13,7 +13,7 @@ Paper background, Deep Pine text. Horizontal lockup at the top left, quote numbe
 ## Website
 
 - **Header:** Deep Pine, with the on-dark symbol and wordmark at the left and a short nav.
-- **Hero:** Deep Pine with the on-dark topo pattern bleeding off the right edge. Headline "Run on rhythm." in JetBrains Mono at display size, one supporting line below in Space Grotesk.
+- **Hero:** Deep Pine with the on-dark topo pattern bleeding off the right edge. Headline "Stop doing manual work." in JetBrains Mono at display size, one supporting line below in Space Grotesk.
 - **Call to action:** one Copper button, Deep Pine bold label at 19px or larger ("Start your pace" or similar).
 - **Content sections:** Paper with Deep Pine text, separated by hairlines.
 - Keep the topo pattern away from body copy.
