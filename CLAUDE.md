@@ -4,7 +4,8 @@ Marketing site for Takt Labs: AI consulting and implementation for small,
 owner-run businesses. Takt Labs is the company, Takt is the product (the app).
 Tagline: "Stop doing manual work."
 Takt as in the Swiss clock-face timetable, where every connection is made and nothing is carried
-by hand, with a nod to tact. Not the beat or rhythm meaning.
+by hand, with a nod to tact and tactical. Not the beat or rhythm meaning. The about page tells
+the story (a family trip to Switzerland and its trains).
 
 ## Stack and commands
 - Astro (static output), TypeScript strict, plain CSS with brand tokens. No Tailwind.
