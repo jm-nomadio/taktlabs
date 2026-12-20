@@ -109,7 +109,9 @@ the story (a family trip to Switzerland and its trains).
 - Before a pull request run /preflight.
 - Never deploy, change DNS, connect a domain, wire the audit form, add
   analytics, or publish anything. Those need Jonathan's explicit approval.
-  The audit form code exists but every service is off: binding D1, setting the Turnstile or
-  Brevo keys, or signing up for anything is his step, never a session's. The form's copy is
-  final; binding D1 is the next switch-on step.
+  Exception (decided 2026-12-20): Cloudflare setup (D1, Turnstile, Pages variables, DNS
+  records, redirect rules) may be done through a scoped API token Jonathan saves for the
+  session, never by wrangler. Read before each write and show him existing records before
+  deleting any. Signing up for anything, Brevo keys, and connecting the domain stay his.
+  The audit form saves to D1 behind Turnstile; Brevo (email) is the next switch-on step.
   Flipping `LAUNCHED` in src/site.ts is a launch step: his, never a session's.
