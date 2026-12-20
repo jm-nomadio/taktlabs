@@ -18,7 +18,10 @@ Launched 2026-12-20: runontakt.com is connected to the Pages project and `LAUNCH
   placeholder records).
 - The `*.pages.dev` addresses send `X-Robots-Tag: noindex` (in `public/_headers`), so only
   runontakt.com is indexed.
-- Cloudflare Access stays on previews. It covers preview URLs only, never the custom domain.
+- Cloudflare Access (app "taktlabs-site - Cloudflare Pages") covers only
+  `*.taktlabs-site-c6x.pages.dev`, the preview URLs. Never add the bare
+  `taktlabs-site-c6x.pages.dev` back: runontakt.com is served through it, so the login would
+  cover the live site too (it did at launch, removed 2026-12-20).
 - `site` in `astro.config.mjs` is `https://runontakt.com`: canonical links, share tags, and
   sitemap URLs.
 
@@ -82,9 +85,11 @@ it at all.
 3. Done 2026-12-20: Turnstile widget "Takt Labs audit form" (Managed) for runontakt.com,
    www.runontakt.com, and taktlabs-site-c6x.pages.dev; `PUBLIC_TURNSTILE_SITE_KEY` and
    `TURNSTILE_SECRET` set for Production and Preview. `NOTIFY_TO` is set to hello@runontakt.com.
-4. Set up Brevo (domain authentication below), create the contact attributes, then set
-   `BREVO_API_KEY`. Until the key is set, the form saves to D1 and sends no email.
-5. Redeploy and send a test request.
+4. Done 2026-12-20: Brevo domain authenticated (brevo-code TXT, DKIM CNAMEs `brevo1`/`brevo2`
+   as DNS only, DMARC `p=none` reporting to hello@runontakt.com, plus Brevo's `img.` and `r.`
+   tracking CNAMEs), sender hello@runontakt.com, contact attributes created, and
+   `BREVO_API_KEY` set as a secret for Production and Preview.
+5. Done: redeployed. Send a test from /audit/ after any change to these settings.
 
 ### Brevo contact attributes
 
