@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!--
+  Audit auto-reply: starting design for the Brevo template "Audit auto-reply".
+  Once it's in Brevo, Brevo's copy is the live one: edit the email there (Templates > Edit >
+  code editor). This file is only the starting point, and is never built or deployed.
+  Param: {{ params.FIRSTNAME }}, the visitor's first name or "there" (functions/_lib/senders/brevo.ts).
+  Colors are the brand tokens in src/styles/tokens.css: deep-pine #1E3D34, paper #F1ECDF,
+  dune #B58A4F, cta #BD4F1A with a white label, paper-tint #F6F2E8.
+  Fonts: email apps don't load web fonts reliably, so each stack falls back to system fonts.
+-->
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
+<title>We got your audit request</title>
+<style>
+  @media (max-width: 620px) {
+    .wrap { width: 100% !important; }
+    .pad { padding-left: 24px !important; padding-right: 24px !important; }
+    .h1 { font-size: 28px !important; }
+  }
+  a { color: #1E3D34; }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#F6F2E8;">
+<!-- Preheader: the preview line in the inbox -->
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">We read every request ourselves.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F6F2E8;">
+<tr><td align="center" style="padding:24px 12px;">
+  <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+
+    <!-- Header: Deep Pine with the kit lockup -->
+    <tr><td class="pad" style="background:#1E3D34;padding:28px 40px;border-radius:8px 8px 0 0;">
+      <a href="https://runontakt.com/" style="text-decoration:none;"><img src="https://runontakt.com/email/takt-logo-ondark.png" width="193" height="40" alt="Takt Labs" style="display:block;border:0;width:193px;height:40px;color:#F1ECDF;font:700 20px Arial,sans-serif;"></a>
+    </td></tr>
+
+    <!-- Body: Paper -->
+    <tr><td class="pad" style="background:#F1ECDF;padding:40px 40px 8px;color:#1E3D34;font-family:'Space Grotesk',Arial,Helvetica,sans-serif;">
+      <p style="margin:0 0 14px;font-family:'JetBrains Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#1E3D34;">Audit request received</p>
+      <h1 class="h1" style="margin:0 0 20px;font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.01em;color:#1E3D34;">Hi {{ params.FIRSTNAME | default : "there" }},</h1>
+      <p style="margin:0 0 16px;font-size:17px;line-height:1.55;color:#1E3D34;">Thanks for asking for a free workflow audit. We read every request ourselves and will reply by email to set up a short call.</p>
+      <p style="margin:0 0 28px;font-size:17px;line-height:1.55;color:#1E3D34;">If there's anything to add before then, reply to this email.</p>
+      <!-- Dune hairline -->
+      <table role="presentation" width="64" cellpadding="0" cellspacing="0" border="0"><tr><td style="height:2px;line-height:2px;font-size:0;background:#B58A4F;">&nbsp;</td></tr></table>
+    </td></tr>
+
+    <!-- The one call to action: CTA copper with a white label -->
+    <tr><td class="pad" style="background:#F1ECDF;padding:28px 40px 40px;font-family:'Space Grotesk',Arial,Helvetica,sans-serif;">
+      <p style="margin:0 0 16px;font-size:15px;line-height:1.5;color:#1E3D34;">In the meantime, here's some of our work.</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td style="background:#BD4F1A;border-radius:6px;">
+          <a href="https://runontakt.com/proof/" style="display:inline-block;padding:14px 24px;font-family:'Space Grotesk',Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;line-height:1;color:#FFFFFF;text-decoration:none;border-radius:6px;">See what we've built</a>
+        </td>
+      </tr></table>
+    </td></tr>
+
+    <!-- Footer: Deep Pine with the tagline -->
+    <tr><td class="pad" style="background:#1E3D34;padding:28px 40px;border-radius:0 0 8px 8px;font-family:'Space Grotesk',Arial,Helvetica,sans-serif;color:#F1ECDF;">
+      <p style="margin:0 0 6px;font-size:18px;font-weight:700;line-height:1.3;color:#F1ECDF;">Stop doing manual work.</p>
+      <p style="margin:0 0 18px;font-family:'JetBrains Mono',Menlo,Consolas,monospace;font-size:13px;line-height:1.4;"><a href="https://runontakt.com/" style="color:#F1ECDF;text-decoration:underline;text-decoration-color:#B58A4F;">runontakt.com</a></p>
+      <p style="margin:0;font-size:12px;line-height:1.5;color:#F1ECDF;opacity:.75;">You're getting this because you asked for a workflow audit at runontakt.com.</p>
+    </td></tr>
+
+  </table>
+</td></tr>
+</table>
+</body>
+</html>

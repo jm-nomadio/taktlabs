@@ -1,9 +1,10 @@
-// Renders the site-wide share image (public/og.png, 1200x630) and the iPhone home-screen
-// icon (public/apple-touch-icon.png, 180x180) from the logo kit, the topo pattern and the
-// brand tokens. Run `npm run og` after changing the tagline or the kit, and commit the PNGs.
+// Renders the site-wide share image (public/og.png, 1200x630), the iPhone home-screen
+// icon (public/apple-touch-icon.png, 180x180), and the email logo
+// (public/email/takt-logo-ondark.png, 482x100, transparent, shown at 193px in emails) from the
+// logo kit, the topo pattern, and the brand tokens. Run `npm run og` after changing the tagline or the kit, and commit the PNGs.
 // Kit files are used unchanged; this only rasterizes them.
 // Browser: PW_CHROMIUM_PATH if set, else Playwright's Chromium, else the system Chrome.
-import { readFile, writeFile, mkdtemp } from 'node:fs/promises';
+import { readFile, writeFile, mkdtemp, mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
@@ -48,6 +49,10 @@ p{margin:26px 0 0;font-size:28px;line-height:1.35;opacity:.85;max-width:1040px}
 const icon = `<!doctype html><html><head><style>html,body{margin:0;background:${c.pine}}img{display:block;width:180px;height:180px}</style></head>
 <body><img src="${file('src/assets/brand/app-icon/takt_appicon_deep.svg')}" alt=""></body></html>`;
 
+// Email apps don't show SVG, so the kit lockup goes out as a PNG (used by email/audit-autoreply.html).
+const emailLogo = `<!doctype html><html><head><style>html,body{margin:0;background:transparent}img{display:block;width:482px;height:100px}</style></head>
+<body><img src="${file('src/assets/brand/lockup/takt_logo_horizontal_ondark.svg')}" alt=""></body></html>`;
+
 async function launch() {
   if (process.env.PW_CHROMIUM_PATH) return chromium.launch({ executablePath: process.env.PW_CHROMIUM_PATH });
   try { return await chromium.launch(); } catch { return chromium.launch({ channel: 'chrome' }); }
@@ -55,13 +60,14 @@ async function launch() {
 
 const dir = await mkdtemp(join(tmpdir(), 'og-'));
 const browser = await launch();
-for (const [name, html, w, h] of [['og.png', og, 1200, 630], ['apple-touch-icon.png', icon, 180, 180]]) {
+await mkdir(join(root, 'public', 'email'), { recursive: true });
+for (const [name, html, w, h] of [['og.png', og, 1200, 630], ['apple-touch-icon.png', icon, 180, 180], ['email/takt-logo-ondark.png', emailLogo, 482, 100]]) {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
-  const src = join(dir, name + '.html');
+  const src = join(dir, name.replace('/', '_') + '.html');
   await writeFile(src, html);
   await page.goto('file://' + src);
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: join(root, 'public', name), clip: { x: 0, y: 0, width: w, height: h } });
+  await page.screenshot({ path: join(root, 'public', name), clip: { x: 0, y: 0, width: w, height: h }, omitBackground: name.startsWith('email/') });
   await page.close();
   console.log('og: wrote public/' + name);
 }

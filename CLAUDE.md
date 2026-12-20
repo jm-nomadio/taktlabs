@@ -38,6 +38,8 @@ the story (a family trip to Switzerland and its trains).
 - src/scripts/site.ts: scene start/pause, pause button, thumbnail scaling, theme, audit form
 - functions/api/audit.ts: the audit form's Pages Function (D1 save, then pluggable senders in
   functions/_lib/senders/); migrations/ has the D1 schema; tests/ has `npm test`. See README.
+  The visitor's confirmation email is a Brevo template edited in Brevo; email/audit-autoreply.html
+  is only its starting design.
 - src/site.ts: the `LAUNCHED` switch (noindex and robots.txt). src/pages/robots.txt.ts and
   sitemap.xml.ts build those files; 404.astro is the not-found page.
 - public/_headers: security headers and CSP for Cloudflare Pages. New outside hosts go in the CSP.
