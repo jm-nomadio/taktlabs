@@ -6,7 +6,7 @@ Takt Labs sets up AI tools for small businesses and runs them for a flat monthly
 
 ## The idea
 
-**Takt** comes from the Swiss clock-face timetable, the Taktfahrplan: trains leave every station at the same minutes every hour, so connections line up at the hubs and nothing has to be carried by hand. Takt Labs borrows that: a business whose tools and people connect on time, without a pile of manual work in between. There's a nod to tact too: the work gets done quietly, without fuss. The mountain comes from the other half of the story, long days on a trail where a steady pace is how you reach higher ground. Takt is also German for beat; the brand doesn't use that meaning (changed 2026-12-19).
+The name started on a family trip to Switzerland, where the trains ran like clockwork and two parents with three kids could get around the mountain towns with ease. **Takt** comes from the Swiss clock-face timetable that makes that work, the Taktfahrplan: trains leave every station at the same minutes every hour, so connections line up at the hubs and nothing has to be carried by hand. Takt Labs borrows that: a business whose tools and people connect on time, without a pile of manual work in between. There's a nod to tact and tactical too: knowing what to automate, what to leave alone, and getting it done without fuss. The mountain comes from the other half of the story, long days on a trail where a steady pace is how you reach higher ground. Takt is also German for beat; the brand doesn't use that meaning (changed 2026-12-19).
 
 The brand is a survey sheet for a small business. It uses topographic contour lines, corner registration marks, a monospace wordmark and a few honest colors, so it feels precise and outdoorsy, and nothing in it is shouting.
 

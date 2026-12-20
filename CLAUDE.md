@@ -4,7 +4,8 @@ Marketing site for Takt Labs: AI consulting and implementation for small,
 owner-run businesses. Takt Labs is the company, Takt is the product (the app).
 Tagline: "Stop doing manual work."
 Takt as in the Swiss clock-face timetable, where every connection is made and nothing is carried
-by hand, with a nod to tact. Not the beat or rhythm meaning.
+by hand, with a nod to tact and tactical. Not the beat or rhythm meaning. The about page tells
+the story (a family trip to Switzerland and its trains).
 
 ## Stack and commands
 - Astro (static output), TypeScript strict, plain CSS with brand tokens. No Tailwind.
@@ -83,6 +84,8 @@ by hand, with a nod to tact. Not the beat or rhythm meaning.
 - Scenes show their finished state without JavaScript and do not move under
   prefers-reduced-motion. Keep the pause button.
 - Voice: a capable friend who has done this before. Plain, steady, a little dry.
+- Always use the Oxford comma ("quotes, follow-ups, and answers"), in site copy, metadata,
+  PR descriptions, and docs (decided 2026-12-20).
 - Takt Labs speaks as "we" everywhere ("We find the jobs..."), never "I". This
   applies to all site copy, metadata and alt text.
 
