@@ -149,6 +149,18 @@ test('with Brevo keys the three senders run with the expected payloads', async (
   assert.ok(crm!.body.attributes.CONSENT_AT);
 });
 
+test('the opt-in checkbox is saved and sent to Brevo only when ticked', async () => {
+  for (const [extra, stored, sent] of [[{ marketing_opt_in: 'yes' }, 1, true], [{}, 0, false]] as const) {
+    calls = [];
+    const db = new FakeDB();
+    const res = await post({ DB: db, BREVO_API_KEY: 'k' }, form(extra));
+    assert.equal(res.status, 200);
+    assert.equal(db.rows[0]![7], stored);
+    const crm = calls.find((c) => c.url.endsWith('/contacts'));
+    assert.equal(JSON.parse(String(crm!.init?.body)).attributes.MARKETING_OPT_IN, sent);
+  }
+});
+
 test('notify needs NOTIFY_TO; without it only autoReply and crm run', async () => {
   await post({ DB: new FakeDB(), BREVO_API_KEY: 'k' }, form());
   const urls = calls.map((c) => c.url);

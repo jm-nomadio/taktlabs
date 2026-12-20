@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS leads (
   email            TEXT NOT NULL,
   week             TEXT NOT NULL,
   source_page      TEXT NOT NULL,
-  marketing_opt_in INTEGER NOT NULL DEFAULT 0, -- reserved for the unticked opt-in checkbox
+  marketing_opt_in INTEGER NOT NULL DEFAULT 0, -- 1 only when the visitor ticks the opt-in checkbox
   consent_at       TEXT NOT NULL,
   consent_source   TEXT NOT NULL,
   user_agent       TEXT NOT NULL DEFAULT '',

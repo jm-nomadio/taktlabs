@@ -31,7 +31,7 @@ the story (a family trip to Switzerland and its trains).
 - src/layouts/Base.astro: head, header, footer, theme toggle (one layout for every page)
 - src/components/: Cta, Tile, Dial, Logo, SceneWrap, scenes/<Name>.astro
 - src/content/proof/: one YAML file per case study (schema in src/content.config.ts);
-  src/pages/proof/[slug].astro renders them. The proof index, small builds and websites
+  src/pages/proof/[slug].astro renders them. The proof index, small builds, and websites
   are one-off pages in src/pages/proof/.
 - src/styles/tokens.css (brand tokens), global.css (ported site.css)
 - src/scripts/site.ts: scene start/pause, pause button, thumbnail scaling, theme, audit form
@@ -48,9 +48,9 @@ the story (a family trip to Switzerland and its trains).
 ## Brand rules
 - Colors come only from src/styles/tokens.css. Brand core: Deep Pine #1E3D34,
   Pine #2F5D50, Paper #F1ECDF, Copper #D9622B, Dune #B58A4F. The extra shades
-  site-v2 uses (panels, bands, cards, the darker CTA copper, scene colors) are
+  site-v2 uses (panels, bands, cards, the darker CTA copper, and scene colors) are
   named tokens there, each with a comment saying where it came from. No loose hex,
-  rgb or named colors anywhere else in src/.
+  rgb, or named colors anywhere else in src/.
 - Copper is for one call to action per screen, through Cta.astro only. The CTA fill
   is the darker copper `--cta` (#BD4F1A, hover `--cta-h` #A94316) with a white label
   `--cta-ink`: a deliberate exception to the brand colors, 4.89:1 contrast.
@@ -59,11 +59,11 @@ the story (a family trip to Switzerland and its trains).
   Paper label (like `.btn` and `.btn2`), never `--cta` or `--copper`.
   Dune is decorative (hairlines, underlines).
 - Type (as in site-v2): Space Grotesk for headings and body; JetBrains Mono for
-  labels, numbers and code (also nav and breadcrumbs). Both self-hosted from
+  labels, numbers, and code (also nav and breadcrumbs). Both self-hosted from
   Fontsource npm packages; nothing loads from Google Fonts. site-v2 rules that set
-  labels or numbers to Space Grotesk (prices, times, tool labels, form labels) are
+  labels or numbers to Space Grotesk (prices, times, tool labels, and form labels) are
   switched to JetBrains Mono (decided 2026-12-19).
-- Logos: only kit SVGs via <Logo name="...">. Never redraw, retype, recolor or
+- Logos: only kit SVGs via <Logo name="...">. Never redraw, retype, recolor, or
   edit a mark. Use `onlight` on Paper, `ondark` on Deep Pine or Pine.
   The kit is 31 files: 29 marks plus 2 topo patterns (pattern/, not available
   through Logo), all in src/assets/brand/. The kit files are canonical.
@@ -87,11 +87,11 @@ the story (a family trip to Switzerland and its trains).
 - Always use the Oxford comma ("quotes, follow-ups, and answers"), in site copy, metadata,
   PR descriptions, and docs (decided 2026-12-20).
 - Takt Labs speaks as "we" everywhere ("We find the jobs..."), never "I". This
-  applies to all site copy, metadata and alt text.
+  applies to all site copy, metadata, and alt text.
 
 ## Content rules
-- Never invent clients, metrics, quotes or outcomes. Proof comes only from
-  Nomadio, Advanture Season, AchieveIt (generic), Polk Wild Game and the
+- Never invent clients, metrics, quotes, or outcomes. Proof comes only from
+  Nomadio, Advanture Season, AchieveIt (generic), Polk Wild Game, and the
   Command Center, and only from facts in reference/build-sources/proof-inventory.md
   or inventory-b2b.md.
 - AchieveIt stays generic ("a B2B software company"): no client names, no
@@ -106,8 +106,8 @@ the story (a family trip to Switzerland and its trains).
 - Work on a branch and open a pull request. Never push to main, never merge.
 - Before a pull request run /preflight.
 - Never deploy, change DNS, connect a domain, wire the audit form, add
-  analytics or publish anything. Those need Jonathan's explicit approval.
+  analytics, or publish anything. Those need Jonathan's explicit approval.
   The audit form code exists but every service is off: binding D1, setting the Turnstile or
-  Brevo keys, or signing up for anything is his step, never a session's. Before D1 is bound,
-  the page's "isn't connected yet" hint must be replaced in a copy PR.
+  Brevo keys, or signing up for anything is his step, never a session's. The form's copy is
+  final; binding D1 is the next switch-on step.
   Flipping `LAUNCHED` in src/site.ts is a launch step: his, never a session's.

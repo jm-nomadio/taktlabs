@@ -1,8 +1,9 @@
 ---
-// Ported word for word from reference/site-v2/audit.html.
+// Ported from reference/site-v2/audit.html. Changed from site-v2: the hint and the opt-in
+// checkbox (audit copy PR); the form's messages live in functions/_lib/messages.ts.
 // The form posts to the Pages Function at /api/audit (functions/api/audit.ts); site.ts
 // enhances it to answer in place. Without the D1 binding the function saves nothing and
-// answers with the "isn't connected" message, so the hint below stays true.
+// answers "unavailable".
 // Turnstile appears only when PUBLIC_TURNSTILE_SITE_KEY is set at build time.
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
@@ -26,6 +27,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undef
 <label for="f-biz">Business<input id="f-biz" name="business" autocomplete="organization" required></label>
 <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
 <label for="f-week">What eats your week?<textarea id="f-week" name="week" required placeholder="Quotes, follow-ups, scheduling, the same questions from staff..."></textarea></label>
+<label class="check"><input type="checkbox" name="marketing_opt_in" value="yes"> Send me occasional updates from Takt Labs. I can stop them any time.</label>
 <div class="hp" aria-hidden="true"><label>Website<input name={HONEYPOT} tabindex="-1" autocomplete="off"></label></div>
 {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey}></div>}
 <Cta type="submit">Get a free workflow audit</Cta>
@@ -33,7 +35,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undef
 <p class="msg note" id="sent">{MESSAGES.sent}</p>
 <p class="msg note" id="failed">{MESSAGES.invalid}</p>
 <p class="msg note" id="unavailable">{MESSAGES.unavailable}</p>
-<p class="hint">This form isn’t connected yet, so nothing you type is sent or stored.</p>
+<p class="hint">We use this to reply about your audit and keep a record of your request. No mailing list unless you tick the box.</p>
 </form>
 </div></section>
 {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
