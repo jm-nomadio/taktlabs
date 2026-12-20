@@ -84,6 +84,8 @@ the story (a family trip to Switzerland and its trains).
 - Scenes show their finished state without JavaScript and do not move under
   prefers-reduced-motion. Keep the pause button.
 - Voice: a capable friend who has done this before. Plain, steady, a little dry.
+- Always use the Oxford comma ("quotes, follow-ups, and answers"), in site copy, metadata,
+  PR descriptions, and docs (decided 2026-12-20).
 - Takt Labs speaks as "we" everywhere ("We find the jobs..."), never "I". This
   applies to all site copy, metadata and alt text.
 

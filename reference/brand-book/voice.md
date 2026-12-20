@@ -16,6 +16,10 @@ Takt Labs sounds like a capable friend who has done this before: intelligent, st
 - Use numbers, not adjectives: "a quote in two minutes", not "lightning-fast quotes".
 - Lead with the benefit to the owner, then what it does.
 
+## Punctuation
+
+Always use the Oxford comma: "quotes, follow-ups, and answers", not "quotes, follow-ups and answers" (decided 2026-12-20).
+
 ## Taglines
 
 | Line | Use |
