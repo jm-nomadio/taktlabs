@@ -25,7 +25,7 @@ function summary(lead: Lead): string {
     `Page: ${lead.source_page}`,
     `Received: ${lead.created_at}`,
     '',
-    'What eats their week:',
+    'What slows them down:',
     lead.week,
   ].join('\n');
 }

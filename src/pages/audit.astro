@@ -1,6 +1,6 @@
 ---
-// Ported from reference/site-v2/audit.html. Changed from site-v2: the hint and the opt-in
-// checkbox (audit copy PR); the form's messages live in functions/_lib/messages.ts.
+// Ported from reference/site-v2/audit.html. Changed from site-v2: the h1, the textarea label, the hint,
+// and the opt-in checkbox (audit copy PR); the form's messages live in functions/_lib/messages.ts.
 // The form posts to the Pages Function at /api/audit (functions/api/audit.ts); site.ts
 // enhances it to answer in place. Without the D1 binding the function saves nothing and
 // answers "unavailable".
@@ -13,7 +13,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undef
 ---
 <Base title="Free workflow audit" description="Request a free workflow audit.">
 <section class="hero topo" aria-labelledby="h1"><div class="wrap two">
-<div><h1 id="h1">Tell us what eats your week.</h1>
+<div><h1 id="h1">Tell us what slows you down.</h1>
 <p class="lede">A free workflow audit: a short call to map the repetitive work in your business and see what is worth building. It’s free, and you don’t need to sign up for anything.</p>
 <ul class="ticks">
 <li>We’ll look at how leads, quotes, scheduling, reporting, and questions move today.</li>
@@ -26,7 +26,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undef
 <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
 <label for="f-biz">Business<input id="f-biz" name="business" autocomplete="organization" required></label>
 <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
-<label for="f-week">What eats your week?<textarea id="f-week" name="week" required placeholder="Quotes, follow-ups, scheduling, the same questions from staff..."></textarea></label>
+<label for="f-week">What slows you down?<textarea id="f-week" name="week" required placeholder="Quotes, follow-ups, scheduling, the same questions from staff..."></textarea></label>
 <label class="check"><input type="checkbox" name="marketing_opt_in" value="yes"> Send me occasional updates from Takt Labs. I can stop them any time.</label>
 <div class="hp" aria-hidden="true"><label>Website<input name={HONEYPOT} tabindex="-1" autocomplete="off"></label></div>
 {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey}></div>}
