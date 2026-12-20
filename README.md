@@ -14,7 +14,8 @@ Once it is `true`, the noindex tags go and `robots.txt` allows all and points at
 Your steps, in this order:
 1. Switch the audit form on if you want it live at launch
    (see "Audit form" below).
-2. In Cloudflare Pages, connect the domain to the project.
+2. In Cloudflare Pages, connect runontakt.com (and www) to the project. Redirect taktlabs.co
+   and www.taktlabs.co to https://runontakt.com with a 301 that keeps the path (decided 2026-12-20).
 3. Check `site` in `astro.config.mjs`. It is `https://runontakt.com`, and it sets the canonical
    links, share tags and sitemap URLs. Change it if the site lives on `www.`.
 4. Flip `LAUNCHED` to `true` in a PR and merge it.
@@ -26,7 +27,8 @@ Also in place:
 - `src/pages/404.astro`: served for any unknown path.
 - `src/pages/sitemap.xml.ts`: lists the fixed pages plus every case study. Add new one-off
   pages to its list.
-- No share image yet: `og:image` and an apple-touch icon need a PNG, and the logo kit is SVG only.
+- Share image: `public/og.png` (every page) and `public/apple-touch-icon.png`, made from the kit by
+  `npm run og` (scripts/og-image.mjs). Re-run it and commit the PNGs after a tagline or kit change.
 
 ## Audit form
 

@@ -40,6 +40,8 @@ the story (a family trip to Switzerland and its trains).
 - src/site.ts: the `LAUNCHED` switch (noindex and robots.txt). src/pages/robots.txt.ts and
   sitemap.xml.ts build those files; 404.astro is the not-found page.
 - public/_headers: security headers and CSP for Cloudflare Pages. New outside hosts go in the CSP.
+- public/og.png and apple-touch-icon.png: made by `npm run og` (scripts/og-image.mjs) from the
+  kit and tokens. Re-run after a tagline or kit change.
 - src/assets/brand/: logo kit SVGs, copied unchanged. Read-only.
 - reference/: source material, never built or deployed, and read-only unless Jonathan directs a
   change (as with the brand book's tagline). See reference/README.md.

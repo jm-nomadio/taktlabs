@@ -22,6 +22,8 @@ interface Props {
 
 const { title, description, current, canonical: hasUrl = true } = Astro.props;
 const canonical = hasUrl ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+// Site-wide share image, made by `npm run og` (scripts/og-image.mjs).
+const ogImage = new URL('/og.png', Astro.site).href;
 
 const nav = [
   { key: 'services', href: '/services/', label: 'Services' },
@@ -44,9 +46,14 @@ const nav = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Takt Labs: Stop doing manual work. AI consulting and implementation for small, owner-run businesses." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={favicon.src} />
     <link rel="icon" type="image/svg+xml" sizes="16x16" href={favicon16.src} />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- Theme: a stored choice wins; otherwise the device setting applies (tokens and global.css). -->
     <script is:inline>document.documentElement.classList.add('js');try{var t=localStorage.getItem('takt-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   </head>
