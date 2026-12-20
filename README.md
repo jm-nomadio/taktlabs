@@ -12,7 +12,7 @@ is flipped. While it is `false`, every page has `noindex` and `robots.txt` disal
 Once it is `true`, the noindex tags go and `robots.txt` allows all and points at `/sitemap.xml`.
 
 Your steps, in this order:
-1. Merge the audit-form copy PR, and switch the form on if you want it live at launch
+1. Switch the audit form on if you want it live at launch
    (see "Audit form" below).
 2. In Cloudflare Pages, connect the domain to the project.
 3. Check `site` in `astro.config.mjs`. It is `https://runontakt.com`, and it sets the canonical
@@ -72,9 +72,8 @@ it at all.
 
 ### Switch-on order
 
-1. Copy PR first: replace the "isn't connected yet" hint, the provisional thank-you in
-   `functions/_lib/messages.ts` and the auto-reply text in `senders/brevo.ts`, and add the unticked
-   marketing opt-in checkbox (field `marketing_opt_in`, value `yes`) if wanted.
+1. Done: the copy PR set the final hint, thank-you, and auto-reply text, and added the unticked
+   marketing opt-in checkbox (field `marketing_opt_in`, value `yes`).
 2. Create a D1 database, run `migrations/0001_leads.sql` in its Console, and bind it as `DB`.
 3. Create a Turnstile widget for the site's hostnames; set `PUBLIC_TURNSTILE_SITE_KEY` and
    `TURNSTILE_SECRET`.
@@ -93,8 +92,10 @@ contact update fails (logged, not shown):
 | `CONSENT_AT` | Date |
 | `MARKETING_OPT_IN` | Boolean |
 
-The `crm` sender never adds anyone to a marketing list. `MARKETING_OPT_IN` is stored as given and
-is always false until the checkbox exists.
+The `crm` sender never adds anyone to a marketing list. `MARKETING_OPT_IN` is true only when the
+visitor ticks the box on /audit/. The checkbox promises "I can stop them any time", so send updates
+only as Brevo campaigns to a segment of `MARKETING_OPT_IN = true`: campaigns carry Brevo's
+unsubscribe link. Never email the whole contact list.
 
 ### Brevo DNS for runontakt.com
 

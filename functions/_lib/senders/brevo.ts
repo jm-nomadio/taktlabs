@@ -25,7 +25,7 @@ function summary(lead: Lead): string {
     `Page: ${lead.source_page}`,
     `Received: ${lead.created_at}`,
     '',
-    'What eats their week:',
+    'What slows them down:',
     lead.week,
   ].join('\n');
 }
@@ -47,7 +47,6 @@ export const notify: Sender = {
  * Transactional confirmation to the visitor.
  * It carries no visitor-supplied text (not even the name), so the form can't be used to
  * send someone else an email with a spammer's words in it. Keep it that way.
- * Provisional wording: the copy PR replaces this text.
  */
 export const autoReply: Sender = {
   name: 'autoReply',
@@ -55,21 +54,24 @@ export const autoReply: Sender = {
   send: (lead, env) => brevo('/smtp/email', env, {
     sender: from(env),
     to: [{ email: lead.email }],
-    subject: 'We got your workflow audit request',
+    subject: 'We got your audit request',
     textContent: [
       'Hi,',
       '',
-      'Thanks for the request. We read every one and will reply from this address.',
+      'Thanks for asking for a free workflow audit. We read every request ourselves and will reply by email to set up a short call.',
+      '',
+      "If there's anything to add before then, reply to this email.",
       '',
       'Takt Labs',
+      'Stop doing manual work.',
     ].join('\n'),
   }),
 };
 
 /**
  * Creates or updates the Brevo contact. The attributes must exist in Brevo
- * (see README, "Audit form"). Marketing opt-in is stored as given (false until
- * the checkbox ships); this sender never adds the contact to a marketing list.
+ * (see README, "Audit form"). Marketing opt-in is stored as given (the page's
+ * unticked checkbox); this sender never adds the contact to a marketing list.
  */
 export const crm: Sender = {
   name: 'crm',

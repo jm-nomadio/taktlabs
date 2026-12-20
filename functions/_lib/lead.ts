@@ -7,7 +7,7 @@ export interface Lead {
   email: string; // trimmed, lowercased
   week: string;
   source_page: string;
-  /** Reserved for a separate, unticked opt-in checkbox (not on the page yet). */
+  /** The page's unticked opt-in checkbox: true only when the visitor ticks it. */
   marketing_opt_in: boolean;
   /** When and where the visitor submitted, for the CRM's consent record. */
   consent_at: string;
