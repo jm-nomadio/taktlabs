@@ -18,7 +18,8 @@ the story (a family trip to Switzerland and its trains).
   Do not run `npx playwright install`; its download hosts are blocked in cloud sessions.
 - Host: Cloudflare Pages (free plan), connected to this GitHub repo. Every branch gets a
   preview deployment; main becomes production. Build command `npm run build`, output `dist/`.
-  No adapter for a static site. Previews stay behind Cloudflare Access.
+  No adapter for a static site. Previews stay behind Cloudflare Access, on
+  `*.taktlabs-site-c6x.pages.dev` only: adding the bare pages.dev host locks the live site too.
   Never run wrangler or any deploy CLI from a session.
 
 ## Where work happens

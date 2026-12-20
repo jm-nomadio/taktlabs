@@ -18,7 +18,10 @@ Launched 2026-12-20: runontakt.com is connected to the Pages project and `LAUNCH
   placeholder records).
 - The `*.pages.dev` addresses send `X-Robots-Tag: noindex` (in `public/_headers`), so only
   runontakt.com is indexed.
-- Cloudflare Access stays on previews. It covers preview URLs only, never the custom domain.
+- Cloudflare Access (app "taktlabs-site - Cloudflare Pages") covers only
+  `*.taktlabs-site-c6x.pages.dev`, the preview URLs. Never add the bare
+  `taktlabs-site-c6x.pages.dev` back: runontakt.com is served through it, so the login would
+  cover the live site too (it did at launch, removed 2026-12-20).
 - `site` in `astro.config.mjs` is `https://runontakt.com`: canonical links, share tags, and
   sitemap URLs.
 
