@@ -14,12 +14,17 @@ Once it is `true`, the noindex tags go and `robots.txt` allows all and points at
 Your steps, in this order:
 1. Switch the audit form on if you want it live at launch
    (see "Audit form" below).
-2. In Cloudflare Pages, connect runontakt.com (and www) to the project. Redirect taktlabs.co
-   and www.taktlabs.co to https://runontakt.com with a 301 that keeps the path (decided 2026-12-20).
+2. Delete the Namecheap parking apex `A` record on runontakt.com, and swap the parking `www`
+   CNAME for a proxied `A 192.0.2.1` (the www redirect needs a proxied record), then connect runontakt.com in Cloudflare Pages > Custom domains. Connecting it is the moment
+   the site goes public. The redirects are already live (decided 2026-12-20): taktlabs.co,
+   www.taktlabs.co, and www.runontakt.com all 301 to https://runontakt.com, keeping the path and
+   query string (Single Redirect rules on each zone, with proxied `A 192.0.2.1` placeholder
+   records for taktlabs.co).
 3. Check `site` in `astro.config.mjs`. It is `https://runontakt.com`, and it sets the canonical
    links, share tags and sitemap URLs. Change it if the site lives on `www.`.
 4. Flip `LAUNCHED` to `true` in a PR and merge it.
-5. Remove Cloudflare Access from the production domain.
+5. Keep Cloudflare Access on previews. It only covers preview URLs, never the custom domain or
+   the production `*.pages.dev` address.
 
 Also in place:
 - `public/_headers`: security headers (including a CSP) and long caching for hashed files.
@@ -76,11 +81,13 @@ it at all.
 
 1. Done: the copy PR set the final hint, thank-you, and auto-reply text, and added the unticked
    marketing opt-in checkbox (field `marketing_opt_in`, value `yes`).
-2. Create a D1 database, run `migrations/0001_leads.sql` in its Console, and bind it as `DB`.
-3. Create a Turnstile widget for the site's hostnames; set `PUBLIC_TURNSTILE_SITE_KEY` and
-   `TURNSTILE_SECRET`.
+2. Done 2026-12-20: D1 database `taktlabs-leads`, migration applied, bound as `DB` for
+   Production and Preview. Previews write to the same database, so delete test rows afterwards.
+3. Done 2026-12-20: Turnstile widget "Takt Labs audit form" (Managed) for runontakt.com,
+   www.runontakt.com, and taktlabs-site-c6x.pages.dev; `PUBLIC_TURNSTILE_SITE_KEY` and
+   `TURNSTILE_SECRET` set for Production and Preview. `NOTIFY_TO` is set to hello@runontakt.com.
 4. Set up Brevo (domain authentication below), create the contact attributes, then set
-   `BREVO_API_KEY` and `NOTIFY_TO`.
+   `BREVO_API_KEY`. Until the key is set, the form saves to D1 and sends no email.
 5. Redeploy and send a test request.
 
 ### Brevo contact attributes
