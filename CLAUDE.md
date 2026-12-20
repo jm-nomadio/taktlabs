@@ -18,7 +18,7 @@ the story (a family trip to Switzerland and its trains).
   Do not run `npx playwright install`; its download hosts are blocked in cloud sessions.
 - Host: Cloudflare Pages (free plan), connected to this GitHub repo. Every branch gets a
   preview deployment; main becomes production. Build command `npm run build`, output `dist/`.
-  No adapter for a static site. Previews stay behind Cloudflare Access until launch.
+  No adapter for a static site. Previews stay behind Cloudflare Access.
   Never run wrangler or any deploy CLI from a session.
 
 ## Where work happens
@@ -112,6 +112,7 @@ the story (a family trip to Switzerland and its trains).
   Exception (decided 2026-12-20): Cloudflare setup (D1, Turnstile, Pages variables, DNS
   records, redirect rules) may be done through a scoped API token Jonathan saves for the
   session, never by wrangler. Read before each write and show him existing records before
-  deleting any. Signing up for anything, Brevo keys, and connecting the domain stay his.
+  deleting any. Signing up for anything and Brevo keys stay his.
   The audit form saves to D1 behind Turnstile; Brevo (email) is the next switch-on step.
-  Flipping `LAUNCHED` in src/site.ts is a launch step: his, never a session's.
+- Launched 2026-12-20 at runontakt.com (`LAUNCHED` is true). Setting it back, or changing the
+  domain, needs his say-so.
