@@ -114,6 +114,6 @@ the story (a family trip to Switzerland and its trains).
   records, redirect rules) may be done through a scoped API token Jonathan saves for the
   session, never by wrangler. Read before each write and show him existing records before
   deleting any. Signing up for anything and Brevo keys stay his.
-  The audit form saves to D1 behind Turnstile; Brevo (email) is the next switch-on step.
+  The audit form is fully on since 2026-12-20: D1, Turnstile, and Brevo (emails and contacts).
 - Launched 2026-12-20 at runontakt.com (`LAUNCHED` is true). Setting it back, or changing the
   domain, needs his say-so.
