@@ -7,24 +7,20 @@ Start with CLAUDE.md. Source material is in reference/ (read-only).
 
 ## Launch
 
-The site is ready to launch but stays out of search engines until `LAUNCHED` in `src/site.ts`
-is flipped. While it is `false`, every page has `noindex` and `robots.txt` disallows everything.
-Once it is `true`, the noindex tags go and `robots.txt` allows all and points at `/sitemap.xml`.
+Launched 2026-12-20: runontakt.com is connected to the Pages project and `LAUNCHED` in
+`src/site.ts` is `true`, so pages carry no `noindex` and `robots.txt` allows all and points at
+`/sitemap.xml`. Setting it back to `false` hides the site from search again.
 
-Your steps, in this order:
-1. Switch the audit form on if you want it live at launch
-   (see "Audit form" below).
-2. Delete the Namecheap parking apex `A` record on runontakt.com, and swap the parking `www`
-   CNAME for a proxied `A 192.0.2.1` (the www redirect needs a proxied record), then connect runontakt.com in Cloudflare Pages > Custom domains. Connecting it is the moment
-   the site goes public. The redirects are already live (decided 2026-12-20): taktlabs.co,
-   www.taktlabs.co, and www.runontakt.com all 301 to https://runontakt.com, keeping the path and
-   query string (Single Redirect rules on each zone, with proxied `A 192.0.2.1` placeholder
-   records for taktlabs.co).
-3. Check `site` in `astro.config.mjs`. It is `https://runontakt.com`, and it sets the canonical
-   links, share tags and sitemap URLs. Change it if the site lives on `www.`.
-4. Flip `LAUNCHED` to `true` in a PR and merge it.
-5. Keep Cloudflare Access on previews. It only covers preview URLs, never the custom domain or
-   the production `*.pages.dev` address.
+- runontakt.com: a proxied CNAME to `taktlabs-site-c6x.pages.dev`, attached under Pages > Custom
+  domains. The Namecheap parking records were removed.
+- taktlabs.co, www.taktlabs.co, and www.runontakt.com 301 to https://runontakt.com, keeping the
+  path and query string (Single Redirect rules on each zone, with proxied `A 192.0.2.1`
+  placeholder records).
+- The `*.pages.dev` addresses send `X-Robots-Tag: noindex` (in `public/_headers`), so only
+  runontakt.com is indexed.
+- Cloudflare Access stays on previews. It covers preview URLs only, never the custom domain.
+- `site` in `astro.config.mjs` is `https://runontakt.com`: canonical links, share tags, and
+  sitemap URLs.
 
 Also in place:
 - `public/_headers`: security headers (including a CSP) and long caching for hashed files.
