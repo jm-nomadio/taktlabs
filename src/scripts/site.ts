@@ -20,7 +20,8 @@ const io = 'IntersectionObserver' in window
       });
     }, { threshold: 0.12 })
   : null;
-document.querySelectorAll('.swrap .scene, .belt').forEach((el) => { if (io) io.observe(el); });
+// v3: the hero board, and tile thumbnails inside a block with a pause button, run too.
+document.querySelectorAll('.swrap .scene, .belt, .dep, [data-scene-wrap] .thumb .scene').forEach((el) => { if (io) io.observe(el); });
 RM.addEventListener?.('change', () => {
   if (RM.matches) document.querySelectorAll('.scene[data-anim]').forEach((s) => s.removeAttribute('data-anim'));
 });

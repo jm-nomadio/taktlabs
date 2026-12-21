@@ -1,0 +1,47 @@
+---
+/**
+ * Hero signature (v3, 2026-12-21): a station clock and a departure board, the Takt
+ * timetable. Each job leaves on its minute; the minute hand steps to it as the second
+ * hand pauses at twelve, and the row turns from Due to Done. One row is always Due: the
+ * next departure.
+ * Without JavaScript, and under prefers-reduced-motion, every row shows Done and the
+ * clock stands still. site.ts pauses it off screen; the button pauses it for good.
+ */
+const rows = [
+  { t: ':00', job: 'Replies', done: 'Sent' },
+  { t: ':10', job: 'Quotes', done: 'Sent' },
+  { t: ':20', job: 'Follow-ups', done: 'Sent' },
+  { t: ':30', job: 'Reports', done: 'Filed' },
+  { t: ':40', job: 'Time sheets', done: 'Logged' },
+  { t: ':50', job: 'Invoices', done: 'Sent' },
+];
+const ticks = Array.from({ length: 60 }, (_, i) => i);
+---
+<div class="dep-wrap" data-scene-wrap>
+  <div class="dep" role="img" aria-label="A station clock beside a departure board of everyday jobs: replies, quotes, follow-ups, reports, time sheets, and invoices. Each leaves on its minute, every hour, and comes back done, with each item reviewed before it goes out.">
+    <div class="dep-clock">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="face" cx="100" cy="100" r="98" />
+        {ticks.map((i) => (
+          <rect class={i % 5 === 0 ? 'hr' : 'mn'} x={i % 5 === 0 ? 96.5 : 98.8} y="8" width={i % 5 === 0 ? 7 : 2.4} height={i % 5 === 0 ? 24 : 8} transform={`rotate(${i * 6} 100 100)`} />
+        ))}
+        <rect class="hand h" x="94" y="52" width="12" height="62" />
+        <g class="hand m"><rect x="95.5" y="18" width="9" height="96" /></g>
+        <g class="hand s"><rect x="98.6" y="34" width="2.8" height="96" /><circle cx="100" cy="34" r="9" /></g>
+        <circle class="pin" cx="100" cy="100" r="3" />
+      </svg>
+    </div>
+    <div class="dep-head"><span>Departures</span><span>Every hour, on the minute</span></div>
+    <ol class="dep-rows">
+      {rows.map((r, i) => (
+        <li style={`--i:${i}`}>
+          <span class="t">{r.t}</span>
+          <b>{r.job}</b>
+          <span class="st"><span class="due">Due</span><span class="done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>{r.done}</span></span>
+        </li>
+      ))}
+    </ol>
+    <p class="dep-mode">Hands-on: review each item.</p>
+  </div>
+  <button class="pz" type="button" aria-pressed="false">Pause motion</button>
+</div>

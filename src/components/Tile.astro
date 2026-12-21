@@ -3,6 +3,8 @@
  * A proof tile: scene thumbnail (decorative, aria-hidden) and a short description.
  * Markup as in reference/site-v2 (index.html and proof/index.html).
  * Put the scene component in the slot.
+ * The title is the link (its ::after covers the whole tile), so a screen reader hears
+ * the title alone rather than the whole card.
  */
 interface Props {
   href: string;
@@ -14,4 +16,4 @@ interface Props {
 }
 const { href, bg, ind, title, text } = Astro.props;
 ---
-<a class="tile" href={href}><div class="thumb" aria-hidden="true" style={`background:var(--${bg})`}><slot /></div><div class="tb"><span class="ind">{ind}</span><h3>{title}</h3><p>{text}</p><span class="go">See how it works</span></div></a>
+<article class="tile"><div class="thumb" aria-hidden="true" style={`background:var(--${bg})`}><slot /></div><div class="tb"><span class="ind">{ind}</span><h3><a href={href}>{title}</a></h3><p>{text}</p><span class="go" aria-hidden="true">See how it works</span></div></article>

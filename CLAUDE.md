@@ -51,7 +51,8 @@ the story (a family trip to Switzerland and its trains).
   sitemap.xml.ts build those files; 404.astro is the not-found page.
 - public/_headers: security headers and CSP for Cloudflare Pages. New outside hosts go in the CSP.
 - public/og.png and apple-touch-icon.png: made by `npm run og` (scripts/og-image.mjs) from the
-  kit and tokens. Re-run after a tagline or kit change.
+  kit and tokens. Re-run after a tagline or kit change, and retake src/assets/shots/ (the
+  Websites tile's screenshots of the home page) after a hero change.
 - src/assets/brand/: logo kit SVGs, copied unchanged. Read-only.
 - reference/: source material, never built or deployed, and read-only unless Jonathan directs a
   change (as with the brand book's tagline). See reference/README.md.
@@ -93,6 +94,10 @@ the story (a family trip to Switzerland and its trains).
 - Every page must work at 360px and 1280px, light and dark.
 - global.css is site-v2's site.css ported rule for rule, in the same order. Keep it that
   way: fix differences in place rather than adding override layers on top.
+- Design may now go beyond site-v2 (decided 2026-12-21, the v3 home page). Edit ported rules
+  in place and mark them `/* v3 */`; new components go in the v3 block at the end of
+  global.css. The home page's signature is the Takt timetable: the station clock and
+  departure board in the hero (scenes/Departures.astro) and the route of stops in the steps.
 - Scenes show their finished state without JavaScript and do not move under
   prefers-reduced-motion. Keep the pause button.
 - Voice: a capable friend who has done this before. Plain, steady, a little dry.
