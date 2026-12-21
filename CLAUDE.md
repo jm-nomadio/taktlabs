@@ -16,6 +16,13 @@ the story (a family trip to Switzerland and its trains).
   Pages not ported yet are skipped. Browser: Playwright's preinstalled Chromium in cloud
   sessions, the system Chrome (`channel: 'chrome'`) locally, or `PW_CHROMIUM_PATH`.
   Do not run `npx playwright install`; its download hosts are blocked in cloud sessions.
+- Design tools (added 2026-12-21): the Impeccable skill (`/impeccable critique`, `audit`,
+  `layout`, `animate`, `polish`, ...) in .claude/skills/impeccable/, and Anthropic's
+  frontend-design guidance in .claude/skills/frontend-design/. `npm run detect -- <url>` runs
+  Impeccable's detector against `npm run preview`. PRODUCT.md and DESIGN.md (repo root)
+  describe the product and design system for those tools; CLAUDE.md and tokens.css win where
+  they differ. Impeccable's edit hooks are left off on purpose (detect runs in /preflight);
+  its telemetry stays off. The engine downloads from github.com on first run.
 - Host: Cloudflare Pages (free plan), connected to this GitHub repo. Every branch gets a
   preview deployment; main becomes production. Build command `npm run build`, output `dist/`.
   No adapter for a static site. Previews stay behind Cloudflare Access, on
