@@ -37,7 +37,7 @@ the story (a family trip to Switzerland and its trains).
 
 ## Layout
 - src/layouts/Base.astro: head, header, footer, theme toggle (one layout for every page)
-- src/components/: Cta, Tile, Dial, Logo, SceneWrap, scenes/<Name>.astro
+- src/components/: Cta, Tile, Logo, SceneWrap, scenes/<Name>.astro (Departures is the home hero)
 - src/content/proof/: one YAML file per case study (schema in src/content.config.ts);
   src/pages/proof/[slug].astro renders them. The proof index, small builds, and websites
   are one-off pages in src/pages/proof/.
