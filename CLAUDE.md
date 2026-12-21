@@ -16,6 +16,13 @@ the story (a family trip to Switzerland and its trains).
   Pages not ported yet are skipped. Browser: Playwright's preinstalled Chromium in cloud
   sessions, the system Chrome (`channel: 'chrome'`) locally, or `PW_CHROMIUM_PATH`.
   Do not run `npx playwright install`; its download hosts are blocked in cloud sessions.
+- Design tools (added 2026-12-21): the Impeccable skill (`/impeccable critique`, `audit`,
+  `layout`, `animate`, `polish`, ...) in .claude/skills/impeccable/, and Anthropic's
+  frontend-design guidance in .claude/skills/frontend-design/. `npm run detect -- <url>` runs
+  Impeccable's detector against `npm run preview`. PRODUCT.md and DESIGN.md (repo root)
+  describe the product and design system for those tools; CLAUDE.md and tokens.css win where
+  they differ. Impeccable's edit hooks are left off on purpose (detect runs in /preflight);
+  its telemetry stays off. The engine downloads from github.com on first run.
 - Host: Cloudflare Pages (free plan), connected to this GitHub repo. Every branch gets a
   preview deployment; main becomes production. Build command `npm run build`, output `dist/`.
   No adapter for a static site. Previews stay behind Cloudflare Access, on
@@ -30,7 +37,7 @@ the story (a family trip to Switzerland and its trains).
 
 ## Layout
 - src/layouts/Base.astro: head, header, footer, theme toggle (one layout for every page)
-- src/components/: Cta, Tile, Dial, Logo, SceneWrap, scenes/<Name>.astro
+- src/components/: Cta, Tile, Logo, SceneWrap, scenes/<Name>.astro (Board is the home hero)
 - src/content/proof/: one YAML file per case study (schema in src/content.config.ts);
   src/pages/proof/[slug].astro renders them. The proof index, small builds, and websites
   are one-off pages in src/pages/proof/.
@@ -44,7 +51,8 @@ the story (a family trip to Switzerland and its trains).
   sitemap.xml.ts build those files; 404.astro is the not-found page.
 - public/_headers: security headers and CSP for Cloudflare Pages. New outside hosts go in the CSP.
 - public/og.png and apple-touch-icon.png: made by `npm run og` (scripts/og-image.mjs) from the
-  kit and tokens. Re-run after a tagline or kit change.
+  kit and tokens. Re-run after a tagline or kit change, and retake src/assets/shots/ (the
+  Websites tile's screenshots of the home page) after a hero change.
 - src/assets/brand/: logo kit SVGs, copied unchanged. Read-only.
 - reference/: source material, never built or deployed, and read-only unless Jonathan directs a
   change (as with the brand book's tagline). See reference/README.md.
@@ -86,6 +94,10 @@ the story (a family trip to Switzerland and its trains).
 - Every page must work at 360px and 1280px, light and dark.
 - global.css is site-v2's site.css ported rule for rule, in the same order. Keep it that
   way: fix differences in place rather than adding override layers on top.
+- Design may now go beyond site-v2 (decided 2026-12-21, the v3 home page). Edit ported rules
+  in place and mark them `/* v3 */`; new components go in the v3 block at the end of
+  global.css. The home page's signature is the Takt timetable: the split-flap board of the day's
+  jobs beside the headline (scenes/Board.astro, run by site.ts) and the route of stops in the steps.
 - Scenes show their finished state without JavaScript and do not move under
   prefers-reduced-motion. Keep the pause button.
 - Voice: a capable friend who has done this before. Plain, steady, a little dry.

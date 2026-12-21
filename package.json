@@ -11,6 +11,7 @@
     "check": "astro check && tsc -p functions",
     "preview": "astro preview",
     "parity": "node scripts/parity.mjs",
+    "detect": ".claude/skills/impeccable/scripts/impeccable detect --no-advisory",
     "og": "node scripts/og-image.mjs",
     "test": "node --test tests/*.test.ts"
   },
