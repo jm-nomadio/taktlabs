@@ -37,7 +37,7 @@ the story (a family trip to Switzerland and its trains).
 
 ## Layout
 - src/layouts/Base.astro: head, header, footer, theme toggle (one layout for every page)
-- src/components/: Cta, Tile, Logo, SceneWrap, scenes/<Name>.astro (Departures is the home hero)
+- src/components/: Cta, Tile, Logo, SceneWrap, scenes/<Name>.astro (Board is the home hero)
 - src/content/proof/: one YAML file per case study (schema in src/content.config.ts);
   src/pages/proof/[slug].astro renders them. The proof index, small builds, and websites
   are one-off pages in src/pages/proof/.
@@ -96,8 +96,8 @@ the story (a family trip to Switzerland and its trains).
   way: fix differences in place rather than adding override layers on top.
 - Design may now go beyond site-v2 (decided 2026-12-21, the v3 home page). Edit ported rules
   in place and mark them `/* v3 */`; new components go in the v3 block at the end of
-  global.css. The home page's signature is the Takt timetable: the station clock and
-  departure board in the hero (scenes/Departures.astro) and the route of stops in the steps.
+  global.css. The home page's signature is the Takt timetable: the split-flap board of the day's
+  jobs beside the headline (scenes/Board.astro, run by site.ts) and the route of stops in the steps.
 - Scenes show their finished state without JavaScript and do not move under
   prefers-reduced-motion. Keep the pause button.
 - Voice: a capable friend who has done this before. Plain, steady, a little dry.

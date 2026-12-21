@@ -91,9 +91,10 @@ watches it arrive.
 
 The incumbent language (site-v2, ported rule for rule) is a survey sheet: Paper and Deep
 Pine grounds, topo contour texture fading from the top-right corner, mono labels, and
-small animated "scenes" that show a real system doing a job. What it lacks is a
-signature image and real art; that is the open design work (see the plan for the home
-page).
+small animated "scenes" that show a real system doing a job. The signature image (v3) is
+a split-flap board of the day's jobs beside the hero headline: every 12 seconds the board
+moves up a row, each letter flipping through a few others before it lands, and the top job
+turns DONE. It is Deep Pine on any ground, with the topo lines behind it.
 
 **Key Characteristics:**
 - Two grounds only: Paper in light, Deep Pine in dark, following the device setting.

@@ -1097,15 +1097,15 @@ main h2+:is(.cards,.tiles,.hsteps,.facts,.sc,.wgrid,.ways,.dial3,.out,.tl,.bh+*)
 .split>.wrap>.bh+*{margin-top:0!important}
 @media(max-width:860px){.split>.wrap{grid-template-columns:minmax(0,1fr)}.split>.wrap>*:not(.bh){grid-column:1}.split>.wrap>.bh{position:static}}
 
-/* hero: headline across, lede left, one action right */
-.hhero{padding-block:clamp(48px,8vw,112px) clamp(40px,6vw,80px)}
-.hhero h1{font-size:clamp(46px,8.4vw,112px);max-width:13ch;line-height:.98}
-.hhero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--gut);row-gap:var(--sp4);align-items:end}
-.hhero h1,.hhero [data-scene-wrap]{grid-column:1/-1}
+/* hero: v3, headline, lede, and action on the left; the board on the right (stacked below 980px) */
+.hhero{padding-block:clamp(48px,7vw,104px) clamp(40px,6vw,80px)}
+.hhero h1{font-size:clamp(46px,6.6vw,96px);max-width:11ch;line-height:.98}
+.hhero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);column-gap:clamp(32px,4vw,64px);row-gap:var(--sp4);align-items:center}
+.hhero h1,.hhero .lede,.hhero .acts{grid-column:1}
 .hhero .lede{margin:0;max-width:44ch}
-.hhero .acts{margin:0;flex-direction:column;align-items:flex-start;gap:var(--sp2)}
-.hhero [data-scene-wrap]{margin-top:var(--sp2)}
-@media(max-width:760px){.hhero .wrap{grid-template-columns:minmax(0,1fr)}.hhero .lede,.hhero .acts{grid-column:1}.hhero .acts{margin-top:0}}
+.hhero .acts{margin:0;align-self:start}
+.hhero [data-scene-wrap]{grid-column:2;grid-row:1/span 3;margin:0}
+@media(max-width:980px){.hhero .wrap{grid-template-columns:minmax(0,1fr)}.hhero [data-scene-wrap]{grid-column:1;grid-row:auto;margin-top:var(--sp2)}.hhero h1{max-width:13ch}}
 .topo::before{opacity:.55}
 .belt{border-radius:var(--r)}
 
@@ -1263,51 +1263,33 @@ main h2+:is(.cards,.tiles,.hsteps,.facts,.sc,.wgrid,.ways,.dial3,.out,.tl,.bh+*)
    rules are made in place above and marked v3.
    --------------------------------------------------------------------------- */
 
-/* Hero: station clock and departure board (components/scenes/Departures.astro) */
-.dep-wrap{grid-column:1/-1;margin-top:var(--sp2)}
-.dep{--pa:var(--paper);display:grid;grid-template-columns:clamp(168px,17vw,216px) minmax(0,1fr);grid-template-areas:"clock head" "clock rows" "clock mode";column-gap:clamp(32px,5vw,64px);align-items:start;background:var(--deep-pine);color:var(--paper);border-radius:var(--r);outline:1px solid var(--line);outline-offset:-1px;padding:clamp(24px,3.4vw,40px)}
-.dep-clock{grid-area:clock;align-self:center}
-.dep-clock svg{display:block;width:100%;height:auto;overflow:visible}
-.dep-clock .face{fill:var(--paper)}
-.dep-clock .hr,.dep-clock .mn,.dep-clock .hand,.dep-clock .pin{fill:var(--deep-pine)}
-.dep-clock .s{fill:var(--dune)}
-.dep-clock .hand{transform-box:view-box;transform-origin:100px 100px}
-.dep-clock .h{transform:rotate(-35deg)}
-.dep-clock .m{transform:rotate(300deg)}
-.dep-head{grid-area:head;display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp1) var(--sp2);flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--dune);font:600 13px/1.3 var(--code);letter-spacing:.04em;color:var(--paper-ac9)}
-.dep-head span:first-child{font-size:15px;color:var(--paper);letter-spacing:.08em;text-transform:uppercase}
-.dep-rows{grid-area:rows;list-style:none;margin:0;padding:0}
-.dep-rows li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:var(--sp2);min-height:52px;border-bottom:1px solid var(--paper-a22)}
-.dep-rows .t{font:600 17px/1 var(--code);font-variant-numeric:tabular-nums;color:var(--paper-ac9)}
-.dep-rows b{font-size:clamp(17px,1.8vw,21px);letter-spacing:-.01em}
-.dep-rows .st{display:grid;justify-items:end;perspective:240px}
-.dep-rows .st>span{grid-area:1/1;display:inline-flex;align-items:center;gap:6px;min-width:92px;justify-content:center;padding:5px 10px;border-radius:var(--r);font:600 13px/1.2 var(--code);letter-spacing:.04em;backface-visibility:hidden}
-.dep-rows .due{box-shadow:inset 0 0 0 1.5px var(--dune);color:var(--paper);opacity:0;transform:rotateX(-90deg)}
-.dep-rows .done{background:var(--paper);color:var(--deep-pine)}
-.dep-rows .done svg{width:14px;height:14px;fill:none;stroke:var(--pine);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.dep-mode{grid-area:mode;margin-top:14px;font:500 13px/1.4 var(--code);color:var(--paper-ac9)}
-.dep-wrap .pz{color:var(--muted)}
-@media(max-width:620px){
-  .dep{grid-template-columns:76px minmax(0,1fr);grid-template-areas:"clock head" "rows rows" "mode mode";column-gap:var(--sp2);padding:20px 16px}
-  .dep-head{flex-direction:column;align-items:flex-start;gap:4px;border-bottom:0;padding:0;align-self:center}
-  .dep-rows{margin-top:16px;border-top:1px solid var(--dune)}
-  .dep-rows li{grid-template-columns:40px minmax(0,1fr) auto;gap:12px;min-height:48px}
-  .dep-rows .t{font-size:15px}
-  .dep-rows .st>span{min-width:80px;padding:4px 8px;font-size:12.5px}
-}
-@media (prefers-reduced-motion:no-preference){
-  .js .dep{--T:36s}
-  .js .dep .s{animation:depsec 6s linear infinite}
-  .js .dep .m{animation:depmin var(--T) steps(6,end) infinite}
-  .js .dep-rows li .done{animation:depdone var(--T) infinite;animation-delay:calc((var(--i) - 6) * 6s)}
-  .js .dep-rows li .due{animation:depdue var(--T) infinite;animation-delay:calc((var(--i) - 6) * 6s)}
-  .js .dep[data-paused] *{animation-play-state:paused}
-}
-[data-userpause] .dep *{animation-play-state:paused!important}
-@keyframes depsec{0%{transform:rotate(0)}90%,100%{transform:rotate(360deg)}}
-@keyframes depmin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@keyframes depdone{0%{opacity:0;transform:rotateX(90deg)}2.5%,83%{opacity:1;transform:rotateX(0)}85.5%,100%{opacity:0;transform:rotateX(90deg)}}
-@keyframes depdue{0%{opacity:1;transform:rotateX(0)}2.5%,83%{opacity:0;transform:rotateX(-90deg)}85.5%,100%{opacity:1;transform:rotateX(0)}}
+/* Hero: split-flap board (components/scenes/Board.astro). Each module is a top and a bottom
+   half split by a hinge; site.ts adds the falling flaps while it runs. Sized from the rows'
+   width so all 25 modules fit at any width. */
+.brd-wrap .pz{color:var(--muted)}
+.brd{padding:clamp(14px,2.2vw,24px);border-radius:var(--radius-md);background:linear-gradient(var(--pine-tint),var(--deep-pine) 30%,var(--pine-band));color:var(--paper);box-shadow:inset 0 1px 0 var(--pine-light),inset 0 -2px 0 var(--pine-black),0 0 0 1px var(--paper-a14),0 30px 50px -22px var(--pine-shadow-a99),0 6px 14px -6px var(--pine-shadow-a66)}
+.brd-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp2);margin-bottom:12px;font:700 clamp(11px,1.2vw,15px)/1.2 var(--code);letter-spacing:.16em;text-transform:uppercase}
+.brd-head span+span{font-size:.72em;font-weight:600;color:var(--paper-acc)}
+.brd-cols{display:grid;grid-template-columns:calc(6 * 4%) calc(12 * 4%) 1fr;margin-bottom:8px;font:600 clamp(9px,.85vw,11px)/1 var(--code);letter-spacing:.12em;text-transform:uppercase;color:var(--paper-ac0)}
+.brd-rows{container-type:inline-size;display:flex;flex-direction:column;gap:clamp(4px,.6vw,7px)}
+.brd-row{--g:clamp(1.5px,.2vw,3px);--cw:calc((100cqi - 24 * var(--g)) / 25);display:flex;gap:var(--g)}
+.fl{position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:var(--cw);height:calc(var(--cw) * 1.68);border-radius:calc(var(--cw) * .14);background:linear-gradient(var(--pine-night-2) 50%,var(--pine-black) 50%);font:600 calc(var(--cw) * 1.08)/1 var(--code);color:var(--paper);perspective:calc(var(--cw) * 10);white-space:pre}
+.fl::after{content:"";position:absolute;inset:50% 0 auto;height:1px;margin-top:-.5px;background:var(--pine-shadow);z-index:3}
+.fl.st{color:var(--wheat)}
+.brd-row.now .fl.st:not(.sp){background:linear-gradient(var(--pine-light) 50%,var(--pine) 50%);color:var(--paper)}
+.fl>i{position:absolute;inset:0 0 50%;overflow:hidden;border-radius:calc(var(--cw) * .14) calc(var(--cw) * .14) 0 0;background:var(--pine-night-2);font-style:normal;backface-visibility:hidden}
+.fl>i>b{position:absolute;inset:0 0 -100%;display:flex;align-items:center;justify-content:center;font-weight:inherit}
+.fl>.b,.fl>.fb{inset:50% 0 0;border-radius:0 0 calc(var(--cw) * .14) calc(var(--cw) * .14);background:var(--pine-black)}
+.fl>.b>b,.fl>.fb>b{inset:-100% 0 0}
+.brd-row.now .fl.st:not(.sp)>i{background:var(--pine-light)}.brd-row.now .fl.st:not(.sp)>.b,.brd-row.now .fl.st:not(.sp)>.fb{background:var(--pine)}
+.fl>.ft{transform-origin:50% 100%;z-index:2}
+.fl>.fb{transform-origin:50% 0;z-index:2;transform:rotateX(90deg)}
+.fl.f0>.ft{animation:flt0 .14s ease-in forwards}.fl.f1>.ft{animation:flt1 .14s ease-in forwards}
+.fl.f0>.fb{animation:flb0 .14s ease-out forwards}.fl.f1>.fb{animation:flb1 .14s ease-out forwards}
+@keyframes flt0{to{transform:rotateX(-90deg)}}@keyframes flt1{to{transform:rotateX(-90deg)}}
+@keyframes flb0{0%,45%{transform:rotateX(90deg)}to{transform:rotateX(0)}}@keyframes flb1{0%,45%{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+@media(min-width:981px){.brd{transform:perspective(1600px) rotateY(-8deg) rotateX(2deg);transform-origin:0 50%}}
+@media(prefers-reduced-motion:reduce){.brd{transform:none!important}}
 
 /* Proof: one featured story, then the rest (a swipe rail on phones) */
 .pf{margin-top:var(--sp5)}
