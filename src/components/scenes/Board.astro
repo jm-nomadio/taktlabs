@@ -1,33 +1,35 @@
 ---
 /**
- * Hero signature (v3, 2026-12-21): a split-flap board of the day's jobs, the Takt
- * timetable. Every 12 seconds the board moves up a row, each letter flipping through a
- * few others before it lands, and halfway round the top job turns from NOW to DONE.
+ * Hero signature (v3): a split-flap board of the day's jobs, the Takt timetable.
+ * The clock in its header runs a minute every half second. Each time it reaches the next
+ * job's quarter hour (every 8 seconds) the board moves up a row, every letter flipping
+ * through a few others before it lands; halfway to the next one the top job turns from
+ * NOW to DONE.
  * Without JavaScript, and under prefers-reduced-motion, it shows this finished board and
- * stands still. site.ts runs it only while it is on screen; the button pauses it.
- * The row text is built the same way in site.ts (boardLine); keep the two in step.
+ * stands still. site.ts (runBoard) runs it only while it is on screen, and builds the row
+ * text the same way as line() below: keep the two in step.
+ * No pause button: Jonathan removed it from the hero on 2026-12-22.
  */
 export const BOARD_JOBS = ['QUOTES', 'FOLLOW-UPS', 'REPLIES', 'REPORTS', 'INVOICES', 'TIME SHEETS'];
 export const BOARD_ROWS = 5;
-const line = (i: number, status: string) => {
-  const mins = 9 * 60 + i * 15;
-  const hh = String(Math.floor(mins / 60) % 24).padStart(2, '0');
-  const mm = String(mins % 60).padStart(2, '0');
-  return `${hh}:${mm} ${BOARD_JOBS[i % BOARD_JOBS.length].padEnd(11)} ${status.padEnd(7)}`;
-};
-const rows = Array.from({ length: BOARD_ROWS }, (_, r) => line(r, r === 0 ? 'DONE' : 'ON TIME'));
+const hhmm = (mins: number) => `${String(Math.floor(mins / 60) % 24).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+const status = (r: number) => (r === 0 ? 'DONE' : r === 1 ? 'NEXT' : 'DUE');
+const line = (i: number, st: string) => `${hhmm(9 * 60 + i * 15)} ${BOARD_JOBS[i % BOARD_JOBS.length].padEnd(11)} ${st.padEnd(4)}`;
+const rows = Array.from({ length: BOARD_ROWS }, (_, r) => line(r, status(r)));
+// The finished board's clock: past the first job, two minutes before the next.
+const clock = hhmm(9 * 60 + 13);
+const cls = (ch: string, base: string) => (ch === ' ' ? `${base} sp` : base);
 ---
-<div class="brd-wrap" data-scene-wrap>
-  <div class="brd" role="img" aria-label="A split-flap board of the day's jobs: quotes, follow-ups, replies, reports, and invoices, each leaving on its quarter hour. The first is done and the rest are on time.">
-    <div class="brd-head" aria-hidden="true"><span>Today’s jobs</span><span>On schedule</span></div>
+<div class="brd-wrap">
+  <div class="brd" role="img" aria-label="A split-flap board of the day's jobs: quotes, follow-ups, replies, reports, and invoices, each leaving on its quarter hour. Quotes are done, follow-ups are next, and the rest are due.">
+    <div class="brd-head" aria-hidden="true"><span>Today’s jobs</span><span class="brd-clk">{clock.split('').map((ch) => <span class={cls(ch, 'fl')}>{ch}</span>)}</span></div>
     <div class="brd-cols" aria-hidden="true"><span>Time</span><span>Job</span><span>Status</span></div>
     <div class="brd-rows" aria-hidden="true" data-jobs={BOARD_JOBS.join('|')}>
       {rows.map((text, r) => (
         <div class={r === 0 ? 'brd-row now' : 'brd-row'}>
-          {text.split('').map((ch, c) => <span class={c >= 18 ? (ch === ' ' ? 'fl st sp' : 'fl st') : 'fl'}>{ch}</span>)}
+          {text.split('').map((ch, c) => <span class={cls(ch, c >= 18 ? 'fl st' : 'fl')}>{ch}</span>)}
         </div>
       ))}
     </div>
   </div>
-  <button class="pz" type="button" aria-pressed="false">Pause motion</button>
 </div>

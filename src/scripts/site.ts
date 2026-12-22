@@ -34,29 +34,29 @@ document.querySelectorAll<HTMLButtonElement>('.pz').forEach((b) => b.addEventLis
   b.textContent = on ? 'Play motion' : 'Pause motion';
 }));
 
-// v3 hero: the split-flap board (components/scenes/Board.astro). Every 12 seconds it moves up
-// a row and, halfway round, the top job turns DONE. Each letter flips through a few others
-// on its way, left to right and row by row. It runs only while on screen, not paused, and
-// not under reduced motion; otherwise the board stays as the page drew it.
-const brd = document.querySelector<HTMLElement>('.brd-rows');
+// v3 hero: the split-flap board (components/scenes/Board.astro). The header clock runs a
+// minute every half second; each time it reaches the next job's quarter hour the board moves
+// up a row, and halfway to the next the top job turns DONE. Each letter flips through a few
+// others on its way, left to right and row by row. It runs only while on screen and not under
+// reduced motion; otherwise the board stays as the page drew it.
+const brd = document.querySelector<HTMLElement>('.brd');
 if (brd) runBoard(brd);
 
 function runBoard(el: HTMLElement) {
   const DRUM = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:-';
-  const jobs = (el.dataset.jobs ?? '').split('|');
-  const wrap = el.closest('[data-scene-wrap]');
+  const rowsEl = el.querySelector<HTMLElement>('.brd-rows');
+  const jobs = (rowsEl?.dataset.jobs ?? '').split('|');
   const rowEls = [...el.querySelectorAll<HTMLElement>('.brd-row')];
-  // Same text as Board.astro's line().
-  const line = (i: number, status: string) => {
-    const mins = 9 * 60 + i * 15;
-    const hh = String(Math.floor(mins / 60) % 24).padStart(2, '0');
-    const mm = String(mins % 60).padStart(2, '0');
-    return `${hh}:${mm} ${jobs[i % jobs.length].padEnd(11)} ${status.padEnd(7)}`;
-  };
-  const lines = (k: number, done: boolean) => rowEls.map((_, r) => line(k + r, r === 0 ? (done ? 'DONE' : 'NOW') : 'ON TIME'));
-  type Cell = { el: HTMLElement; cur: string; q: string[]; wait: number; f: number; parts: HTMLElement[] | null; st: boolean };
-  const cells: Cell[][] = rowEls.map((r) => [...r.querySelectorAll<HTMLElement>('.fl')].map((c) => (
-    { el: c, cur: c.textContent || ' ', q: [], wait: 0, f: 0, parts: null, st: c.classList.contains('st') })));
+  const clkEl = el.querySelector<HTMLElement>('.brd-clk');
+  // Same text as Board.astro's line() and status().
+  const hhmm = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  const line = (i: number, st: string) => `${hhmm(9 * 60 + i * 15)} ${jobs[i % jobs.length].padEnd(11)} ${st.padEnd(4)}`;
+  const lines = (k: number, done: boolean) => rowEls.map((_, r) => line(k + r, r === 0 ? (done ? 'DONE' : 'NOW') : r === 1 ? 'NEXT' : 'DUE'));
+  type Cell = { el: HTMLElement; cur: string; q: string[]; wait: number; f: number; parts: HTMLElement[] | null };
+  const mk = (c: HTMLElement): Cell => ({ el: c, cur: c.textContent || ' ', q: [], wait: 0, f: 0, parts: null });
+  const cells: Cell[][] = rowEls.map((r) => [...r.querySelectorAll<HTMLElement>('.fl')].map(mk));
+  const clock: Cell[] = clkEl ? [...clkEl.querySelectorAll<HTMLElement>('.fl')].map(mk) : [];
+  const all = [...clock, ...cells.flat()];
   const paint = (c: Cell, prev: string, next: string, flip: boolean) => {
     if (!c.parts) {
       c.el.innerHTML = '<i class="t"><b></b></i><i class="b"><b></b></i><i class="ft"><b></b></i><i class="fb"><b></b></i>';
@@ -66,35 +66,43 @@ function runBoard(el: HTMLElement) {
     t.textContent = next; b.textContent = prev; ft.textContent = flip ? prev : next; fb.textContent = next;
     c.el.classList.remove('f0', 'f1');
     if (flip) { c.f ^= 1; c.el.classList.add(c.f ? 'f1' : 'f0'); }
-    if (c.st) c.el.classList.toggle('sp', next === ' ');
+    c.el.classList.toggle('sp', next === ' ');
   };
-  const aim = (target: string[]) => target.forEach((text, r) => text.split('').forEach((ch, col) => {
-    const c = cells[r][col];
-    if (!c) return;
+  const aimCell = (c: Cell, ch: string, wait: number, maxSteps: number) => {
     const end = c.q.length ? c.q[c.q.length - 1] : c.cur;
     if (end === ch) return;
     const a = DRUM.indexOf(end), b = DRUM.indexOf(ch);
-    if (b < 0) { c.q = [ch]; c.wait = col + r * 3; return; }
+    if (b < 0) { c.q = [ch]; c.wait = wait; return; }
     const dist = (b - (a < 0 ? 0 : a) + DRUM.length) % DRUM.length || DRUM.length;
-    const steps = Math.min(dist, 4 + ((r + col) % 3));
+    const steps = Math.min(dist, maxSteps);
     c.q = Array.from({ length: steps }, (_, s) => DRUM[(b - (steps - 1 - s) + DRUM.length) % DRUM.length]);
-    c.wait = col + r * 3;
+    c.wait = wait;
+  };
+  const aim = (target: string[]) => target.forEach((text, r) => text.split('').forEach((ch, col) => {
+    const c = cells[r]?.[col];
+    if (c) aimCell(c, ch, col + r * 3, 4 + ((r + col) % 3));
   }));
-  const settle = () => cells.flat().forEach((c) => {
+  const settle = () => all.forEach((c) => {
     if (!c.q.length) return;
     const end = c.q[c.q.length - 1];
     c.q = []; c.wait = 0;
     paint(c, end, end, false); c.cur = end;
   });
-  const STEP = 70, BEAT = 12000;
-  let k = 0, t = 0, seen = false, timer = 0;
+  // Time on the board: 15 board minutes per 8 seconds. The page starts at 9:13 (the finished
+  // board), so the first move comes about a second in.
+  const STEP = 70, MIN = 8000 / 15;
+  let ms = 13 * MIN, timer = 0, seen = false;
   const tick = () => {
-    const before = t % BEAT;
-    t += STEP;
-    const now = t % BEAT;
-    if (before < 1100 && now >= 1100) aim(lines(++k, false));
-    if (before < 7600 && now >= 7600) aim(lines(k, true));
-    for (const c of cells.flat()) {
+    const before = Math.floor(ms / MIN);
+    ms += STEP;
+    const m = Math.floor(ms / MIN);
+    if (m !== before) {
+      hhmm(9 * 60 + m).split('').forEach((ch, i) => clock[i] && aimCell(clock[i], ch, 0, 2));
+      const k = Math.floor(m / 15), into = m % 15;
+      if (into === 0) aim(lines(k, false));
+      if (into === 7) aim(lines(k, true));
+    }
+    for (const c of all) {
       if (!c.q.length) continue;
       if (c.wait > 0) { c.wait--; continue; }
       const next = c.q.shift() as string;
@@ -103,7 +111,7 @@ function runBoard(el: HTMLElement) {
     }
   };
   const sync = () => {
-    const go = seen && !RM.matches && !wrap?.hasAttribute('data-userpause');
+    const go = seen && !RM.matches;
     if (go && !timer) timer = window.setInterval(tick, STEP);
     if (!go && timer) { clearInterval(timer); timer = 0; }
     if (RM.matches) settle();
@@ -112,7 +120,6 @@ function runBoard(el: HTMLElement) {
     new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.2 }).observe(el);
   }
   RM.addEventListener?.('change', sync);
-  wrap?.querySelector('.pz')?.addEventListener('click', sync);
 }
 
 // Theme: data-theme holds a stored choice; without one the device setting applies.
