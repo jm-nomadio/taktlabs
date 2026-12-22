@@ -99,7 +99,8 @@ the story (a family trip to Switzerland and its trains).
   global.css. The home page's signature is the Takt timetable: the split-flap board of the day's
   jobs beside the headline (scenes/Board.astro, run by site.ts) and the route of stops in the steps.
 - Scenes show their finished state without JavaScript and do not move under
-  prefers-reduced-motion. Keep the pause button.
+  prefers-reduced-motion. Keep the pause button, except on the home hero board, where
+  Jonathan removed it (decided 2026-12-22); it still stops off screen and under reduced motion.
 - Voice: a capable friend who has done this before. Plain, steady, a little dry.
 - Always use the Oxford comma ("quotes, follow-ups, and answers"), in site copy, metadata,
   PR descriptions, and docs (decided 2026-12-20).

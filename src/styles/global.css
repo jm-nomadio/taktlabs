@@ -1104,8 +1104,8 @@ main h2+:is(.cards,.tiles,.hsteps,.facts,.sc,.wgrid,.ways,.dial3,.out,.tl,.bh+*)
 .hhero h1,.hhero .lede,.hhero .acts{grid-column:1}
 .hhero .lede{margin:0;max-width:44ch}
 .hhero .acts{margin:0;align-self:start}
-.hhero [data-scene-wrap]{grid-column:2;grid-row:1/span 3;margin:0}
-@media(max-width:980px){.hhero .wrap{grid-template-columns:minmax(0,1fr)}.hhero [data-scene-wrap]{grid-column:1;grid-row:auto;margin-top:var(--sp2)}.hhero h1{max-width:13ch}}
+.hhero .brd-wrap{grid-column:2;grid-row:1/span 3;margin:0}
+@media(max-width:980px){.hhero .wrap{grid-template-columns:minmax(0,1fr)}.hhero .brd-wrap{grid-column:1;grid-row:auto;margin-top:var(--sp2)}.hhero h1{max-width:13ch}}
 .topo::before{opacity:.55}
 .belt{border-radius:var(--r)}
 
@@ -1266,13 +1266,13 @@ main h2+:is(.cards,.tiles,.hsteps,.facts,.sc,.wgrid,.ways,.dial3,.out,.tl,.bh+*)
 /* Hero: split-flap board (components/scenes/Board.astro). Each module is a top and a bottom
    half split by a hinge; site.ts adds the falling flaps while it runs. Sized from the rows'
    width so all 25 modules fit at any width. */
-.brd-wrap .pz{color:var(--muted)}
-.brd{padding:clamp(14px,2.2vw,24px);border-radius:var(--radius-md);background:linear-gradient(var(--pine-tint),var(--deep-pine) 30%,var(--pine-band));color:var(--paper);box-shadow:inset 0 1px 0 var(--pine-light),inset 0 -2px 0 var(--pine-black),0 0 0 1px var(--paper-a14),0 30px 50px -22px var(--pine-shadow-a99),0 6px 14px -6px var(--pine-shadow-a66)}
-.brd-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp2);margin-bottom:12px;font:700 clamp(11px,1.2vw,15px)/1.2 var(--code);letter-spacing:.16em;text-transform:uppercase}
-.brd-head span+span{font-size:.72em;font-weight:600;color:var(--paper-acc)}
-.brd-cols{display:grid;grid-template-columns:calc(6 * 4%) calc(12 * 4%) 1fr;margin-bottom:8px;font:600 clamp(9px,.85vw,11px)/1 var(--code);letter-spacing:.12em;text-transform:uppercase;color:var(--paper-ac0)}
-.brd-rows{container-type:inline-size;display:flex;flex-direction:column;gap:clamp(4px,.6vw,7px)}
-.brd-row{--g:clamp(1.5px,.2vw,3px);--cw:calc((100cqi - 24 * var(--g)) / 25);display:flex;gap:var(--g)}
+.brd{container-type:inline-size;--g:clamp(1.5px,.22vw,3px);--cwb:calc((100cqi - 21 * var(--g)) / 22);padding:clamp(14px,2.2vw,24px);border-radius:var(--radius-md);background:linear-gradient(var(--pine-tint),var(--deep-pine) 30%,var(--pine-band));color:var(--paper);box-shadow:inset 0 1px 0 var(--pine-light),inset 0 -2px 0 var(--pine-black),0 0 0 1px var(--paper-a14),0 30px 50px -22px var(--pine-shadow-a99),0 6px 14px -6px var(--pine-shadow-a66)}
+.brd-head{display:flex;justify-content:space-between;align-items:center;gap:var(--sp2);margin-bottom:12px;font:700 clamp(11px,1.2vw,15px)/1.2 var(--code);letter-spacing:.16em;text-transform:uppercase}
+.brd-clk{--cw:calc(var(--cwb) * .8);display:flex;gap:var(--g)}
+.brd-clk .fl{color:var(--wheat)}
+.brd-cols{display:grid;grid-template-columns:calc(6 / 22 * 100%) calc(12 / 22 * 100%) 1fr;margin-bottom:8px;font:600 clamp(9px,.85vw,11px)/1 var(--code);letter-spacing:.12em;text-transform:uppercase;color:var(--paper-ac0)}
+.brd-rows{display:flex;flex-direction:column;gap:clamp(4px,.6vw,7px)}
+.brd-row{--cw:var(--cwb);display:flex;gap:var(--g)}
 .fl{position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:var(--cw);height:calc(var(--cw) * 1.68);border-radius:calc(var(--cw) * .14);background:linear-gradient(var(--pine-night-2) 50%,var(--pine-black) 50%);font:600 calc(var(--cw) * 1.08)/1 var(--code);color:var(--paper);perspective:calc(var(--cw) * 10);white-space:pre}
 .fl::after{content:"";position:absolute;inset:50% 0 auto;height:1px;margin-top:-.5px;background:var(--pine-shadow);z-index:3}
 .fl.st{color:var(--wheat)}
@@ -1288,6 +1288,7 @@ main h2+:is(.cards,.tiles,.hsteps,.facts,.sc,.wgrid,.ways,.dial3,.out,.tl,.bh+*)
 .fl.f0>.fb{animation:flb0 .14s ease-out forwards}.fl.f1>.fb{animation:flb1 .14s ease-out forwards}
 @keyframes flt0{to{transform:rotateX(-90deg)}}@keyframes flt1{to{transform:rotateX(-90deg)}}
 @keyframes flb0{0%,45%{transform:rotateX(90deg)}to{transform:rotateX(0)}}@keyframes flb1{0%,45%{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+@media(max-width:560px){.hhero .brd-wrap{margin-inline:-10px}.brd{--g:1.5px;padding:12px 10px 14px}.brd-head{margin-bottom:10px}}
 @media(min-width:981px){.brd{transform:perspective(1600px) rotateY(-8deg) rotateX(2deg);transform-origin:0 50%}}
 @media(prefers-reduced-motion:reduce){.brd{transform:none!important}}
 
