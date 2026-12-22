@@ -19,12 +19,12 @@ sceneLabel: "A trail with five stops: storyboard, review-first edit, pre-post ch
 sections:
   - |-
     <section class="band" aria-labelledby="h-prob"><div class="wrap prob">
-    <div><h2 id="h-prob">The problem</h2><p class="bigq">We want the account to keep posting and keep learning what works, without hours of analytics, and without ever exposing the kids.</p><p class="para">Written for this page.</p></div>
+    <div><h2 id="h-prob">The problem</h2><p class="bigq">The family wants the account to keep posting and keep learning what works, without hours of analytics, and without ever exposing the kids.</p></div>
     <div><h2>How it works</h2><ol class="tl"><li><p>Storyboard the reel before cutting anything.</p></li><li><p>Edit review-first: the cut gets reviewed before anything is scheduled. A shared editing workflow keeps the steps the same every time.</p></li><li><p>Run the pre-post checklist: publish and test the comment-keyword flow, check the guide link, and check every frame for privacy.</p></li><li><p>Post in a chosen slot. Viewers who use a keyword get the guide by DM.</p></li><li><p>Every Sunday a read-only review agent pulls the numbers, compares them to the account’s baselines, and suggests one thing to try next week.</p></li><li><p>A daily sweep agent pulls decisions and to-dos from the project chats into one task list.</p></li></ol></div></div></section>
   - |-
     <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
     <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">This one runs hands-on: a person looks at every edit and every post. Privacy is a house rule, not a setting.</p><div class="dialc" role="img" aria-label="Review level: Review each"><span class="on">Review each</span><span class="">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it’s set up:</b> review each. You can set yours anywhere on this dial.</p></div>
-    <div><h3>Where it checks in today</h3><ul class="ticks"><li>Edits and posts: a person looks at every one</li><li>Kids’ faces and names stay off camera. That’s a house rule, not a dial</li><li>Privacy defaults: set by a person, not an agent</li><li>The Sunday suggestion: a person decides whether to try it</li></ul></div>
+    <div><h3>Where it checks in</h3><ul class="ticks"><li>Edits and posts: a person looks at every one</li><li>Kids’ faces and names stay off camera. That’s a house rule, not a dial</li><li>Privacy defaults: set by a person, not an agent</li><li>The Sunday suggestion: a person decides whether to try it</li></ul></div>
     </div></section>
   - |-
     <section class="band" aria-labelledby="h-out"><div class="wrap">

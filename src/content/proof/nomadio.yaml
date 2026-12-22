@@ -15,11 +15,11 @@ facts:
   - dt: "Built with"
     dd: "Scheduled Claude agents, GitHub Actions, an image model, a social scheduler"
 scene: Nomadio
-sceneLabel: "An illustrative week: search data feeds a strategist and a CMO agent, who make a weekly plan. Blog drafts, daily social drafts, a LinkedIn draft, and outreach drafts are laid out across the week, with a review at the end. A setting controls how much is reviewed before it goes out."
+sceneLabel: "An example week: search data feeds a strategist and a CMO agent, who make a weekly plan. Blog drafts, daily social drafts, a LinkedIn draft, and outreach drafts are laid out across the week, with a review at the end. A setting controls how much is reviewed before it goes out."
 sections:
   - |-
     <section class="band" aria-labelledby="h-prob"><div class="wrap prob">
-    <div><h2 id="h-prob">The problem</h2><p class="bigq">One founder runs Nomadio. The blog, social, LinkedIn, and partner outreach all need to keep shipping, and one person can’t write all of it. Nothing should go out under the founder’s name without a look first.</p><p class="para">Written for this page.</p></div>
+    <div><h2 id="h-prob">The problem</h2><p class="bigq">One founder runs Nomadio. The blog, social, LinkedIn, and partner outreach all need to keep shipping, and one person can’t write all of it. Nothing should go out under the founder’s name without a look first.</p></div>
     <div><h2>How it works</h2><ol class="tl"><li><p>A strategist agent keeps a rolling editorial calendar from weekly search data. A CMO agent picks the week’s theme and assigns the work.</p></li><li><p>The founder looks over the weekly plan. The social agent only makes posts from a reviewed plan.</p></li><li><p>A writer agent drafts blog posts. Two cover image options and automated checks (required fields, SEO length limits, banned phrases, minimum word count) run on their own.</p></li><li><p>An editor agent edits the post and picks a cover. If something is off, it leaves the post open and says why.</p></li><li><p>Reviewed posts land in the product as drafts with a 48-hour hold. They go live only if auto-publish is switched on, and any post can be held.</p></li><li><p>The social agent turns the plan into drafts in the scheduler. Drafts only: a person taps post on the ones worth sending.</p></li></ol></div></div></section>
   - |-
     <section class="band" aria-labelledby="h-team"><div class="wrap">
@@ -41,7 +41,7 @@ sections:
   - |-
     <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
     <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">The founder looks over the weekly plan, publishes the posts, and taps post on each social draft. Auto-publish is a switch to turn on once a lane is trusted. Your setup could start anywhere on the dial.</p><div class="dialc" role="img" aria-label="Review level: Review each"><span class="on">Review each</span><span class="">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it’s set up:</b> review each. You can set yours anywhere on this dial.</p></div>
-    <div><h3>Where it checks in today</h3><ul class="ticks"><li>Weekly plan: reviewed before work starts</li><li>Blog posts: a person publishes them, or holds one. Auto-publish is available as a switch</li><li>Social: drafts wait in the scheduler until a person taps post</li><li>Partner outreach: the agent drafts, and a person sends every email</li><li>New taglines: agents can propose them, and a person chooses</li></ul></div>
+    <div><h3>Where it checks in</h3><ul class="ticks"><li>Weekly plan: reviewed before work starts</li><li>Blog posts: a person publishes them, or holds one. Auto-publish is available as a switch</li><li>Social: drafts wait in the scheduler until a person taps post</li><li>Partner outreach: the agent drafts, and a person sends every email</li><li>New taglines: agents can propose them, and a person chooses</li></ul></div>
     </div></section>
   - |-
     <section class="band" aria-labelledby="h-out"><div class="wrap">

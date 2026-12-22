@@ -387,7 +387,7 @@ details{border-bottom-color:var(--line)}
 @media(max-width:560px){.frow{grid-template-columns:minmax(0,1fr)}.ph.B .frow{grid-template-columns:minmax(0,1fr)}.ph.C .swrap{margin-bottom:-36px}}
 .prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .prob .bigq{font:500 clamp(22px,2.8vw,32px)/1.3 var(--sans);letter-spacing:-.02em;margin-top:14px;text-wrap:pretty}
-.prob .bigq::before{content:"\201C";display:block;font:700 84px/.7 var(--sans);color:var(--dune);height:40px;margin-bottom:6px}
+.prob .bigq::before{content:"";display:block;width:48px;height:3px;background:var(--dune);margin-bottom:18px} /* v3: was a quote mark; these lines are our summaries, not quotes */
 .prob .para{margin-top:14px;font-size:14.5px;color:var(--muted)}
 @media(max-width:860px){.prob{grid-template-columns:minmax(0,1fr)}}
 .tl{list-style:none;margin:22px 0 0;padding:0;counter-reset:s;position:relative}
@@ -1197,7 +1197,6 @@ main h2+:is(.cards,.tiles,.hsteps,.facts,.sc,.wgrid,.ways,.dial3,.out,.tl,.bh+*)
 .frow dt{font:500 13px/1.3 var(--code);color:var(--muted);letter-spacing:.02em}
 .frow dd{font-size:16px}
 .prob .bigq{font-size:clamp(24px,3vw,36px);letter-spacing:-.025em;line-height:1.25}
-.prob .bigq::before{font-size:64px;height:28px}
 .pn a{font-family:var(--code);font-weight:500;font-size:14px}
 
 /* chrome */
@@ -1309,12 +1308,29 @@ main h2+:is(.cards,.tiles,.hsteps,.facts,.sc,.wgrid,.ways,.dial3,.out,.tl,.bh+*)
 .prail>.tile{grid-column:span 2}
 .prail>.tile:nth-child(n+4){grid-column:span 3}
 .pf .pz{margin-top:var(--sp2)}
+/* Each story is a card, so it reads as one tappable thing */
+.pfeat,.prail>.tile{background:var(--raised);border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s}
+.pfeat{padding:clamp(14px,2.4vw,28px)}
+.prail>.tile{padding:12px 12px 18px}
+.pfeat:hover,.prail>.tile:hover{border-color:var(--ink)}
+.prail-box{position:relative}
+/* Arrows and dots: only where the rail scrolls, and only with scripting */
+.pnb,.pdots{display:none}
 @media(max-width:860px){.pfeat{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.pfeat .swrap{max-height:460px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,var(--black) 78%,transparent);mask-image:linear-gradient(180deg,var(--black) 78%,transparent)}}
 @media(max-width:760px){
   .prail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin-inline:calc(-1 * max(5vw,16px));padding:var(--sp4) max(5vw,16px) var(--sp1);scroll-padding-inline:max(5vw,16px);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .prail>.tile,.prail>.tile:nth-child(n){flex:0 0 min(82%,340px);scroll-snap-align:start}
   .prail .thumb{height:180px!important}
+  .js .prail{scrollbar-width:none}.js .prail::-webkit-scrollbar{display:none}
+  .js .pnb{position:absolute;z-index:2;top:calc(var(--sp4) + 102px);translate:0 -50%;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--paper);background:var(--deep-pine);color:var(--paper);box-shadow:0 6px 16px -6px var(--pine-shadow-a66);cursor:pointer;transition:opacity .2s}
+  .js .pnb.prev{left:-6px}.js .pnb.next{right:-6px} /* v3: round on purpose, a control floating over the cards */
+  .js .pnb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .js .pnb:disabled{opacity:0;pointer-events:none}
+  .js .pnb:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .js .pdots{display:flex;justify-content:center;gap:8px;margin-top:var(--sp3)}
+  .pdots span{width:8px;height:8px;border-radius:var(--r);background:var(--line);transition:width .2s,background-color .2s}
+  .pdots span.on{width:22px;background:var(--ink)}
 }
 
 /* How it runs: the route, a timetable line through four stops (Deep Pine band) */

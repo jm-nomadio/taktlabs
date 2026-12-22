@@ -115,6 +115,10 @@ the story (a family trip to Switzerland and its trains).
 - AchieveIt stays generic ("a B2B software company"): no client names, no
   numbers, never the "26 to 12" stat, and do not name the employer.
 - Prices are planning numbers and must read that way. The app must not read as live.
+- Proof reads as finished work (decided 2026-12-22): no stage or status labels ("pilot",
+  "in progress", "launched"), and no draft notes ("Written for this page."). Each "The problem"
+  line is our summary, so it shows without quote marks and in the third person. A real
+  customer quote needs a source in the inventories.
 - When porting, keep copy word for word from reference/site-v2/. Copy changes are separate PRs.
 
 ## Workflow
