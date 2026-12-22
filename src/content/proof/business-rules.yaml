@@ -24,7 +24,7 @@ sections:
   - |-
     <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
     <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">People write the rules and agents load them. When a wrong answer turns up, leadership corrects it, and the correction becomes a rule.</p><div class="dialc" role="img" aria-label="Review level: Spot-check"><span class="">Review each</span><span class="on">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it’s set up:</b> spot-check. You can set yours anywhere on this dial.</p></div>
-    <div><h3>Where it checks in today</h3><ul class="ticks"><li>The rules: people write them</li><li>Wrong answers: leadership corrects them</li><li>Each correction: becomes a rule a person reviews</li><li>Gaps: stay marked “not established” until a person fills them</li></ul></div>
+    <div><h3>Where it checks in</h3><ul class="ticks"><li>The rules: people write them</li><li>Wrong answers: leadership corrects them</li><li>Each correction: becomes a rule a person reviews</li><li>Gaps: stay marked “not established” until a person fills them</li></ul></div>
     </div></section>
   - |-
     <section class="band" aria-labelledby="h-out"><div class="wrap">

@@ -28,7 +28,7 @@ sections:
   - |-
     <section class="band dialsec" aria-labelledby="h-dial"><div class="wrap two">
     <div><h2 id="h-dial">How hands-on is up to you</h2><p class="lede" style="font-size:18px">The agents read and report on their own, and people decide what happens next. That is how this company chose to run it. Another business could review every item, or let routine findings close themselves.</p><div class="dialc" role="img" aria-label="Review level: Spot-check"><span class="">Review each</span><span class="on">Spot-check</span><span class="">On its own</span></div><p class="dialcap"><b>How it’s set up:</b> spot-check. You can set yours anywhere on this dial.</p></div>
-    <div><h3>Where it checks in today</h3><ul class="ticks"><li>The briefs: people read them and decide</li><li>Month-end cash baseline: a finance leader signs off</li><li>Content, ad, and website changes: a named person signs off</li><li>Rule changes: a reviewed change request</li><li>Outreach: the agents never contact customers or vendors</li></ul></div>
+    <div><h3>Where it checks in</h3><ul class="ticks"><li>The briefs: people read them and decide</li><li>Month-end cash baseline: a finance leader signs off</li><li>Content, ad, and website changes: a named person signs off</li><li>Rule changes: a reviewed change request</li><li>Outreach: the agents never contact customers or vendors</li></ul></div>
     </div></section>
   - |-
     <section class="band" aria-labelledby="h-out"><div class="wrap">

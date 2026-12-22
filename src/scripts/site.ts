@@ -34,6 +34,35 @@ document.querySelectorAll<HTMLButtonElement>('.pz').forEach((b) => b.addEventLis
   b.textContent = on ? 'Play motion' : 'Pause motion';
 }));
 
+/* Proof rail on phones: arrows step one card, dots show the card in view.
+   On desktop the rail is a grid and CSS hides both. */
+document.querySelectorAll<HTMLElement>('.prail-box').forEach((box) => {
+  const rail = box.querySelector<HTMLElement>('.prail');
+  const prev = box.querySelector<HTMLButtonElement>('.pnb.prev');
+  const next = box.querySelector<HTMLButtonElement>('.pnb.next');
+  const dots = [...(box.parentElement?.querySelectorAll<HTMLElement>('.pdots span') ?? [])];
+  if (!rail || !prev || !next) return;
+  const cards = [...rail.children] as HTMLElement[];
+  const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : rail.clientWidth);
+  const update = () => {
+    const max = rail.scrollWidth - rail.clientWidth;
+    const atStart = rail.scrollLeft <= 4, atEnd = rail.scrollLeft >= max - 4;
+    // keep keyboard focus: hand it to the other arrow before this one hides
+    if (atStart && document.activeElement === prev && !atEnd) next.focus();
+    if (atEnd && document.activeElement === next && !atStart) prev.focus();
+    prev.disabled = atStart;
+    next.disabled = atEnd;
+    const i = max <= 4 ? 0 : rail.scrollLeft >= max - 4 ? cards.length - 1 : Math.round(rail.scrollLeft / step());
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+  };
+  const go = (dir: number) => rail.scrollBy({ left: dir * step(), behavior: RM.matches ? 'auto' : 'smooth' });
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  rail.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+});
+
 // v3 hero: the split-flap board (components/scenes/Board.astro). The header clock runs a
 // minute every half second; each time it reaches the next job's quarter hour the board moves
 // up a row, and halfway to the next the top job turns DONE. Each letter flips through a few
