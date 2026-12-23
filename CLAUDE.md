@@ -115,6 +115,14 @@ the story (a family trip to Switzerland and its trains).
 - AchieveIt stays generic ("a B2B software company"): no client names, no
   numbers, never the "26 to 12" stat, and do not name the employer.
 - Prices are planning numbers and must read that way. The app must not read as live.
+  Custom work shows planning ranges on Services ("What it costs"), drawn from what similar
+  providers charge, with a fixed written quote after the audit (decided 2026-12-22).
+- Takt Labs is Jonathan working directly with a handful of clients at a time; replies within one
+  business day; the audit is a 30-minute call plus a short written summary that recommends a
+  direction, not a step-by-step blueprint (decided 2026-12-22). Public contact: hello@runontakt.com.
+- Ownership (decided 2026-12-22): clients own their data and what is built in their accounts;
+  Takt Labs keeps its reusable templates and methods. Website hosting and hand-over terms are
+  still open: don't state them on the site until Jonathan decides.
 - Proof reads as finished work (decided 2026-12-22): no stage or status labels ("pilot",
   "in progress", "launched"), and no draft notes ("Written for this page."). Each "The problem"
   line is our summary, so it shows without quote marks and in the third person. A real

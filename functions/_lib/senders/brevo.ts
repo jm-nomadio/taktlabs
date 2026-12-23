@@ -58,7 +58,7 @@ function autoReplyText(first: string): string {
   return [
     `Hi ${first || 'there'},`,
     '',
-    'Thanks for asking for a free workflow audit. We read every request ourselves and will reply by email to set up a short call.',
+    'Thanks for asking for a free workflow audit. We read every request ourselves and will reply by email within one business day to set up a 30-minute call.',
     '',
     "If there's anything to add before then, reply to this email.",
     '',

@@ -1,28 +1,46 @@
 ---
 // Ported word for word from reference/site-v2/about.html.
 // Changed from site-v2: the hero's third lede (tagline PR) and the new "Why Takt" section.
+// Owner-review PR (2026-12-22): a more personal hero, the handful-of-clients promise, and "Working with us".
 import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import face from '../assets/people/jonathan.jpg';
 import Cta from '../components/Cta.astro';
 import Tile from '../components/Tile.astro';
 import Nomadio from '../components/scenes/Nomadio.astro';
 import FinanceAgents from '../components/scenes/FinanceAgents.astro';
 import MarketingAgents from '../components/scenes/MarketingAgents.astro';
 ---
-<Base title="About Takt Labs" description="Jonathan Morgan: a Colorado operations leader who builds agent systems for the work that repeats." current="about">
-<section class="hero topo" aria-labelledby="h1"><div class="wrap two">
-<div><h1 id="h1">Jonathan Morgan builds agent systems for the work that repeats.</h1>
-<p class="lede">Jonathan lives in Colorado and runs operations and marketing at a B2B software company, where he builds agents and internal apps for the jobs nobody likes doing by hand. Each one starts as a manual job and a straight conversation about how hands-on the owner wants to be.</p>
-<p class="lede">Outside of work he built Nomadio, a product for people who rent out vans, RVs, boats, and cabins. It began with his own van rental. He also runs a family outdoor content brand, and built a chief-of-staff system to keep all of it straight.</p>
-<p class="lede">Takt Labs brings the same approach to other owner-run businesses, and you decide how much of the work runs without you.</p>
+<Base title="About Takt Labs" description="Jonathan Morgan: a Colorado operations leader who builds systems for the work that repeats, for a handful of owner-run businesses at a time." current="about">
+<section class="hero topo" aria-labelledby="h1"><div class="wrap">
+<div><Image class="face about-face" src={face} alt="Jonathan Morgan" width={160} height={160} densities={[1, 2]} />
+<h1 id="h1">Meet Jonathan Morgan.</h1>
+<p class="lede">Jonathan lives in Colorado and runs operations and marketing at a B2B software company. The part of the job he has always liked best is finding the work nobody wants to do by hand, and building something that does it.</p>
+<p class="lede">That turned into a passion well beyond the day job. He built Nomadio, a product for people who rent out vans, RVs, boats, and cabins, which began with his own van rental. He runs a family outdoor content brand, built an operations app for a family-run game processor, and runs his own week on a small team of scheduled agents. Each one started the same way: a job that ate hours, and the question of whether it had to.</p>
+<p class="lede">Takt Labs is how he brings that to other owner-run businesses. He does the work himself, so we take on a handful of clients at a time. That is on purpose: you work with the person who builds your system, from the first call to the hand-off, and you decide how much of the work runs without you.</p>
 <div class="acts"><Cta href="/audit/">Get a free workflow audit</Cta></div></div>
-<div><h2 style="font-size:20px">How we work</h2><ul class="facts">
+</div></section>
+<section class="band" aria-labelledby="h-with"><div class="wrap two">
+<div><h2 id="h-with">Working with a small studio</h2>
+<p class="lede">Small means you get the builder, not an account manager. It also means we should be plain about how it works.</p>
+<ul class="facts">
+<li><b>Who you talk to</b><span>Jonathan, from the audit to the hand-off and after.</span></li>
+<li><b>How many clients</b><span>A handful at a time, so there is room to answer quickly and do the work well.</span></li>
+<li><b>Replies</b><span>Within one business day.</span></li>
+<li><b>If something breaks</b><span>Every system we build checks that it ran, so a problem shows up instead of failing quietly. On a support plan, we look at it the same or next business day.</span></li>
+<li><b>If we part ways</b><span>What we built inside your accounts stays with you and keeps running. You have the logins and a one-page guide for each piece.</span></li>
+<li><b>Reach us</b><span><a href="mailto:hello@runontakt.com">hello@runontakt.com</a>, or the <a href="/audit/">audit form</a>.</span></li>
+</ul></div>
+<div><h2 id="h-how">How we work</h2>
+<p class="lede">The principles every build follows, whatever it is.</p>
+<ul class="facts">
 <li><b>Define it first</b><span>What counts as done, and how hands-on you want to be, gets written down before anything is built.</span></li>
 <li><b>You set the dial</b><span>Anything that goes to a customer, touches money, or gets published can wait for a person, or not. We suggest starting more hands-on, then loosening it.</span></li>
 <li><b>Read first</b><span>Agents start read-only. Write access comes one job at a time, if at all.</span></li>
 <li><b>No silent failures</b><span>Every scheduled agent is checked. The goal: a failed or missing run shows up within a day.</span></li>
 <li><b>No made-up numbers</b><span>We don’t claim results we haven’t measured.</span></li>
 </ul>
-<h2 style="font-size:20px;margin-top:32px">Built with</h2><p class="small" style="margin-top:8px">Claude and Claude Code, scheduled agents, Python, GitHub Actions, low-code app builders, and hosted databases, plus the tools a business already uses.</p></div>
+<h3 style="margin-top:32px">Built with</h3><p class="small" style="margin-top:8px">Claude and Claude Code, scheduled agents, Python, GitHub Actions, low-code app builders, and hosted databases, plus the tools a business already uses.</p></div>
 </div></section>
 <section class="band" aria-labelledby="h-name"><div class="wrap">
 <h2 id="h-name">Why Takt</h2>

@@ -1,15 +1,16 @@
 ---
 // Ported word for word from reference/site-v2/services.html.
+// Owner-review PR (2026-12-22): planning prices, "Your data", and "Who owns what" sections, and the hero's last sentence.
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
 ---
 <Base title="Takt Labs services" description="Workflow audits, custom agent teams, and automations, internal tools, content engines, and training and handoff." current="services">
 <section class="hero topo" aria-labelledby="h1"><div class="wrap">
 <h1 id="h1">Services</h1>
-<p class="lede">Six kinds of work, all built the same way: start with one manual job, agree what “done” looks like and how hands-on you want to be, then build the smallest thing that does it well. Every build is quoted after the audit.</p>
+<p class="lede">Six kinds of work, all built the same way: start with one manual job, agree what “done” looks like and how hands-on you want to be, then build the smallest thing that does it well. Every build gets a fixed quote after the audit, and the planning ranges are <a href="#cost">below</a>.</p>
 </div></section>
 <section class="band" style="padding-top:0" aria-label="Service list"><div class="wrap"><article class="svc" id="audit"><div class="meta"><h2 style="font-size:clamp(22px,2.6vw,28px)">Workflow audit</h2><p>Free. The starting point for everything else.</p></div>
-<div class="cols"><div><h4>What you get</h4><ul><li>A short call to map how leads, quotes, scheduling, reporting, and content move today</li><li>A plain list of the jobs AI could take on, and the ones it shouldn’t</li><li>A recommended first build, and how hands-on it should be</li></ul></div>
+<div class="cols"><div><h4>What you get</h4><ul><li>A 30-minute call to map how leads, quotes, scheduling, reporting, and content move today</li><li>A short written summary: the jobs AI could take on, the ones it shouldn’t, and what we would do in your shoes</li><li>A recommended first build, and how hands-on it should be</li></ul></div>
 <div class="yours"><h4>What stays in your hands</h4><ul><li>Whether to build anything at all</li><li>Which job goes first</li></ul></div></div></article><article class="svc" id="agents"><div class="meta"><h2 style="font-size:clamp(22px,2.6vw,28px)">Custom agent teams and automations</h2><p>Scheduled agents that each do one job, checked by a reviewer, with check-ins wherever you want them.</p><p class="see">See it working: <a href="/proof/finance-agents/">Finance agent team</a>, <a href="/proof/nomadio/">Ten-agent marketing team</a>, <a href="/proof/command-center/">Chief of staff and agent team</a></p></div>
 <div class="cols"><div><h4>What you get</h4><ul><li>Agents for drafting, checking, sweeping chats and task lists, and reporting</li><li>A reviewer step that checks work before a person sees it</li><li>Optional check-in points, so you can look at something before it reaches a customer, your books, or the public</li><li>Run-health checks, so a failed or missing run shows up instead of failing quietly</li></ul></div>
 <div class="yours"><h4>What stays in your hands</h4><ul><li>How hands-on each job is, from review-everything to hands-off</li><li>The rules the agents follow, and changes to them</li></ul></div></div></article><article class="svc" id="apps"><div class="meta"><h2 style="font-size:clamp(22px,2.6vw,28px)">Internal tools and apps</h2><p>Forms, queues, time clocks, quote builders, and owner screens that replace paper and spreadsheets.</p><p class="see">See it working: <a href="/proof/game-processor/">Operations app for a wild game processor</a>, <a href="/proof/quote-builder/">Pricing and quote builder</a></p></div>
@@ -21,8 +22,36 @@ import Cta from '../components/Cta.astro';
 <div class="yours"><h4>What stays in your hands</h4><ul><li>Your words, your prices, and your domain</li><li>How much of each update you review</li></ul></div></div></article><article class="svc" id="training"><div class="meta"><h2 style="font-size:clamp(22px,2.6vw,28px)">Training and handoff</h2><p>So the system is yours to run, not a black box.</p></div>
 <div class="cols"><div><h4>What you get</h4><ul><li>A walkthrough of each workflow on a short call</li><li>A one-page guide per workflow: what runs, when, and how to step in</li><li>How to pause, hold, or roll back any piece</li></ul></div>
 <div class="yours"><h4>What stays in your hands</h4><ul><li>The system itself: you can run it, change it, or switch it off</li></ul></div></div></article></div></section>
+<section class="band" aria-labelledby="h-cost" id="cost"><div class="wrap">
+<h2 id="h-cost">What it costs</h2>
+<p class="lede nw">Planning numbers, so you can tell whether you are in the market before you call. Every build gets a fixed quote in writing after the audit, before any work starts.</p>
+<ul class="costs">
+<li><b>Workflow audit</b><span class="amt">Free</span><span>A 30-minute call and a short written summary of what we would do in your shoes.</span></li>
+<li><b>A small build</b><span class="amt">$500 to $2,500</span><span>One job, done well: an unbilled-work check, lead replies drafted for you, or a weekly brief.</span></li>
+<li><b>An internal app</b><span class="amt">$3,000 to $10,000</span><span>Forms, queues, time clocks, and owner screens that replace paper and spreadsheets.</span></li>
+<li><b>A bigger system</b><span class="amt">$5,000 to $15,000</span><span>Several jobs working together, such as an agent team for marketing or finance. The largest are quoted after the audit.</span></li>
+<li><b>A website</b><span class="amt">$1,500 to $5,000</span><span>A multi-page site on your own domain. Keeping it current is $50 to $150 a month.</span></li>
+<li><b>Support after hand-off</b><span class="amt">$150 to $500 a month</span><span>Optional. Health checks, fixes, and small changes. Agent systems with many moving parts run up to $1,500 a month.</span></li>
+</ul>
+<p class="pnote">These ranges come from what similar independent studios charge small businesses, set toward the lower end because we start small. The AI and software a build runs on usually cost tens of dollars a month, up to a couple of hundred for bigger systems, billed to your own accounts so you can see them.</p>
+</div></section>
+<section class="band" aria-labelledby="h-data"><div class="wrap two">
+<div><h2 id="h-data">Your data</h2>
+<ul class="ticks">
+<li>Your data stays yours, in your own accounts. We don’t collect it, sell it, or keep a copy.</li>
+<li>Agents start read-only. They can look, not change, until you decide otherwise, one job at a time.</li>
+<li>The AI services we use are business accounts whose terms say your data is not used to train their models.</li>
+<li>We’ll sign an NDA before the audit if you want one.</li>
+</ul></div>
+<div><h2 id="h-own">Who owns what</h2>
+<ul class="ticks">
+<li>Anything we build inside your accounts, for your business, is yours. If you stop working with us, it stays and keeps running.</li>
+<li>You get the logins and a one-page guide for each piece, so someone else could pick it up.</li>
+<li>Some of what we bring is our own: templates, checks, and ways of working we reuse from client to client. We keep the right to use those elsewhere. Never your data, your prices, or anything that is specific to you.</li>
+</ul></div>
+</div></section>
 <section class="band ctab topo" aria-labelledby="h-cta"><div class="wrap">
-<div><h2 id="h-cta">Not sure which one fits?</h2><p class="lede">That is what the audit is for. A short call, a plain answer, and no sign-up.</p></div>
+<div><h2 id="h-cta">Not sure which one fits?</h2><p class="lede">That is what the audit is for. A 30-minute call, a written summary, and no sign-up.</p></div>
 <div class="acts"><Cta href="/audit/">Get a free workflow audit</Cta></div>
 </div></section>
 </Base>
