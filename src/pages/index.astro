@@ -5,6 +5,9 @@
 // featured story (Nomadio) and the rest in a rail; the steps run as a route on Deep Pine, with the
 // hands-on levels (the dial's headings, left to right) folded into step 2; the ways
 // follow. Section copy is kept; the board's labels in scenes/Board.astro are new.
+// Owner-review PR (2026-12-22): "Sound familiar?" (problems and fixes in the owner's words) after the hero,
+// a founder strip, an honest proof lede, the game processor featured first, tile titles by the job they do,
+// and a planning price on the custom way.
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
 import Tile from '../components/Tile.astro';
@@ -17,6 +20,8 @@ import CommandCenter from '../components/scenes/CommandCenter.astro';
 import GameProcessor from '../components/scenes/GameProcessor.astro';
 import SmallBuilds from '../components/scenes/SmallBuilds.astro';
 import Websites from '../components/scenes/Websites.astro';
+import { Image } from 'astro:assets';
+import face from '../assets/people/jonathan.jpg';
 ---
 <Base title="Takt Labs" description="AI consulting and implementation for small, owner-run businesses: workflow audits, custom agent teams, and apps, and the Takt app.">
 <section class="hhero topo" aria-labelledby="h1"><div class="wrap">
@@ -26,16 +31,37 @@ import Websites from '../components/scenes/Websites.astro';
 <Board />
 </div></section>
 
+<section class="band" aria-labelledby="h-fam"><div class="wrap">
+<h2 id="h-fam">Sound familiar?</h2>
+<p class="lede nw">You started the business to do the work. Now the work around the work takes your evenings. Here is what we would build for the most common ones.</p>
+<ul class="fam">
+<li><b>Quotes wait until after dinner, and customers wait days.</b><span>A quote form with your prices built in. You or a crew lead fill in a few fields and send it the same day.</span></li>
+<li><b>Jobs get finished and never invoiced.</b><span>A morning check that compares finished work with invoices and tells you which one slipped.</span></li>
+<li><b>Leads sit in the inbox over the weekend.</b><span>Every new lead sorted, logged, and given a reply drafted in your voice, ready when you look.</span></li>
+<li><b>Your team asks you the same questions all day.</b><span>An assistant that answers from your own price list, policies, and how-tos, so fewer of them land on you.</span></li>
+<li><b>You find out the numbers were off at month-end.</b><span>A short weekly brief that flags what looks wrong while there is still time to fix it.</span></li>
+<li><b>Marketing stops the moment you get busy.</b><span>Posts drafted each week from your own jobs and photos, for you to pick from.</span></li>
+</ul>
+<p class="famx">We start with the one that costs you the most time, and build that first.</p>
+</div></section>
+
+<section class="band" aria-labelledby="h-who"><div class="wrap founder">
+<Image class="face" src={face} alt="Jonathan Morgan" width={200} height={200} densities={[1, 2]} />
+<div><h2 id="h-who">You work with the person who builds it.</h2>
+<p class="lede">Takt Labs is Jonathan Morgan. He runs operations and marketing at a B2B software company, and has built everything on this site himself. Because he does the work, we take on a handful of owner-run businesses at a time, and you deal with him directly from the first call to the hand-off.</p>
+<p style="margin-top:20px"><a class="more" href="/about/">More about Jonathan</a></p></div>
+</div></section>
+
 
 
 
 
 <section class="band" aria-labelledby="h-proof"><div class="wrap">
 <h2 id="h-proof">Proof: things we’ve built and run</h2>
-<p class="lede">Each one runs in a business we know well: our own, a family business, or the company Jonathan works for. Every page shows the system working and how hands-on it is.</p>
+<p class="lede nw">Takt Labs is new, so here is the honest version: each of these was built for a business we know well, whether our own, a family business, or the company Jonathan works for. Each page shows how it works and where a person stays in charge.</p>
 <div class="pf" data-scene-wrap>
-<article class="pfeat"><div class="swrap" aria-hidden="true"><Nomadio /></div><div class="tb"><span class="ind">Software for rental owners</span><h3><a href="/proof/nomadio/">A ten-agent marketing team</a></h3><p>Scheduled agents keep a founder’s blog, social, and outreach moving, and the founder decides what goes out.</p><span class="go" aria-hidden="true">See how it works</span></div></article>
-<div class="prail-box"><button class="pnb prev" type="button" aria-label="Previous build"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button><div class="prail"><Tile href="/proof/command-center/" bg="sc-cmd-bg" ind="One-person operator" title="A chief of staff and agent team" text="A morning brief that checks every agent actually ran, and a small team that handles multi-step jobs."><CommandCenter /></Tile><Tile href="/proof/game-processor/" bg="sc-gam-bg" ind="Wild game processing" title="Operations app for a processor" text="One app for drop-off, the butcher queue, the time clock, and owner screens."><GameProcessor /></Tile><Tile href="/proof/finance-agents/" bg="sc-fin-bg" ind="B2B software" title="A finance agent team" text="Read-only agents catch billing and revenue gaps within a day, with a second opinion on uncertain findings."><FinanceAgents /></Tile><Tile href="/proof/quote-builder/" bg="sc-qte-bg" ind="B2B software" title="Pricing and quote builder" text="Replaced a sales spreadsheet: one rate card, approved discounts applied automatically, a shareable quote link."><QuoteBuilder /></Tile><Tile href="/proof/reporting-agents/" bg="sc-hub-bg" ind="B2B software" title="Agent systems for a B2B software company" text="Shared business rules, cash, finance, and marketing agents, and a quote app, all built inside one company."><ReportingAgents /></Tile></div><button class="pnb next" type="button" aria-label="Next build"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button></div>
+<article class="pfeat"><div class="swrap" aria-hidden="true"><GameProcessor /></div><div class="tb"><span class="ind">Wild game processing</span><h3><a href="/proof/game-processor/">Paper forms and time sheets, in one app</a></h3><p>One app for a family-run shop: drop-off with a live estimate, the butcher queue, a time clock, and owner screens for unpaid invoices and pay.</p><span class="go" aria-hidden="true">See how it works</span></div></article>
+<div class="prail-box"><button class="pnb prev" type="button" aria-label="Previous build"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button><div class="prail"><Tile href="/proof/nomadio/" bg="sc-nom-bg" ind="Software for rental owners" title="A founder’s marketing, drafted on a schedule" text="Scheduled agents keep a founder’s blog, social, and outreach moving, and the founder decides what goes out."><Nomadio /></Tile><Tile href="/proof/command-center/" bg="sc-cmd-bg" ind="One-person operator" title="A morning brief that checks everything ran" text="A morning brief that checks every agent actually ran, and a small team that handles multi-step jobs."><CommandCenter /></Tile><Tile href="/proof/finance-agents/" bg="sc-fin-bg" ind="B2B software" title="Billing gaps caught within a day" text="Read-only agents catch billing and revenue gaps within a day, with a second opinion on uncertain findings."><FinanceAgents /></Tile><Tile href="/proof/quote-builder/" bg="sc-qte-bg" ind="B2B software" title="Quotes that price themselves" text="Replaced a sales spreadsheet: one rate card, approved discounts applied automatically, a shareable quote link."><QuoteBuilder /></Tile><Tile href="/proof/reporting-agents/" bg="sc-hub-bg" ind="B2B software" title="Reports nobody has to rebuild" text="Shared business rules, cash, finance, and marketing agents, and a quote app, all built inside one company."><ReportingAgents /></Tile></div><button class="pnb next" type="button" aria-label="Next build"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button></div>
 <div class="pdots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
 <button class="pz" type="button" aria-pressed="false">Pause motion</button>
 </div>
@@ -46,7 +72,7 @@ import Websites from '../components/scenes/Websites.astro';
 <h2 id="h-how">From first call to hand-off</h2>
 <p class="lede">Every build has a dial. Start on the left and move right as you learn what you trust. You can change it later.</p>
 <ol class="stops">
-<li><h3>Audit</h3><p>A short call about how your week runs. We pick the one job that costs you the most time.</p></li>
+<li><h3>Audit</h3><p>A 30-minute call about how your week runs. We pick the one job that costs you the most time.</p></li>
 <li><h3>Define it first</h3><p>We write down what “done” means and how hands-on you want to be, before anything is built.</p><ul class="lv"><li>Review each item</li><li>Spot-check</li><li>Runs on its own</li></ul></li>
 <li><h3>Build and test</h3><p>We build it and test it with you on real examples from your business, then fix what misses.</p></li>
 <li><h3>Run and hand off</h3><p>It runs in the background with health checks, so nothing fails quietly. You learn how to pause, hold, or change it.</p></li>
@@ -56,8 +82,8 @@ import Websites from '../components/scenes/Websites.astro';
 <h2 id="h-ways">Three ways to work together</h2>
 <p class="lede">Start small: begin with the audit and decide from there.</p>
 <div class="ways">
-<article class="way"><span class="n">Start here</span><h3>Workflow audit</h3><p>A free, short call to map where your hours go: leads, quotes, scheduling, reporting, and content. You get a plain list of what AI could take on, and what it shouldn’t.</p><a class="more" href="/audit/">Request an audit</a></article>
-<article class="way"><span class="n">Custom</span><h3>Build it for you</h3><p>Agent teams, automations, and internal apps built around how your business already runs, with you choosing how hands-on it is from day one. Quoted after the audit.</p><a class="more" href="/services/">See services</a></article>
+<article class="way"><span class="n">Start here</span><h3>Workflow audit</h3><p>A free, 30-minute call to map where your hours go: leads, quotes, scheduling, reporting, and content. You get a plain list of what AI could take on, and what it shouldn’t.</p><a class="more" href="/audit/">Request an audit</a></article>
+<article class="way"><span class="n">Custom</span><h3>Build it for you</h3><p>Agent teams, automations, and internal apps built around how your business already runs, with you choosing how hands-on it is from day one. Small builds start around $500 as a planning number, with a fixed quote after the audit. See <a href="/services/#cost">what it costs</a>.</p><a class="more" href="/services/">See services</a></article>
 <article class="way"><span class="n">Packaged</span><h3>Run it with you: the Takt app</h3><p>The repeatable version: quotes, lead follow-up, and a knowledge assistant, set up for you for a flat monthly fee.</p><a class="more" href="/app/">About the Takt app</a></article>
 </div></div></section>
 
@@ -68,7 +94,7 @@ import Websites from '../components/scenes/Websites.astro';
 </div></section>
 
 <section class="band ctab topo" aria-labelledby="h-cta"><div class="wrap">
-<div><h2 id="h-cta">Tell us what slows you down.</h2><p class="lede">A free workflow audit: a short call to map the repetitive work in your business and see what is worth building. No sign-up, no obligation.</p></div>
+<div><h2 id="h-cta">Tell us what slows you down.</h2><p class="lede">A free workflow audit: a 30-minute call to map the repetitive work in your business and see what is worth building. No sign-up, no obligation.</p></div>
 <div class="acts"><Cta href="/audit/">Get a free workflow audit</Cta></div>
 </div></section>
 </Base>

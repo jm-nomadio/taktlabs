@@ -1,6 +1,7 @@
 ---
 // Ported from reference/site-v2/audit.html. Changed from site-v2: the h1, the textarea label, the hint,
 // and the opt-in checkbox (audit copy PR); the form's messages live in functions/_lib/messages.ts.
+// Owner-review PR (2026-12-22): the call spelled out (30 minutes, a written summary) and "What the audit is, and isn't".
 // The form posts to the Pages Function at /api/audit (functions/api/audit.ts); site.ts
 // enhances it to answer in place. Without the D1 binding the function saves nothing and
 // answers "unavailable".
@@ -11,16 +12,15 @@ import { MESSAGES } from '../../functions/_lib/messages.ts';
 import { HONEYPOT } from '../../functions/_lib/validate.ts';
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
 ---
-<Base title="Free workflow audit" description="Request a free workflow audit.">
+<Base title="Free workflow audit" description="Request a free workflow audit: a 30-minute call and a short written summary of what we would do in your shoes.">
 <section class="hero topo" aria-labelledby="h1"><div class="wrap two">
 <div><h1 id="h1">Tell us what slows you down.</h1>
-<p class="lede">A free workflow audit: a short call to map the repetitive work in your business and see what is worth building. It’s free, and you don’t need to sign up for anything.</p>
-<ul class="ticks">
-<li>We’ll look at how leads, quotes, scheduling, reporting, and questions move today.</li>
-<li>You’ll get a plain answer on what AI could take on, and what it shouldn’t.</li>
-<li>If something is worth building, you’ll get a recommended first job, and how hands-on it should be.</li>
-<li>If the <a href="/app/">Takt app</a> fits better than a custom build, we’ll say so.</li>
-</ul></div>
+<p class="lede">A free, 30-minute call with Jonathan, by phone or video. We talk through a couple of the challenges you are facing and how the work gets done today. Then you get a short written summary of what we would do in your shoes. No sign-up, and no obligation.</p>
+<ol class="asteps">
+<li><b>Tell us what slows you down.</b><span>Fill in the form. We reply within one business day to find a time.</span></li>
+<li><b>A 30-minute call.</b><span>Two or three things that eat your week: who does them, with what tools, and where they stall. Nothing to prepare.</span></li>
+<li><b>A written summary.</b><span>Within a few business days: what we would do about each one, roughly what it would take, and what we would leave alone. Yours to keep, whether or not you work with us.</span></li>
+</ol></div>
 <form class="form" id="audit-form" method="post" action="/api/audit">
 <input type="hidden" name="source_page" value="/audit/">
 <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
@@ -35,8 +35,20 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undef
 <p class="msg note" id="sent">{MESSAGES.sent}</p>
 <p class="msg note" id="failed">{MESSAGES.invalid}</p>
 <p class="msg note" id="unavailable">{MESSAGES.unavailable}</p>
+<p class="hint">Rather email? <a href="mailto:hello@runontakt.com">hello@runontakt.com</a>.</p>
 <p class="hint">We use this to reply about your audit and keep a record of your request. No mailing list unless you tick the box.</p>
 </form>
+</div></section>
+<section class="band" aria-labelledby="h-isnt"><div class="wrap two">
+<div><h2 id="h-isnt">What the audit is, and isn’t</h2>
+<p class="lede">It is a recommendation, not a blueprint. You get the direction we would take if it were our business, in plain words. It is not a step-by-step setup guide or a list of every tool to buy. If you want us to build it, we quote it then. If you would rather do it yourself, the summary points you the right way.</p>
+<p class="lede">If the <a href="/app/">Takt app</a> fits better than a custom build, we will say so.</p></div>
+<aside class="aex" aria-labelledby="h-aex"><h3 id="h-aex">What a summary might say</h3>
+<p class="small">An example, not a past client.</p>
+<p><b>The challenge:</b> a landscaping company’s owner writes every quote at night, and customers wait three or four days.</p>
+<p><b>What we would do:</b> put your price list and common add-ons into a short quote form, so a crew lead can send a quote from the driveway and you only look over the big ones. A small build.</p>
+<p><b>What we would leave alone:</b> scheduling. It works, and changing it now would cost more than it saves.</p>
+</aside>
 </div></section>
 {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 </Base>

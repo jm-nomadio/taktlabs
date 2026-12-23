@@ -5,7 +5,7 @@
  * and afterwards only on a real failure.
  */
 export const MESSAGES = {
-  sent: "Thanks, it's in. We'll reply by email to set up a short call.",
+  sent: "Thanks, it's in. We'll reply by email within one business day to set up a 30-minute call.",
   invalid: 'Fill in every field, with a working email, and try again.',
   unavailable: "That didn't send, and nothing was stored. Try again in a minute.",
 } as const;
